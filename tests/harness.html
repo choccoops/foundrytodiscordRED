@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Foundry to Discord RED - parser test harness</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 1.5rem; background: #111; color: #eee; }
+        h1 { color: #e0301e; font-size: 1.4rem; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.85rem; }
+        th, td { border: 1px solid #333; padding: 0.35rem 0.5rem; vertical-align: top; text-align: left; }
+        th { background: #222; }
+        tr.pass td.status { color: #2ecc71; font-weight: bold; }
+        tr.fail td.status { color: #ff5252; font-weight: bold; }
+        tr.fail { background: #2a1212; }
+        details pre { white-space: pre-wrap; max-height: 24rem; overflow: auto; background: #1b1b1b; padding: 0.5rem; }
+        #summary { background: #1b1b1b; padding: 0.75rem; white-space: pre-wrap; }
+        #status { margin-bottom: 1rem; }
+        .muted { color: #888; }
+    </style>
+</head>
+<body>
+    <h1>Foundry to Discord RED &mdash; Cyberpunk RED parser harness</h1>
+    <p class="muted">Serve the repository root (<code>python3 -m http.server</code>) and open
+        <code>/tests/harness.html</code>. Fixtures are listed in <code>tests/fixtures/index.json</code>.</p>
+    <div id="status">Running&hellip;</div>
+    <table id="results">
+        <thead>
+            <tr><th>#</th><th>Fixture file</th><th>Name</th><th>Status</th><th>Handler</th><th>Details</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <h2>Summary</h2>
+    <pre id="summary"></pre>
+    <script type="module" src="./harness.mjs"></script>
+</body>
+</html>

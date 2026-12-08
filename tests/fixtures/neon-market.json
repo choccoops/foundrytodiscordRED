@@ -1,0 +1,265 @@
+[
+  {
+    "name": "purchase receipt",
+    "message": {
+      "content": "<div class=\"neon-market-receipt theme-chrome\" style=\"--nm-accent:#05d9e8\">\n  <header>\n    <i class=\"fa-solid fa-receipt\"></i>\n    <div>\n      <strong>Rocklin Augmentics</strong>\n      <span>V bought</span>\n    </div>\n  </header>\n  <ul>\n    <li><span>Militech Avenger</span><span>500eb</span></li>\n    <li><span>Basic Handgun Ammo &times;30</span><span>30eb</span></li>\n  </ul>\n  <footer>\n    <span>Paid</span>\n    <strong>530eb</strong>\n  </footer>\n  <p class=\"nm-receipt-balance\">V now has 1,470eb.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.purchase",
+      "embeds": 1,
+      "titleIncludes": "Rocklin Augmentics",
+      "textIncludes": [
+        "V bought",
+        "Militech Avenger",
+        "Basic Handgun Ammo ×30",
+        "530eb",
+        "Paid",
+        "V now has 1,470eb.",
+        "Purchase",
+        "383464"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<header",
+        "<span",
+        "<li"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "sale receipt",
+    "message": {
+      "content": "<div class=\"neon-market-receipt theme-chrome\" style=\"--nm-accent:#05d9e8\">\n  <header>\n    <i class=\"fa-solid fa-hand-holding-dollar\"></i>\n    <div>\n      <strong>Rocklin Augmentics</strong>\n      <span>V sold</span>\n    </div>\n  </header>\n  <ul>\n    <li><span>Kendachi Mono-Three</span><span>250eb</span></li>\n  </ul>\n  <footer>\n    <span>Received</span>\n    <strong>250eb</strong>\n  </footer>\n  <p class=\"nm-receipt-balance\">V now has 1,720eb.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.sale",
+      "embeds": 1,
+      "titleIncludes": "Rocklin Augmentics",
+      "textIncludes": [
+        "V sold",
+        "Kendachi Mono-Three",
+        "Received",
+        "250eb",
+        "Sale"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<header",
+        "<span",
+        "<li"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "clinic service card (with rolls)",
+    "message": {
+      "content": "<div class=\"neon-market-receipt nm-service-card is-success\" style=\"--nm-accent:#38ff9c\">\n  <header>\n    <i class=\"fa-solid fa-user-doctor\"></i>\n    <div>\n      <strong>Viktor's Clinic</strong>\n      <span>Treat a Critical Injury: Broken Arm</span>\n    </div>\n  </header>\n  <p class=\"nm-service-who\">Patient: V · Ripperdoc: Viktor Vektor</p>\n  <div class=\"nm-service-roll\">\n    <span>Paramedic 14 + <b>6</b></span>\n    <strong>20</strong>\n    <em>vs DV13</em>\n  </div>\n  <p class=\"nm-service-verdict\">Success</p>\n  <ul>\n    <li><span>Broken Arm removed.</span></li>\n  </ul>\n  <p class=\"nm-service-time\"><i class=\"fa-regular fa-clock\"></i> 1 hour</p>\n  <footer>\n    <span>Paid</span>\n    <strong>100eb</strong>\n  </footer>\n  <p class=\"nm-receipt-balance\">V now has 1,370eb.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.service",
+      "embeds": 1,
+      "titleIncludes": "Viktor's Clinic",
+      "textIncludes": [
+        "Treat a Critical Injury: Broken Arm",
+        "Patient: V",
+        "Paramedic 14 + 6",
+        "**20**",
+        "vs DV13",
+        "Success",
+        "Broken Arm removed.",
+        "1 hour",
+        "100eb",
+        "Clinic"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<header",
+        "<span",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "tech service failed, no charge",
+    "message": {
+      "content": "<div class=\"neon-market-receipt nm-service-card is-failure\" style=\"--nm-accent:#38ff9c\">\n  <header>\n    <i class=\"fa-solid fa-screwdriver-wrench\"></i>\n    <div>\n      <strong>Wakako's Tech</strong>\n      <span>Treat a Critical Injury: Broken Arm</span>\n    </div>\n  </header>\n  <p class=\"nm-service-who\">Patient: V · Ripperdoc: Viktor Vektor</p>\n  <div class=\"nm-service-roll\">\n    <span>Paramedic 14 + <b>-5</b></span>\n    <strong>9</strong>\n    <em>vs DV13</em>\n  </div>\n  <p class=\"nm-service-verdict\">Failed</p>\n  <p class=\"nm-service-time\"><i class=\"fa-regular fa-clock\"></i> 1 hour</p>\n  <footer>\n    <span>Paid</span>\n    <strong>No charge</strong>\n  </footer>\n  <p class=\"nm-receipt-balance\">V now has 1,370eb.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.service",
+      "embeds": 1,
+      "titleIncludes": "Wakako's Tech",
+      "textIncludes": [
+        "Failed",
+        "No charge",
+        "Tech shop",
+        "16730955"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<header",
+        "<span",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "tech upgrade stock card whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"neon-market-receipt nm-service-card is-success\" style=\"--nm-accent:#f3e600\"><header><i class=\"fa-solid fa-microchip\"></i><div><strong>Wakako's Tech</strong><span>Tech Upgrade stock rolled: 2 new</span></div></header><ul><li><span><b>Overclocked Cyberdeck</b> · Hot · Cyberdecks · 500eb</span></li><li><span><b>Silent Slide</b> · Cold · Handguns · 100eb</span></li></ul></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.gm-only",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "tech upgrade stock card whispered to GM and a player: NOT suppressed",
+    "message": {
+      "content": "<div class=\"neon-market-receipt nm-service-card is-success\" style=\"--nm-accent:#f3e600\"><header><i class=\"fa-solid fa-microchip\"></i><div><strong>Wakako's Tech</strong><span>Tech Upgrade stock rolled: 2 new</span></div></header><ul><li><span><b>Overclocked Cyberdeck</b> · Hot · Cyberdecks · 500eb</span></li><li><span><b>Silent Slide</b> · Cold · Handguns · 100eb</span></li></ul></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "player1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-market.tup-stock",
+      "embeds": 1,
+      "titleIncludes": "Wakako's Tech",
+      "textIncludes": [
+        "Tech Upgrade stock rolled: 2 new",
+        "Overclocked Cyberdeck",
+        "Silent Slide",
+        "Tech Upgrades"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<header",
+        "<span",
+        "<li"
+      ],
+      "suppressed": false
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "plain message not claimed",
+    "message": {
+      "content": "Anyone got eddies for a burrito?",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Anyone got eddies for a burrito?"
+      ]
+    }
+  },
+  {
+    "name": "another module's receipt-like markup not claimed",
+    "message": {
+      "content": "<div class=\"receipt\"><strong>Shop</strong> sold you nothing</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0
+    }
+  }
+]

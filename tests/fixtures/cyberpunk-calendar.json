@@ -1,0 +1,87 @@
+[
+  {
+    "name": "group date card (public)",
+    "message": {
+      "content": "\n    <div class=\"cprcal-card\" style=\"--cal: #00f0ff\">\n      <div class=\"cprcal-card-kicker\">// GROUP DATE</div>\n      <div class=\"cprcal-card-name\">Afterlife Crew</div>\n      <div class=\"cprcal-card-date\">\n        <span class=\"cprcal-card-day\">06</span>\n        <span class=\"cprcal-card-rest\">\n          <span>October 2045</span>\n          <small>Friday · 06.10.2045</small>\n        </span>\n      </div>\n    </div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Cyberpunk Calendar"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cyberpunk-calendar.date",
+      "embeds": 1,
+      "titleIncludes": "Afterlife Crew",
+      "textIncludes": [
+        "**06 October 2045**",
+        "Friday · 06.10.2045",
+        "GROUP DATE",
+        "Cyberpunk Calendar",
+        "61695"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<small"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "group date card whispered to a group, escaped name",
+    "message": {
+      "content": "\n    <div class=\"cprcal-card\" style=\"--cal: #ff1744\">\n      <div class=\"cprcal-card-kicker\">// GROUP DATE</div>\n      <div class=\"cprcal-card-name\">Nomads &amp; Co</div>\n      <div class=\"cprcal-card-date\">\n        <span class=\"cprcal-card-day\">31</span>\n        <span class=\"cprcal-card-rest\">\n          <span>December 2045</span>\n          <small>Sunday · 31.12.2045</small>\n        </span>\n      </div>\n    </div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Cyberpunk Calendar"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "player2"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cyberpunk-calendar.date",
+      "embeds": 1,
+      "titleIncludes": "Nomads & Co",
+      "textIncludes": [
+        "**31 December 2045**"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<small",
+        "&amp;"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "plain message not claimed",
+    "message": {
+      "content": "What day is it again?",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Cyberpunk Calendar"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "What day is it again?"
+      ]
+    }
+  }
+]

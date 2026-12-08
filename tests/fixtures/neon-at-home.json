@@ -1,0 +1,944 @@
+[
+  {
+    "name": "maintenance check, failed",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Basic Tech</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_3.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">11</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">TECH + 6</div><div class=\"text-normal text-semi\">Basic Tech + 2</div></div></div></div></div></div></div><div class=\"neon-home-chat nah-maint-verdict is-fail\"><header><i class=\"fa-solid fa-screwdriver-wrench\"></i> Maintenance: Militech Avenger</header><p class=\"nah-maint-dv\">11 vs DV13</p><p><b>V</b> realizes halfway through that something went wrong: start over on <b>Militech Avenger</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 1,
+      "titleIncludes": "Maintenance: Militech Avenger",
+      "textIncludes": [
+        "Basic Tech (Skill)",
+        "**11**",
+        "**13**",
+        "Failure",
+        "start over on **Militech Avenger**",
+        "Neon At Home · Maintenance",
+        "16722541"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "vs DV13",
+        "Success"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "repair check, critical success",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Weaponstech</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/><i class=\"fas fa-plus\"></i><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_6.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable text-semi\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">24</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">TECH + 7</div><div class=\"text-normal text-semi\">Weaponstech + 6</div></div></div></div></div></div></div><div class=\"neon-home-chat nah-maint-verdict is-ok\"><header><i class=\"fa-solid fa-toolbox\"></i> Repair: Arasaka Rapid Assault Shotgun</header><p class=\"nah-maint-dv\">24 vs DV17</p><p><b>Rogue</b> repairs <b>Arasaka Rapid Assault Shotgun</b>. It works again.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Rogue",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 1,
+      "titleIncludes": "Repair: Arasaka Rapid Assault Shotgun",
+      "textIncludes": [
+        "**24**",
+        "**17**",
+        "Critical success",
+        "It works again.",
+        "3800968",
+        "TECH + 7"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "Failure"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "downtime check with DV: find a Night Market (DowntimeOps._post)",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Streetwise</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_8.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">15</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">COOL + 7</div></div></div></div></div></div></div><div class=\"neon-home-chat nah-maint-verdict is-ok\"><header><i class=\"fa-solid fa-store\"></i> Find a Night Market</header><p class=\"nah-maint-dv\">15 vs DV13</p><p><b>V</b> hears where tonight's Night Market is.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 1,
+      "titleIncludes": "Find a Night Market",
+      "textIncludes": [
+        "**15**",
+        "**13**",
+        "Success",
+        "Neon At Home · Downtime"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "downtime check without DV: NCU enrolment by donation",
+    "message": {
+      "content": "<div class=\"neon-home-chat nah-maint-verdict is-ok\"><header><i class=\"fa-solid fa-building-columns\"></i> Enroll at Night City University</header><p><b>V</b> makes a donation and is enrolled at Night City University.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 1,
+      "titleIncludes": "Enroll at Night City University",
+      "textIncludes": [
+        "Success",
+        "makes a donation",
+        "Neon At Home · Downtime"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "DV"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "salvage week, critical failure",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Perception</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_1_fail.svg\"/><i class=\"fas fa-minus\"></i><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_4.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable text-semi\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">2</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">INT + 5</div><div class=\"text-normal text-semi\">Perception + 4</div></div></div></div></div></div></div><div class=\"neon-home-chat nah-maint-verdict is-fail\"><header><i class=\"fa-solid fa-dumpster-fire\"></i> Salvage: Abandoned Mall</header><p class=\"nah-maint-dv\">2 vs DV13</p><p><b>V</b> fumbles the salvage: the Perils of Salvaging find them.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 1,
+      "titleIncludes": "Salvage: Abandoned Mall",
+      "textIncludes": [
+        "Critical failure",
+        "**2**",
+        "Neon At Home · Salvage"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "check posted as a blind roll is suppressed",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Basic Tech</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">9</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">TECH + 6</div><div class=\"text-normal text-semi\">Basic Tech + 4</div></div></div></div></div></div></div><div class=\"neon-home-chat nah-maint-verdict is-fail\"><header><i class=\"fa-solid fa-magnifying-glass\"></i> Inspection: Kiroshi Optics</header><p class=\"nah-maint-dv\">9 vs DV13</p><p><b>V</b> can't tell whether anything's wrong with <b>Kiroshi Optics</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": true
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.check",
+      "embeds": 0,
+      "suppressed": true
+    }
+  },
+  {
+    "name": "malfunction card with the GM's button (flags.malfunction)",
+    "message": {
+      "content": "<div class=\"neon-home-chat nah-malfunction\"><header><i class=\"fa-solid fa-triangle-exclamation\"></i> Malfunction: Militech Avenger</header><p class=\"nah-malf-why\">V rolled a natural 1 with a poorly maintained Militech Avenger.</p><p class=\"nah-malf-table\">Weapon (including explosives) · 4</p><p class=\"nah-malf-text\">The weapon jams: it takes an Action to clear.</p><p class=\"nah-malf-dur\"><i class=\"fa-regular fa-clock\"></i> For 1 Round · <span class=\"nah-malf-src\">Breaking Your Stuff, p.7</span></p><p class=\"nah-malf-actions\"><button type=\"button\" data-nah-malf=\"emptyMag\"><i class=\"fa-solid fa-hand\"></i> Destroy the loaded ammunition</button></p></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-at-home": {
+          "malfunction": {
+            "actor": "Actor.actorV0000000001",
+            "item": "item0000000001",
+            "action": "emptyMag",
+            "table": "weapon",
+            "roll": 4
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.malfunction",
+      "embeds": 1,
+      "titleIncludes": "Malfunction: Militech Avenger",
+      "textIncludes": [
+        "Weapon (including explosives) · 4",
+        "For 1 Round",
+        "The weapon jams",
+        "Breaking Your Stuff, p.7",
+        "Neon At Home · Breaking Your Stuff"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "Destroy the loaded ammunition"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Perils of Salvaging, damage rolled",
+    "message": {
+      "content": "<div class=\"neon-home-chat nah-malfunction\"><header><i class=\"fa-solid fa-dumpster-fire\"></i> Perils of Salvaging: V</header><p class=\"nah-malf-table\">Abandoned Mall (2045) · 3</p><p class=\"nah-malf-text\">The floor gives way.</p><p>You fall a story.</p><p><b>4 damage (1d6); armor soaks it as usual.</b></p><p class=\"nah-malf-dur\"><span class=\"nah-malf-src\">Salvaging Night City p.5, summarized; Cyberpunk RED pp.180-181, 221, 355</span></p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.malfunction",
+      "embeds": 1,
+      "titleIncludes": "Perils of Salvaging: V",
+      "textIncludes": [
+        "Abandoned Mall (2045) · 3",
+        "**4 damage (1d6); armor soaks it as usual.**",
+        "Neon At Home · Salvage",
+        "Salvaging Night City p.5"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Deep Dive: finding a Bulletin Board (Pathfinder vs DV), success",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Pathfinder</div><div class=\"rollcard-subtitle\"><div class=\"rollcard-subtitle-center text-small\">Netrunner Role Ability</div><div class=\"rollcard-subtitle-right\"></div></div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">13</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">Interface + 6</div></div></div></div></div></div></div><div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-map-location-dot\"></i> Neon At Home</header><p><span class=\"nah-check is-ok\">Pathfinder: rolled <b>13</b> against DV9. <b class=\"nah-check-verdict\">Success</b></span><b>Kiwi</b> finds <b>The Rabbit Hole</b> on the open NET: its address is theirs.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Kiwi",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.net-check",
+      "embeds": 1,
+      "titleIncludes": "Deep Dive: Pathfinder",
+      "textIncludes": [
+        "Pathfinder (Netrunner Role Ability)",
+        "**13**",
+        "against DV9",
+        "Success",
+        "**Kiwi** finds **The Rabbit Hole**",
+        "Neon At Home · Deep Dive"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Bulletin Board fight: a hit, with the damage button stripped",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Zap</div><div class=\"rollcard-subtitle\"><div class=\"rollcard-subtitle-center text-small\">Attack</div><div class=\"rollcard-subtitle-right\"></div></div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">15</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">Interface + 6</div></div></div></div></div></div></div><div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-bolt\"></i> Neon At Home</header><p><span class=\"nah-check is-ok\">Zap: rolled <b>15</b> against Tiny's 11. <b class=\"nah-check-verdict\">Success</b></span><b>@kiwi</b> hits <b>Tiny</b> with Zap.</p></div><p class=\"nah-card-actions\"><button type=\"button\" data-nah-board=\"damage\"><i class=\"fa-solid fa-burst\"></i> Roll damage (1d6)</button></p>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-at-home": {
+          "boardHit": {
+            "attacker": "Actor.k",
+            "target": "",
+            "targetName": "Tiny",
+            "program": "",
+            "what": "Zap",
+            "formula": "1d6",
+            "done": false
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Kiwi",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.net-check",
+      "embeds": 1,
+      "titleIncludes": "Zap",
+      "textIncludes": [
+        "**15**",
+        "against Tiny's 11",
+        "hits **Tiny** with Zap"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "Roll damage"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Black ICE attack missed, Ronin note outside the card",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Sword</div><div class=\"rollcard-subtitle\"><div class=\"rollcard-subtitle-center text-small\">Attack</div><div class=\"rollcard-subtitle-right\"></div></div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">9</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">Interface + 6</div></div></div></div></div></div></div><p class=\"nah-check\">Musashi Ronin: rolled twice, 9 and 7; the better counts.</p><div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-burst\"></i> Neon At Home</header><p><span class=\"nah-check is-fail\">Sword: rolled <b>9</b> against Hellhound's 14. <b class=\"nah-check-verdict\">Failure</b></span><b>Kiwi</b>'s <b>Sword</b> misses <b>Hellhound</b> (14 to beat).</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Kiwi",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.net-check",
+      "embeds": 1,
+      "titleIncludes": "Deep Dive: Sword",
+      "textIncludes": [
+        "Failure",
+        "rolled twice, 9 and 7",
+        "misses **Hellhound**",
+        "16722541"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "portal inscribed (whispered to the runner): the passkey is redacted (player in the whisper: posted)",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Inscribe</div><div class=\"rollcard-subtitle\"><div class=\"rollcard-subtitle-center text-small\">Netrunner Role Ability</div><div class=\"rollcard-subtitle-right\"></div></div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">14</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">Interface + 6</div></div></div></div></div></div></div><div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-dungeon\"></i> Neon At Home</header><p><span class=\"nah-check is-ok\">Inscribe: rolled <b>14</b> against DV8. <b class=\"nah-check-verdict\">Success</b></span><b>Kiwi</b> cuts a portal on floor 3 (DV8). Passkey: <b>QX7R2P</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Kiwi",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserKiwi01",
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.net-check",
+      "embeds": 1,
+      "titleIncludes": "Deep Dive: Inscribe",
+      "textIncludes": [
+        "[redacted]",
+        "cuts a portal on floor 3"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "QX7R2P"
+      ],
+      "suppressed": false,
+      "roll": true
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "Patchwork traction card: GM line, owner notice and button stripped",
+    "message": {
+      "content": "<div class=\"neon-home-chat nah-social-card\"><header><i class=\"fa-solid fa-seedling\"></i> Patchwork</header><p><b>@chromequeen</b>'s Patch goes <b>viral</b>: the whole city has seen it (19).<br>+1,200 followers (5,400 now).</p><p class=\"nah-social-you\" data-nah-social-you><i class=\"fa-solid fa-bell\"></i> Your Patch is viral. The city has seen it, and your inbox is about to prove it.</p><p class=\"nah-social-gm\" data-nah-social-gm>GM: pushed at 19. Broke the Data Pool starts at 21. <button type=\"button\" data-nah-social=\"rep\"><i class=\"fa-solid fa-star\"></i> +1 Reputation</button></p><p hidden></p></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-at-home": {
+          "socialPush": {
+            "actor": "Actor.actorV0000000001",
+            "post": "p1",
+            "tier": "viral",
+            "rep": true,
+            "given": false
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.social",
+      "embeds": 1,
+      "titleIncludes": "Patchwork",
+      "textIncludes": [
+        "goes **viral**",
+        "+1,200 followers",
+        "Neon At Home · Patchwork",
+        "3800968"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "GM: pushed",
+        "Your Patch is viral",
+        "+1 Reputation"
+      ]
+    }
+  },
+  {
+    "name": "Patchwork feed found with a Library Search",
+    "message": {
+      "content": "<div class=\"neon-home-chat nah-social-card\"><header><i class=\"fa-solid fa-newspaper\"></i> Patchwork</header><p>16 vs DV15<br><b>V</b> finds the feed <b>Screamsheet Underground</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.social",
+      "embeds": 1,
+      "titleIncludes": "Patchwork",
+      "textIncludes": [
+        "**16**",
+        "**15**",
+        "Found",
+        "finds the feed"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "vs DV15"
+      ]
+    }
+  },
+  {
+    "name": "downtime: the Hustle (rolls on the card)",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-sack-dollar\"></i> Neon At Home</header><p><b>V</b> hustled for a week (Solo), rolled <b>5</b>: Bodyguard work for a minor exec. <b>500eb</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Downtime",
+      "textIncludes": [
+        "hustled for a week (Solo), rolled **5**",
+        "**500eb**",
+        "Neon At Home · Downtime"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ]
+    }
+  },
+  {
+    "name": "encumbrance notice whispered to the owners (player in the whisper: posted)",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-weight-hanging\"></i> Neon At Home</header><p><b>V</b> is carrying more than they can: <b>MOVE is halved</b> until they lighten the load.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserV00001",
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Loadout",
+      "textIncludes": [
+        "**MOVE is halved**",
+        "Neon At Home · Loadout"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ],
+      "suppressed": false
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "downtime called: the 'Go home' button is stripped",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-mug-hot\"></i> Neon At Home</header><p><b>Week off</b>: downtime for V, Rogue. Home's open: the stash, the workbench, the garage, maintenance and downtime actions.<p class=\"nah-card-actions\"><button type=\"button\" data-nah-home=\"downtime\"><i class=\"fa-solid fa-house-chimney-window\"></i> Go home</button></p></p></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-at-home": {
+          "homeCard": true
+        }
+      },
+      "speaker": {
+        "alias": "Neon At Home"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Downtime",
+      "textIncludes": [
+        "**Week off**: downtime for V, Rogue"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header",
+        "Go home"
+      ]
+    }
+  },
+  {
+    "name": "Relic 2.0 weekly question whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-memory\"></i> Neon At Home</header><p>A week has gone by for <b>Johnny</b> and the engram (STAB 9). Roll what it cost them.<p class=\"nah-card-actions\"><button type=\"button\" data-nah-relic=\"week\" data-actor=\"Actor.j\"><i class=\"fa-solid fa-dice\"></i> The week (2d6)</button><button type=\"button\" data-nah-relic=\"restful\" data-actor=\"Actor.j\"><i class=\"fa-solid fa-mug-hot\"></i> A restful week (1d6)</button></p></p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Johnny",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "Relic 2.0 question whispered to GM and a player: NOT suppressed",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-memory\"></i> Neon At Home</header><p>A week has gone by for <b>Johnny</b> and the engram (STAB 9). Roll what it cost them.<p class=\"nah-card-actions\"><button type=\"button\" data-nah-relic=\"week\" data-actor=\"Actor.j\"><i class=\"fa-solid fa-dice\"></i> The week (2d6)</button><button type=\"button\" data-nah-relic=\"restful\" data-actor=\"Actor.j\"><i class=\"fa-solid fa-mug-hot\"></i> A restful week (1d6)</button></p></p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Johnny",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "suppressed": false,
+      "titleIncludes": "Relic 2.0",
+      "textExcludes": [
+        "<div",
+        "<button"
+      ]
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "Bulletin Board secret (whispered to the runner): suppressed",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-user-secret\"></i> Neon At Home</header><p>The passkey for <b>Arasaka Subnet 7</b>: <b>ZK44MN</b>. It's kept with its address.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Kiwi",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserKiwi01",
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "training week after a push roll (roll card above a basic card)",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Endurance</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_9.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">16</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">WILL + 7</div></div></div></div></div></div></div><div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-graduation-cap\"></i> Neon At Home</header><p><b>V</b> trains <b>Handgun</b> with a teacher: +3 (5/8 to level 6).</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Downtime",
+      "textIncludes": [
+        "Endurance (Skill)",
+        "**16**",
+        "trains **Handgun**"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ]
+    }
+  },
+  {
+    "name": "Spend IP: a skill bought up",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-angles-up\"></i> Neon At Home</header><p><b>V</b> upgraded <b>Handgun</b> to <b>Level 6</b>.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Spend IP",
+      "textIncludes": [
+        "upgraded **Handgun** to **Level 6**",
+        "Neon At Home · Spend IP"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ]
+    }
+  },
+  {
+    "name": "Night Market shelves (lists inside the card)",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-store\"></i> Neon At Home</header><p>What's on the shelves tonight:<p><b>Food and Drugs</b></p><ul><li>Kibble</li><li>Synthcoke</li></ul><p><small>Prices as listed, haggling with Trading.</small></p></p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Downtime",
+      "textIncludes": [
+        "**Food and Drugs**",
+        "Kibble",
+        "Synthcoke"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ]
+    }
+  },
+  {
+    "name": "Maintenance month announced under the feature's alias",
+    "message": {
+      "content": "<div class=\"neon-home-chat\"><header><i class=\"fa-solid fa-calendar-check\"></i> Neon At Home</header><p>Month 4 of maintenance begins.<ul><li>V: 2 due</li></ul></p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Maintenance"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-at-home.card",
+      "embeds": 1,
+      "titleIncludes": "Maintenance",
+      "textIncludes": [
+        "Month 4 of maintenance begins.",
+        "V: 2 due"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "rollcard",
+        "<header"
+      ]
+    }
+  },
+  {
+    "name": "plain chat message is not claimed",
+    "message": {
+      "content": "<p>Meet me at the Afterlife at nine.</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Meet me at the Afterlife at nine."
+      ]
+    }
+  },
+  {
+    "name": "htmlTransform: a Patchwork GM-only line quoted in plain text is dropped",
+    "message": {
+      "content": "<p>Look at this: <span class=\"nah-social-gm\" data-nah-social-gm>GM: pushed at 19.</span> wild.</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Look at this:",
+        "wild."
+      ],
+      "formattedContentExcludes": [
+        "GM: pushed"
+      ]
+    }
+  }
+]

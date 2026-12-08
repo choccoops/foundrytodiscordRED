@@ -1,0 +1,967 @@
+[
+  {
+    "name": "Headquarters new month with Morale Boost rows",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-month\">\n  <header><i class=\"fa-solid fa-calendar-check\"></i> <strong>The Lighthouse</strong> &middot; Month 3</header>\n  \n  <p>Morale Boost: each crew member regains 1d6 Humanity.</p>\n  <ul>\n    \n    <li><span>V</span><span>rolled 4, +4 → 38/40</span></li>\n    \n    <li><span>Rogue</span><span>rolled 2, +2 → 30/32 +1 (furnishings)</span></li>\n    \n  </ul>\n  \n  <p>Rent of 2,000eb is due.</p>\n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "The Lighthouse"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.hq-month",
+      "embeds": 1,
+      "titleIncludes": "The Lighthouse · Month 3",
+      "textIncludes": [
+        "Morale Boost",
+        "V — rolled 4, +4 → 38/40",
+        "Rent of 2,000eb is due.",
+        "Neon Hub · Headquarters"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "Headquarters purchase (no header)",
+    "message": {
+      "content": "<div class=\"neon-hub-chat\"><i class=\"fa-solid fa-house-signal\"></i> The Lighthouse bought Armory.<br><small>3 HQ IP left.</small></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "The Lighthouse"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.chat",
+      "embeds": 1,
+      "titleIncludes": "Headquarters",
+      "textIncludes": [
+        "The Lighthouse bought Armory.",
+        "HQ IP",
+        "3 HQ IP left."
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "lifestyle bill: groups, totals, in debt",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat\">\n  <header><i class=\"fa-solid fa-file-invoice-dollar\"></i> <strong>V</strong> &middot; March 2045 <small>(2 months)</small></header>\n  \n  <details>\n    <summary><span>Housing</span><b>1,000eb</b></summary>\n    <ul>\n      <li><span>Cargo Container <small>(2 months)</small></span><span>1,000eb</span></li>\n    </ul>\n  </details>\n  \n  <details>\n    <summary><span>Lifestyle</span><b>200eb</b></summary>\n    <ul>\n      <li><span>Kibble &times;2</span><span>200eb</span></li>\n    </ul>\n  </details>\n  \n  <ul class=\"nh-ls-totals\">\n    <li><span>Paid</span><b>1,200eb</b></li>\n    <li><span>Balance</span><b class=\"nh-due\">-150eb</b></li>\n  </ul>\n  <p class=\"nh-due\">In debt. Time to find work, a fixer, or a loan shark.</p>\n  <p class=\"nh-ls-note\"><i class=\"fa-solid fa-dice-d20\"></i> V: Rough night, DV 13.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.lifestyle",
+      "embeds": 1,
+      "titleIncludes": "V · March 2045 (2 months)",
+      "textIncludes": [
+        "Housing — 1,000eb",
+        "Cargo Container (2 months) — 1,000eb",
+        "Kibble ×2 — 200eb",
+        "Paid",
+        "**1,200eb**",
+        "Balance",
+        "**-150eb**",
+        "In debt.",
+        "Neon Hub · Lifestyle",
+        "11561472"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "lifestyle: a new month",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat\"><header><i class=\"fa-solid fa-calendar-check\"></i> <strong>Month 5</strong></header><p>A new month: rent and lifestyle bills are due.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Lifestyle"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.lifestyle",
+      "embeds": 1,
+      "titleIncludes": "Month 5",
+      "textIncludes": [
+        "A new month: rent and lifestyle bills are due."
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "household rent pool",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat\"><header><i class=\"fa-solid fa-people-roof\"></i> <strong>Kabuki Walk-up</strong></header><p>Rogue put 300eb into the rent.</p><ul class=\"nh-ls-totals\"><li><span>Pool</span><b>900eb / 900eb</b></li></ul><p><i class=\"fa-solid fa-circle-check\"></i> This month's rent is covered.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Rogue",
+        "actor": "actorRogue000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.lifestyle",
+      "embeds": 1,
+      "titleIncludes": "Kabuki Walk-up",
+      "textIncludes": [
+        "Pool",
+        "**900eb / 900eb**",
+        "This month's rent is covered.",
+        "Neon Hub · Household"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "art piece finished (success)",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat nh-ls-acard\">\n  <header><i class=\"fa-solid fa-palette\"></i> <strong>V</strong> &middot; &ldquo;Neon Saint&rdquo;</header>\n  <p>Paint/Draw/Sculpt &middot; Premium &middot; DV15</p>\n  <ul class=\"nh-ls-totals\">\n    <li><span>Roll</span><b class=\"\">17</b></li>\n    \n    <li><span>Materials</span><b>500eb</b></li>\n  </ul>\n  \n  <p><i class=\"fa-solid fa-circle-check\"></i> Done: +2 Humanity a month on display.</p>\n  \n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.art",
+      "embeds": 1,
+      "titleIncludes": "Neon Saint",
+      "textIncludes": [
+        "DV15",
+        "Roll",
+        "**17**",
+        "**500eb**",
+        "Done: +2 Humanity",
+        "3800968",
+        "Neon Hub · Lifestyle · Art"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "art piece failed (fumble)",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat nh-ls-acard\">\n  <header><i class=\"fa-solid fa-palette\"></i> <strong>V</strong> &middot; &ldquo;Untitled&rdquo;</header>\n  <p>Paint/Draw/Sculpt &middot; Everyday &middot; DV9</p>\n  <ul class=\"nh-ls-totals\">\n    <li><span>Roll <small class=\"nh-due\">(Natural 1)</small></span><b class=\"nh-due\">4</b></li>\n    <li><span>Materials</span><b>100eb</b></li>\n  </ul>\n  \n  <p class=\"nh-due\"><i class=\"fa-solid fa-circle-xmark\"></i> It didn't come together: the time and materials are lost.</p>\n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.art",
+      "embeds": 1,
+      "titleIncludes": "Untitled",
+      "textIncludes": [
+        "**4**",
+        "Natural 1",
+        "the time and materials are lost",
+        "11561472"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "rent-day Humanity card",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat nh-ls-hcard\">\n  <header><i class=\"fa-solid fa-heart-pulse\"></i> <strong>V</strong> &middot; Rent-day Humanity: March 2045</header>\n  \n  <details open>\n    <summary><span>Humanity Loss</span><b class=\"nh-due\">&minus;5</b></summary>\n    <ul>\n      <li><span>Living in a combat zone <small>1d6</small></span><span>5</span></li>\n      \n    </ul>\n  </details>\n  \n  <details open>\n    <summary><span>Humanity Gain</span><b>+3</b></summary>\n    <ul>\n      <li><span>A pet <small>1d6 +1</small></span><span>2 &rarr; 3</span></li>\n    </ul>\n  </details>\n  \n  <ul class=\"nh-ls-totals\">\n    <li><span>Net</span><b class=\"nh-due\">-2</b></li>\n    <li><span>Humanity now</span><b>40 &rarr; 38 / 42</b></li>\n  </ul>\n  \n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.humanity",
+      "embeds": 1,
+      "titleIncludes": "Rent-day Humanity: March 2045",
+      "textIncludes": [
+        "Humanity Loss — −5",
+        "Living in a combat zone 1d6 — 5",
+        "A pet 1d6 +1 — 2 → 3",
+        "Net",
+        "**-2**",
+        "**40 → 38 / 42**",
+        "Neon Hub · Lifestyle · Humanity"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Humanity incident for two characters",
+    "message": {
+      "content": "<div class=\"neon-hub-chat nh-ls-chat nh-ls-hcard\">\n  <header><i class=\"fa-solid fa-heart-crack\"></i> <strong>Witnessed a massacre</strong> &middot; Humanity Loss 2d6</header>\n  <ul>\n    \n    <li><span><b>V</b> <small>7</small></span><span class=\"nh-due\">&minus;7 &middot; 40 &rarr; 33</span></li>\n    \n    \n    <li><span><b>Rogue</b> <small>5 +1</small></span><span class=\"nh-due\">&minus;6 &middot; 30 &rarr; 24</span></li>\n    \n    \n  </ul>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Lifestyle"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.humanity",
+      "embeds": 1,
+      "titleIncludes": "Witnessed a massacre",
+      "textIncludes": [
+        "**V** 7 — −7 · 40 → 33",
+        "**Rogue** 5 +1 — −6 · 30 → 24"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "group date card",
+    "message": {
+      "content": "<div class=\"nh-cal-card\" style=\"--cal: #ff2a6d\">\n  <div class=\"nh-cal-card-kicker\">// GROUP DATE</div>\n  <div class=\"nh-cal-card-name\">The Crew</div>\n  <div class=\"nh-cal-card-date\">\n    <span class=\"nh-cal-card-day\">06</span>\n    <span class=\"nh-cal-card-rest\">\n      <span>October 2045</span>\n      <small>Friday · 06.10.2045</small>\n    </span>\n  </div>\n  <div class=\"nh-cal-card-rent\"><i class=\"fa-solid fa-house-chimney\"></i> in 12 days</div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "The Crew"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.calendar",
+      "embeds": 1,
+      "titleIncludes": "The Crew",
+      "textIncludes": [
+        "**06 October 2045**",
+        "Friday · 06.10.2045",
+        "Rent day",
+        "in 12 days",
+        "GROUP DATE",
+        "16722541",
+        "Neon Hub · Calendar"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li",
+        "//"
+      ]
+    }
+  },
+  {
+    "name": "rent day with a failed bill",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-cal-rentcard\" style=\"--cal: #05d9e8\">\n  <div class=\"nh-cal-card-kicker\">// RENT DAY</div>\n  <div class=\"nh-cal-card-name\">The Crew · November 2045</div>\n  <p>Rent and lifestyle bills are due.</p>\n  \n  <p><i class=\"fa-solid fa-house-signal\"></i> New month at The Lighthouse.</p>\n  <p><i class=\"fa-solid fa-file-invoice-dollar\"></i> 3 bills charged.</p>\n  <p class=\"nh-cal-card-warn\">Couldn't bill: Rogue.</p>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "The Crew"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.rent-day",
+      "embeds": 1,
+      "titleIncludes": "The Crew · November 2045",
+      "textIncludes": [
+        "Rent and lifestyle bills are due.",
+        "3 bills charged.",
+        "Couldn't bill: Rogue.",
+        "11561472",
+        "Neon Hub · Rent Day"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "weather forecast for the week",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-wx-card\" style=\"--cal: #05d9e8\">\n  <div class=\"nh-cal-card-kicker\">// Night City Weather Service</div>\n  <div class=\"nh-cal-card-name\">The week ahead · The Crew</div>\n  <small class=\"nh-wx-card-issued\">Issued Monday 02.10</small>\n  <ol class=\"nh-wx-card-days\">\n    <li style=\"--wx: #ffb000\">\n      <span class=\"nh-wx-card-date\">Mon 02</span>\n      <i class=\"fa-solid fa-sun\"></i>\n      <span class=\"nh-wx-card-cond\">Smog</span>\n      <span class=\"nh-wx-card-temp\">31°C</span>\n      <span class=\"nh-wx-card-rain\"><i class=\"fa-solid fa-umbrella\"></i> 10%</span>\n      <span class=\"nh-wx-card-risks\"><span style=\"--wx: #ff2a6d\"><i class=\"fa-solid fa-biohazard\"></i> 20%</span></span>\n    </li>\n    <li style=\"--wx: #05d9e8\">\n      <span class=\"nh-wx-card-date\">Tue 03</span>\n      <i class=\"fa-solid fa-cloud-rain\"></i>\n      <span class=\"nh-wx-card-cond\">Acid rain</span>\n      <span class=\"nh-wx-card-temp\">24°C</span>\n      <span class=\"nh-wx-card-rain\"><i class=\"fa-solid fa-umbrella\"></i> 80%</span>\n      \n    </li>\n  </ol>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Night City Weather Service"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.forecast",
+      "embeds": 1,
+      "titleIncludes": "The week ahead · The Crew",
+      "textIncludes": [
+        "Issued Monday 02.10",
+        "**Mon 02** · Smog · 31°C · rain 10% · risk 20%",
+        "**Tue 03** · Acid rain · 24°C · rain 80%",
+        "Neon Hub · Weather"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "downtime called",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-dt-card\">\n  <div class=\"nh-cal-card-kicker\">// Downtime</div>\n  <div class=\"nh-cal-card-name\">Between gigs</div>\n  <div class=\"nh-dt-card-total\">2 weeks</div>\n  <p class=\"nh-dt-card-names\"><i class=\"fa-solid fa-users\"></i> V, Rogue</p>\n  <p>Downtime is called. Each of you has this much time to spend on downtime actions: open Downtime from the calendar.</p>\n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Downtime"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.downtime",
+      "embeds": 1,
+      "titleIncludes": "Between gigs",
+      "textIncludes": [
+        "Time",
+        "**2 weeks**",
+        "Who",
+        "V, Rogue",
+        "Downtime is called."
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "downtime over, per-character rows",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-dt-card\">\n  <div class=\"nh-cal-card-kicker\">// Downtime</div>\n  <div class=\"nh-cal-card-name\">Between gigs</div>\n  <div class=\"nh-dt-card-total\">2 weeks</div>\n  \n  <p>Downtime is over. The clock winds on.</p>\n  \n  <ul class=\"nh-dt-card-rows\">\n    <li><span>V</span><b>2 weeks</b></li><li><span>Rogue</span><b>1 week</b><small>1 week unused</small></li>\n  </ul>\n  \n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Downtime"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.downtime",
+      "embeds": 1,
+      "titleIncludes": "Between gigs",
+      "textIncludes": [
+        "Downtime is over.",
+        "Rogue",
+        "**1 week**",
+        "1 week unused"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "downtime all spent, whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-dt-card\"><div class=\"nh-cal-card-kicker\">// Downtime</div><div class=\"nh-cal-card-name\">Downtime spent</div><p>Everyone has spent their downtime: review it and end it from the calendar.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Downtime"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.downtime",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "Street Cred standing crossed, with the GM's reason",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-cred-card\">\n      <div class=\"nh-cal-card-kicker\">// Street Cred &middot; V</div>\n      <div class=\"nh-cal-card-name\"><i class=\"fa-solid fa-arrow-trend-up\"></i> Tyger Claws: Friendly (+3)</div>\n      <p>They'll do you small favors.</p><p><strong>V can join the Tyger Claws.</strong></p><p class=\"nh-cred-card-why\">Saved a Claw from the NCPD</p>\n    </div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Street Cred"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.street-cred",
+      "embeds": 1,
+      "titleIncludes": "Tyger Claws: Friendly (+3)",
+      "textIncludes": [
+        "Street Cred · V",
+        "They'll do you small favors.",
+        "**V can join the Tyger Claws.**",
+        "Reason",
+        "Saved a Claw from the NCPD",
+        "Neon Hub · Street Cred"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ],
+      "suppressed": false
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "Role Perks: a hire",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-cred-card nh-role-card\">\n      <div class=\"nh-cal-card-kicker\">// Earned Role &middot; Mr. Blue</div>\n      <div class=\"nh-cal-card-name\"><i class=\"fa-solid fa-user-plus\"></i> Hired: Sasha</div>\n      <p>Bodyguard, cover: Intern. Stats row 4, Loyalty 5.</p>\n        <p>BODY 6, REF 6, DEX 5</p>\n    </div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Role Perks"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.street-cred",
+      "embeds": 1,
+      "titleIncludes": "Hired: Sasha",
+      "textIncludes": [
+        "Earned Role · Mr. Blue",
+        "Loyalty 5",
+        "Neon Hub · Role Perks"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "gig posted: objectives with states, journal link removed",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-jr-card\"><div class=\"nh-cal-card-kicker\">// Gig · Active</div><div class=\"nh-cal-card-name\">The Arasaka Job</div><p><b>Client:</b> Rogue</p><p><b>Location:</b> Watson</p><ul class=\"nh-jr-card-list\"><li class=\"is-done\">Get in</li><li class=\"is-open\">Find the shard</li><li class=\"is-failed\">Nobody gets hurt</li></ul><p class=\"nh-jr-card-open\">@UUID[JournalEntry.abc123]{Open in the journal}</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Neon Journal"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.gig",
+      "embeds": 1,
+      "titleIncludes": "The Arasaka Job",
+      "textIncludes": [
+        "Gig · Active",
+        "**Client:** Rogue",
+        ":white_check_mark: Get in",
+        "- Find the shard",
+        ":x: Nobody gets hurt",
+        "Neon Hub · Neon Journal · Gig"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li",
+        "Open in the journal",
+        "@UUID"
+      ]
+    }
+  },
+  {
+    "name": "screamsheet published",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-scream-card\"><div class=\"nh-cal-card-kicker\">// Out now</div><div class=\"nh-cal-card-name\">Night City Today #12</div><p class=\"nh-scream-card-date\">October 6, 2045</p><p class=\"nh-scream-card-lead is-breaking\">Militech convoy hit on the Pacifica overpass</p><ul class=\"nh-jr-card-list\"><li>NCPD budget cut again</li></ul><p class=\"nh-jr-card-open\">@UUID[JournalEntry.def456]{Read it}</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Night City Today"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.screamsheet",
+      "embeds": 1,
+      "titleIncludes": "Night City Today #12",
+      "textIncludes": [
+        "Out now",
+        "**Militech convoy hit on the Pacifica overpass**",
+        "- NCPD budget cut again",
+        "October 6, 2045"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li",
+        "Read it"
+      ]
+    }
+  },
+  {
+    "name": "street feed about a character's look",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-fashion-card\">\n      <div class=\"nh-cal-card-kicker\">// The street feed &middot; Kabuki</div>\n      <div class=\"nh-cal-card-name\">V &middot; B+</div>\n      <p class=\"\"><b>@n3onrat</b> that jacket is PREEM</p><p class=\"is-bad\"><b>@gonk99</b> mid. seen it on a Valentino</p>\n    </div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "The street feed"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.fashion",
+      "embeds": 1,
+      "titleIncludes": "V · B+",
+      "textIncludes": [
+        "The street feed · Kabuki",
+        "**@n3onrat** that jacket is PREEM",
+        "mid. seen it on a Valentino*",
+        "Neon Hub · Fashion"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li"
+      ]
+    }
+  },
+  {
+    "name": "skin armor mended, whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"nh-cal-card\"><div class=\"nh-cal-card-kicker\">// Skin armor</div><div class=\"nh-cal-card-name\">V</div><p>3 days went by and the armor in their skin mended itself.</p><ul><li><b>Subdermal Armor</b>: 3 SP back on the body, 0 on the head.</li></ul></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.calendar",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "skin armor mended, whispered to GM and the owner: NOT suppressed",
+    "message": {
+      "content": "<div class=\"nh-cal-card\"><div class=\"nh-cal-card-kicker\">// Skin armor</div><div class=\"nh-cal-card-name\">V</div><p>3 days went by and the armor in their skin mended itself.</p><ul><li><b>Subdermal Armor</b>: 3 SP back on the body, 0 on the head.</li></ul></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.calendar",
+      "embeds": 1,
+      "suppressed": false,
+      "textIncludes": [
+        "Subdermal Armor",
+        "3 SP back on the body"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span"
+      ]
+    },
+    "users": [
+      {
+        "id": "gmUser000000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserV00001",
+        "name": "V's player",
+        "isGM": false
+      },
+      {
+        "id": "playerUserKiwi01",
+        "name": "Kiwi's player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "blind card is suppressed",
+    "message": {
+      "content": "<div class=\"nh-cal-card nh-cred-card\"><div class=\"nh-cal-card-kicker\">// Street Cred &middot; V</div><div class=\"nh-cal-card-name\"><i class=\"fa-solid fa-handcuffs\"></i> Heat: Wanted (+6)</div><p>The NCPD has a file open.</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Street Cred"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": true
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.street-cred",
+      "embeds": 0,
+      "suppressed": true
+    }
+  },
+  {
+    "name": "modular weapon assembled",
+    "message": {
+      "content": "<div class=\"neon-hub-card\"><h3>V puts Malorian Arms 3516 together</h3><p>Fitted with the Long Rebuild: it's a <strong>Rifle</strong> weapon now.</p><p>It takes 1 minute (20 Rounds).</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-hub.modular",
+      "embeds": 1,
+      "titleIncludes": "V puts Malorian Arms 3516 together",
+      "textIncludes": [
+        "**Rifle**",
+        "1 minute (20 Rounds)",
+        "Neon Hub · Modular weapons"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li",
+        "<h3"
+      ]
+    }
+  },
+  {
+    "name": "Full Borg: Go Metal report",
+    "message": {
+      "content": "<div class=\"fbc-chat\"><h3><i class=\"fa-solid fa-robot\"></i> V goes metal: Alpha</h3><p>Body: Alpha</p><p>Humanity Loss: 22</p></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "actorV0000000001"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUser000000001",
+        "playerUserV00001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-full-borg.report",
+      "embeds": 1,
+      "titleIncludes": "V goes metal: Alpha",
+      "textIncludes": [
+        "Humanity Loss: 22",
+        "Neon Hub: Full Borg · Go Metal"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<span",
+        "<details",
+        "<summary",
+        "<header",
+        "<li",
+        "<h3"
+      ]
+    }
+  },
+  {
+    "name": "plain roll flavor text is not claimed",
+    "message": {
+      "content": "<p>Facedown: COOL 7 + Reputation 4</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Facedown: COOL 7 + Reputation 4"
+      ]
+    }
+  },
+  {
+    "name": "htmlTransform: Neon Hub's 'open in the journal' link is dropped from plain text",
+    "message": {
+      "content": "<p>Gig posted.</p><p class=\"nh-jr-card-open\">Open in the journal</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "GM"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Gig posted."
+      ],
+      "formattedContentExcludes": [
+        "Open in the journal"
+      ]
+    }
+  }
+]

@@ -1,0 +1,90 @@
+{
+  "title": "Foundry to Discord RED",
+  "description": "Sends Foundry chat to a Discord webhook! A fork of Foundry to Discord with first-class support for the Cyberpunk RED (cyberpunk-red-core) system: roll, attack, damage, netrunning and damage application cards become rich Discord embeds. Also supports PF2e, SF2e, DnD5e, PF1, Fabula Ultima and Cosmere RPG.",
+  "version": "4.0.1-red.1",
+  "esmodules": [
+    "api.js",
+    "main.js"
+  ],
+  "url": "https://github.com/choccoops/foundrytodiscordRED",
+  "manifest": "https://github.com/choccoops/foundrytodiscordRED/releases/latest/download/module.json",
+  "download": "https://github.com/choccoops/foundrytodiscordRED/releases/download/4.0.1-red.1/foundrytodiscord.zip",
+  "readme": "https://github.com/choccoops/foundrytodiscordRED/blob/main/README.md",
+  "id": "foundrytodiscord",
+  "authors": [
+    {
+      "name": "loki123",
+      "discord": "loki123"
+    },
+    {
+      "name": "choccoops",
+      "url": "https://github.com/choccoops"
+    }
+  ],
+  "compatibility": {
+    "minimum": "12",
+    "verified": "13"
+  },
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "ja",
+      "name": "日本語",
+      "path": "lang/ja.json"
+    }
+  ],
+  "relationships": {
+    "recommends": [
+      {
+        "id": "cyberpunk-red-core",
+        "type": "system",
+        "reason": "Foundry to Discord RED renders Cyberpunk RED roll, attack, damage and netrunning chat cards as rich Discord embeds.",
+        "compatibility": {
+          "minimum": "0.92.4",
+          "verified": "0.92.4"
+        }
+      }
+    ],
+    "optional": [
+      {
+        "id": "polyglot",
+        "type": "module",
+        "manifest": "https://github.com/mclemente/fvtt-module-polyglot/releases/download/2.4.2/module.json",
+        "compatibility": {
+          "verified": "2.4.2"
+        }
+      },
+      {
+        "id": "anonymous",
+        "type": "module",
+        "manifest": "https://github.com/reonZ/anonymous/releases/download/1.5.0/module.json",
+        "compatibility": {
+          "verified": "1.5.0"
+        }
+      },
+      {
+        "id": "midi-qol",
+        "type": "module",
+        "manifest": "https://gitlab.com/tposney/midi-qol/raw/v11/package/module.json",
+        "compatibility": {
+          "verified": "13.0.21"
+        }
+      },
+      {
+        "id": "monks-tokenbar",
+        "type": "module",
+        "manifest": "https://github.com/ironmonk88/monks-tokenbar/releases/download/11.14/module.json",
+        "compatibility": {
+          "verified": "11.14"
+        }
+      }
+    ]
+  },
+  "bugs": "https://github.com/choccoops/foundrytodiscordRED/issues",
+  "changelog": "https://github.com/choccoops/foundrytodiscordRED/blob/main/CHANGELOG.md",
+  "license": "LICENSE"
+}

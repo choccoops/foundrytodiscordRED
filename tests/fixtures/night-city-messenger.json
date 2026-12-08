@@ -1,0 +1,1015 @@
+[
+  {
+    "name": "shared message (player share) with ICE-encrypted block: block must not leak",
+    "message": {
+      "content": "<div class=\"ncm-cc \">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Shared message</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>via V</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__who\">\n    <div class=\"ncm-cc__p\" data-ncm-email=\"rogue@afterlife.nc\" data-ncm-actor=\"actRogue0000001\" data-ncm-contact=\"mcRogue00000001\" data-ncm-name=\"Rogue\" data-ncm-portrait=\"tokens/rogue.webp\">\n      <span class=\"ncm-cc__k\">from</span>\n      <img class=\"ncm-cc__img\" src=\"tokens/rogue.webp\" alt=\"\">\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">Rogue</div><div class=\"ncm-cc__a\">rogue@afterlife.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n    <div class=\"ncm-cc__p\" data-ncm-email=\"v@citinet.nc\" data-ncm-actor=\"actV00000000001\" data-ncm-name=\"V\">\n      <span class=\"ncm-cc__k\">to</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">V</div><div class=\"ncm-cc__a\">v@citinet.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">Job at Konpeki Plaza</div>\n  </div>\n  <div class=\"ncm-cc__text\"><p>Meet me at the <strong>Afterlife</strong> at midnight.</p><div class=\"ncm-encrypted-text-block\" data-label=\"ICE-ENCRYPTED\">The vault code is 7741-ALPHA</div><div><br></div></div>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "shared-message",
+          "messageId": "a1b2c3d4e5f6"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.shared-message",
+      "embeds": 1,
+      "titleIncludes": "Job at Konpeki Plaza",
+      "textIncludes": [
+        "Rogue → V",
+        "rogue@afterlife.nc",
+        "v@citinet.nc",
+        "Afterlife",
+        "ICE-ENCRYPTED",
+        "encrypted content",
+        "Shared by",
+        "Night City Messenger · Shared Message · CITINET",
+        "2077.03.12 // 23:14"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<button",
+        "7741-ALPHA",
+        "vault code",
+        "Add contact",
+        "actRogue",
+        "mcRogue",
+        "tokens/rogue"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "shared message from a masked anonymous sender: only the alias is shown",
+    "message": {
+      "content": "<div class=\"ncm-cc \">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Shared message</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>via V</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__who\">\n    <div class=\"ncm-cc__p\" data-ncm-name=\"Ghost\">\n      <span class=\"ncm-cc__k\">from</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">Ghost</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n    <div class=\"ncm-cc__p\" data-ncm-email=\"v@citinet.nc\" data-ncm-actor=\"actV00000000001\" data-ncm-name=\"V\">\n      <span class=\"ncm-cc__k\">to</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">V</div><div class=\"ncm-cc__a\">v@citinet.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">I know what you did</div>\n  </div>\n  <div class=\"ncm-cc__text\"><p>Check the drop at the Megabuilding.</p></div>\n  <div class=\"ncm-cc__flag\">urgent</div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "shared-message",
+          "messageId": "anon00000001"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.shared-message",
+      "embeds": 1,
+      "titleIncludes": "I know what you did",
+      "textIncludes": [
+        "Ghost → V",
+        "Megabuilding",
+        "Priority",
+        "URGENT"
+      ],
+      "textExcludes": [
+        "Kerry",
+        "kerry",
+        "Eurodyne",
+        "<div"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "anonymous row carrying identity data-attributes (defensive): data-ncm-* is never read",
+    "message": {
+      "content": "<div class=\"ncm-cc \">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Shared message</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>via V</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__who\">\n    <div class=\"ncm-cc__p\" data-ncm-email=\"kerry.eurodyne@samurai.nc\" data-ncm-actor=\"actKerry0000001\" data-ncm-contact=\"mcKerry00000001\" data-ncm-name=\"Ghost\">\n      <span class=\"ncm-cc__k\">from</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">Ghost</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n    <div class=\"ncm-cc__p\" data-ncm-email=\"v@citinet.nc\" data-ncm-actor=\"actV00000000001\" data-ncm-name=\"V\">\n      <span class=\"ncm-cc__k\">to</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">V</div><div class=\"ncm-cc__a\">v@citinet.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">I know what you did</div>\n  </div>\n  <div class=\"ncm-cc__text\"><p>Check the drop.</p></div>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "shared-message",
+          "messageId": "anon00000002"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.shared-message",
+      "embeds": 1,
+      "titleIncludes": "I know what you did",
+      "textIncludes": [
+        "Ghost → V"
+      ],
+      "textExcludes": [
+        "kerry.eurodyne@samurai.nc",
+        "actKerry",
+        "mcKerry",
+        "Kerry"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "admin Share to Chat (via GM) with a long folded body: shipped whole",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--gm\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Shared message</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>via GM</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__who\">\n    <div class=\"ncm-cc__p\" data-ncm-email=\"rogue@afterlife.nc\" data-ncm-actor=\"actRogue0000001\" data-ncm-contact=\"mcRogue00000001\" data-ncm-name=\"Rogue\" data-ncm-portrait=\"tokens/rogue.webp\">\n      <span class=\"ncm-cc__k\">from</span>\n      <img class=\"ncm-cc__img\" src=\"tokens/rogue.webp\" alt=\"\">\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">Rogue</div><div class=\"ncm-cc__a\">rogue@afterlife.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n    <div class=\"ncm-cc__p\" data-ncm-email=\"v@citinet.nc\" data-ncm-actor=\"actV00000000001\" data-ncm-name=\"V\">\n      <span class=\"ncm-cc__k\">to</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">V</div><div class=\"ncm-cc__a\">v@citinet.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">Convoy schedule</div>\n  </div>\n  <div class=\"ncm-cc__text\"><p>Paragraph 1: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p></div>\n  <details class=\"ncm-cc__fold\" open>\n    <summary><span class=\"ncm-cc__fold-closed\">31 more lines</span><span class=\"ncm-cc__fold-open\">collapse</span></summary>\n    <div class=\"ncm-cc__text\"><p>Paragraph 2: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 3: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 4: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 5: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 6: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 7: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>Paragraph 8: the Arasaka convoy leaves Kabuki at dawn, two AVs overhead, a Militech tail three blocks back, and nobody on the radio knows who paid for the escort this time around.</p><p>FINAL LINE: burn this after reading, choom.</p></div>\n  </details>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "shared-message",
+          "messageId": "b2c3d4e5f6a7"
+        }
+      },
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.shared-message",
+      "embeds": 1,
+      "titleIncludes": "Convoy schedule",
+      "textIncludes": [
+        "Paragraph 1:",
+        "Paragraph 5:",
+        "Paragraph 8:",
+        "FINAL LINE: burn this after reading",
+        "Shared by",
+        "GM"
+      ],
+      "textExcludes": [
+        "more lines",
+        "collapse",
+        "<details",
+        "<summary",
+        "<p>"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "folded body whose fold cuts through an encrypted block: neither half leaks",
+    "message": {
+      "content": "<div class=\"ncm-cc \">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Shared message</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>via V</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__who\">\n    <div class=\"ncm-cc__p\" data-ncm-email=\"rogue@afterlife.nc\" data-ncm-actor=\"actRogue0000001\" data-ncm-contact=\"mcRogue00000001\" data-ncm-name=\"Rogue\" data-ncm-portrait=\"tokens/rogue.webp\">\n      <span class=\"ncm-cc__k\">from</span>\n      <img class=\"ncm-cc__img\" src=\"tokens/rogue.webp\" alt=\"\">\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">Rogue</div><div class=\"ncm-cc__a\">rogue@afterlife.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n    <div class=\"ncm-cc__p\" data-ncm-email=\"v@citinet.nc\" data-ncm-actor=\"actV00000000001\" data-ncm-name=\"V\">\n      <span class=\"ncm-cc__k\">to</span>\n      <span class=\"ncm-cc__img\"></span>\n      <div class=\"ncm-cc__pn\"><div class=\"ncm-cc__n\">V</div><div class=\"ncm-cc__a\">v@citinet.nc</div></div>\n      <span class=\"ncm-cc__slot\"></span>\n    </div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">Heist plan</div>\n  </div>\n  <div class=\"ncm-cc__text\"><div class=\"ncm-encrypted-text-block\" data-label=\"ARASAKA ICE\">Vault code 7741<br></div>\n  <details class=\"ncm-cc__fold\" open>\n    <summary><span class=\"ncm-cc__fold-closed\">20 more lines</span><span class=\"ncm-cc__fold-open\">collapse</span></summary>\n    <div class=\"ncm-cc__text\">Door code 0451</div><div>Line 1 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 2 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 3 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 4 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 5 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 6 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Line 7 of the route plan: Watson to Heywood via the Megabuilding H10 service tunnels, avoid the NCPD checkpoint on Jig-Jig Street.</div><div>Route ends at the Afterlife.</div></div>\n  </details>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "shared-message",
+          "messageId": "c3d4e5f6a7b8"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.shared-message",
+      "embeds": 1,
+      "titleIncludes": "Heist plan",
+      "textIncludes": [
+        "ARASAKA ICE",
+        "encrypted content"
+      ],
+      "textExcludes": [
+        "7741",
+        "0451",
+        "Vault code",
+        "Door code"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "skill check passed (critical, luck)",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--ok\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Skill check</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>Lucy</span><span>DARKNET</span></span>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__numrow\">\n      <div class=\"ncm-cc__num\">27<small>/ 15</small></div>\n      <div class=\"ncm-cc__verdict\">Passed by 12<span>Interface, Network Bypass: DARKNET, BLACK_ICE // DV 15</span></div>\n    </div>\n  </div>\n  <div class=\"ncm-cc__ro\">\n    <div><div class=\"ncm-cc__k\">INT</div><div class=\"ncm-cc__v\">7</div></div>\n    <div><div class=\"ncm-cc__k\">Interface</div><div class=\"ncm-cc__v\">6</div></div>\n    <div><div class=\"ncm-cc__k\">1d10</div><div class=\"ncm-cc__v ncm-cc__v--c\">10 <small>→ 14</small></div></div>\n    <div><div class=\"ncm-cc__k\">Luck</div><div class=\"ncm-cc__v\">+2</div></div>\n  </div>\n  <div class=\"ncm-cc__flag\">critical, exploding 10</div>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "skill-check",
+          "skillName": "Interface",
+          "result": {
+            "success": true,
+            "total": 27,
+            "dc": 15,
+            "isCritical": true,
+            "isFumble": false
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Lucy"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.skill-check",
+      "embeds": 1,
+      "titleIncludes": "Interface: Passed by 12",
+      "textIncludes": [
+        "Lucy",
+        "**27** vs DV **15**",
+        "INT",
+        "10 → 14",
+        "Luck",
+        "+2",
+        "CRITICAL, EXPLODING 10",
+        "Network Bypass: DARKNET",
+        "Skill Check · DARKNET"
+      ],
+      "textExcludes": [
+        "<div",
+        "<small"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill check failed (fumble, GM roll)",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--fail\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Skill check</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>Lucy</span><span>DARKNET</span></span>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__numrow\">\n      <div class=\"ncm-cc__num\">6<small>/ 15</small></div>\n      <div class=\"ncm-cc__verdict\">Failed by 9<span>Interface</span></div>\n    </div>\n  </div>\n  <div class=\"ncm-cc__ro\">\n    <div><div class=\"ncm-cc__k\">INT</div><div class=\"ncm-cc__v\">7</div></div>\n    <div><div class=\"ncm-cc__k\">Interface</div><div class=\"ncm-cc__v\">6</div></div>\n    <div><div class=\"ncm-cc__k\">1d10</div><div class=\"ncm-cc__v ncm-cc__v--c\">1 <small>→ -7</small></div></div>\n    \n  </div>\n  \n  <div class=\"ncm-cc__flag\">fumble, subtractive 1</div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "type": "skill-check",
+          "skillName": "Interface",
+          "result": {
+            "success": false,
+            "total": 6,
+            "dc": 15,
+            "isCritical": false,
+            "isFumble": true
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Lucy"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.skill-check",
+      "embeds": 1,
+      "titleIncludes": "Failed by 9",
+      "textIncludes": [
+        "FUMBLE",
+        "**6** vs DV **15**"
+      ],
+      "textExcludes": [
+        "Passed",
+        "<div"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Black ICE retaliation",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--ice\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Black ICE</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>Data Shard</span><span>DARKNET</span></span>\n  </div>\n  <div class=\"ncm-cc__ice\">\n    <span class=\"ncm-cc__iceimg\"><i class=\"fas fa-skull\"></i></span>\n    <div><div class=\"ncm-cc__n\">Hellhound</div><div class=\"ncm-cc__cls\">BLACK ICE · ATK 6</div></div>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__numrow\">\n      <div class=\"ncm-cc__num\">11</div>\n      <div class=\"ncm-cc__verdict\">damage to Lucy<span>ATK 6 + 1d10 (5+2+4)</span></div>\n    </div>\n  </div>\n  <div class=\"ncm-cc__ro\">\n    <div><div class=\"ncm-cc__k\">HP before</div><div class=\"ncm-cc__v\">40</div></div>\n    <div><div class=\"ncm-cc__k\">HP after</div><div class=\"ncm-cc__v ncm-cc__v--c\">29</div></div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Hellhound"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.ice-retaliation",
+      "embeds": 1,
+      "titleIncludes": "Hellhound",
+      "textIncludes": [
+        "Lucy",
+        "11",
+        "ATK 6 + 1d10 (5+2+4)",
+        "HP before",
+        "40",
+        "HP after",
+        "29",
+        "BLACK ICE · ATK 6",
+        "Data Shard",
+        "DARKNET"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span"
+      ]
+    }
+  },
+  {
+    "name": "malware analysis (GM whisper): suppressed when the whisper resolves to GMs only",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--mal\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Malware analysis</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>Lucy</span><span>CITINET</span></span>\n  </div>\n  <div class=\"ncm-cc__whisper\">GM only</div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__subject\">Worm<small>in “You won a free Kiroshi upgrade!”</small></div>\n  </div>\n  <div class=\"ncm-cc__ro\">\n    <div><div class=\"ncm-cc__k\">Source</div><div class=\"ncm-cc__v ncm-cc__v--text\">promo@biotechnica.nc</div></div>\n    <div><div class=\"ncm-cc__k\">Analyst</div><div class=\"ncm-cc__v ncm-cc__v--text\">Lucy</div></div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Lucy"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.gm-only",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUserId00000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserId0001",
+        "name": "Player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "network notice (broadcast, double-escaped text)",
+    "message": {
+      "content": "<div class=\"ncm-cc\">\n  <div class=\"ncm-cc__rec\">\n    <span class=\"ncm-cc__kind\">Network notice</span>\n    <span class=\"ncm-cc__time\">2077.03.12 // 23:14</span>\n    <span class=\"ncm-cc__sub\"><span>ALL NETWORKS</span></span>\n  </div>\n  <div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i>\n    <div class=\"ncm-cc__text\" style=\"margin:0;font-size:14px\">NCPD lockdown in Watson &amp;amp; Kabuki &amp;#39;til dawn</div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "NCM // ALL NETWORKS"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001",
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.network-broadcast",
+      "embeds": 1,
+      "titleIncludes": "ALL NETWORKS",
+      "textIncludes": [
+        "NCPD lockdown in Watson & Kabuki 'til dawn"
+      ],
+      "textExcludes": [
+        "&amp;",
+        "&#39;",
+        "&#x27;",
+        "<div"
+      ]
+    }
+  },
+  {
+    "name": "NET action (GM whisper, flagged note dropped)",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--ok\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\">NET action</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span><span class=\"ncm-cc__sub\"><span>Backdoor</span><span>Lucy</span><span>Arasaka Subnet 3</span></span></div><div class=\"ncm-cc__whisper\">GM only</div><div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i><div class=\"ncm-cc__numrow\"><div class=\"ncm-cc__num\">18<small>/ 15</small></div><div class=\"ncm-cc__verdict\">Passed<span>Jack into Arasaka Subnet 3, Interface</span></div></div></div><div class=\"ncm-cc__note\">Flagged so you can fold it into the run (hackResolution: flagged).</div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Lucy"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.net-action",
+      "embeds": 1,
+      "titleIncludes": "NET action: Passed",
+      "textIncludes": [
+        "Jack into Arasaka Subnet 3",
+        "Backdoor · Lucy · Arasaka Subnet 3",
+        "**18** vs DV **15**"
+      ],
+      "textExcludes": [
+        "hackResolution",
+        "GM only",
+        "<div"
+      ]
+    }
+  },
+  {
+    "name": "unread-mail nudge (whisper to the player)",
+    "message": {
+      "content": "<div class=\"ncm-cc\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\"><i class=\"fas fa-envelope\"></i> Unread mail</span></div><div class=\"ncm-cc__line\">V has unread mail on their Agent: “Job at Konpeki Plaza” from Ghost.</div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Night City Messenger"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.unread-mail",
+      "embeds": 1,
+      "titleIncludes": "Unread mail",
+      "textIncludes": [
+        "V has unread mail",
+        "Job at Konpeki Plaza",
+        "Ghost"
+      ],
+      "textExcludes": [
+        "<div"
+      ]
+    }
+  },
+  {
+    "name": "emergency call card",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--fail\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\"><i class=\"fas fa-truck-medical\"></i> Emergency call</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span></div><div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i><div class=\"ncm-cc__subject\">Jackie is calling Trauma Team for V<small>Lizzie&#39;s Bar</small></div></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Jackie"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.emergency",
+      "embeds": 1,
+      "titleIncludes": "Jackie is calling Trauma Team for V",
+      "textIncludes": [
+        "Lizzie's Bar",
+        "Trauma Team"
+      ],
+      "textExcludes": [
+        "<div",
+        "&#39;"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "backup roll card",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--ok\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\">Backup</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span><span class=\"ncm-cc__sub\"><span>Lucy</span><span>Watson</span></span></div><div class=\"ncm-cc__hero\"><i class=\"ncm-cc__tr\"></i><i class=\"ncm-cc__bl\"></i><div class=\"ncm-cc__numrow\"><div class=\"ncm-cc__num\">7<small>/ 4</small></div><div class=\"ncm-cc__verdict\">They answer<span>Tyger Claws enforcers</span></div></div></div><div class=\"ncm-cc__ro\"><div><div class=\"ncm-cc__k\">Rank</div><div class=\"ncm-cc__v\">4</div></div><div><div class=\"ncm-cc__k\">1d10</div><div class=\"ncm-cc__v\">7</div></div></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Lucy"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.emergency",
+      "embeds": 1,
+      "titleIncludes": "They answer",
+      "textIncludes": [
+        "Tyger Claws enforcers",
+        "Rank",
+        "**7** / 4",
+        "Watson"
+      ],
+      "textExcludes": [
+        "<div"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "trace-started notice (GM whisper)",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--fail\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\"><i class=\"fas fa-hourglass-half\"></i> Trace Started</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span></div><div class=\"ncm-cc__whisper\">GM only</div><div class=\"ncm-cc__line\"><b>Arasaka counterintel</b> is closing in on <b>Lucy</b></div><div class=\"ncm-cc__line\">On <b>Arasaka Terminal 3</b> · <b>30 min</b> on the game clock</div><div class=\"ncm-cc__line\"><span class=\"ncm-cc__sub\"><i>left a fingerprint in the logs</i></span></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.notice",
+      "embeds": 1,
+      "titleIncludes": "Trace Started",
+      "textIncludes": [
+        "Arasaka counterintel",
+        "30 min",
+        "fingerprint",
+        "Trace & Security"
+      ],
+      "textExcludes": [
+        "<div",
+        "<b>",
+        "GM only"
+      ]
+    }
+  },
+  {
+    "name": "phone trace result (whisper to tracer + GMs): NOT suppressed",
+    "message": {
+      "content": "<div class=\"ncm-cc ncm-cc--ok\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\"><i class=\"fas fa-satellite-dish\"></i> Trace result</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span></div><div class=\"ncm-cc__line\">Number: <b>555-0199</b></div><div class=\"ncm-cc__line\">Caller: <b>Dexter DeShawn</b></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001",
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.notice",
+      "embeds": 1,
+      "titleIncludes": "Trace result",
+      "textIncludes": [
+        "555-0199",
+        "Dexter DeShawn",
+        "Phone"
+      ],
+      "textExcludes": [
+        "<div"
+      ],
+      "suppressed": false
+    },
+    "users": [
+      {
+        "id": "gmUserId00000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserId0001",
+        "name": "Player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "encoder time card (public when the clock moved)",
+    "message": {
+      "content": "<div class=\"ncm-cc \"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\"><i class=\"fas fas fa-hourglass-half\"></i> Encoding took time</span><span class=\"ncm-cc__time\">2077.03.12 // 23:14</span></div><div class=\"ncm-cc__whisper\">GM only</div><div class=\"ncm-cc__line\">Lucy spent <b>2 hours</b> encoding the shard.</div><div class=\"ncm-cc__line\">The world clock has moved.</div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Shard Encoder"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.notice",
+      "embeds": 1,
+      "titleIncludes": "Encoding took time",
+      "textIncludes": [
+        "2 hours",
+        "Encoder"
+      ],
+      "textExcludes": [
+        "<div",
+        "GM only"
+      ]
+    }
+  },
+  {
+    "name": "access point card (public handout, Open button dropped)",
+    "message": {
+      "content": "<div class=\"ncm-ap-card\" style=\"--h-p:#ff9900;--h-a:#f7c948;--h-bg:#0b0b12;--h-tx:#e6ecf5;--h-tx2:#9aa4b8\">\n  <div class=\"ncm-ap-card__k\">// terminal<span>access point</span></div>\n  <div class=\"ncm-ap-card__t\"><span class=\"ncm-ap-card__ico\"><i class=\"fas fa-terminal\"></i></span>Arasaka Terminal 3</div>\n  <div class=\"ncm-ap-card__s\">Arasaka · Corpo Plaza</div>\n  <div class=\"ncm-ap-card__tags\"><span class=\"ncm-ap-card__tag\">2 accounts</span><span class=\"ncm-ap-card__tag\">CLASSIFIED</span></div>\n  <button type=\"button\" class=\"ncm-ap-card__open\" data-ncm-access='{&quot;kind&quot;:&quot;terminal&quot;,&quot;id&quot;:&quot;Item.term3&quot;}'><i class=\"fas fa-door-open\"></i>Log in</button>\n</div>",
+      "flavor": "",
+      "flags": {
+        "night-city-messenger": {
+          "access": {
+            "kind": "terminal",
+            "id": "Item.term3"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Night City Messenger"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.access-point",
+      "embeds": 1,
+      "titleIncludes": "Arasaka Terminal 3",
+      "textIncludes": [
+        "Arasaka · Corpo Plaza",
+        "2 accounts",
+        "CLASSIFIED",
+        "Terminal",
+        "Access point"
+      ],
+      "textExcludes": [
+        "Log in",
+        "data-ncm-access",
+        "Item.term3",
+        "<button"
+      ]
+    }
+  },
+  {
+    "name": "data leak (public): stripped body preview with credentials is not forwarded",
+    "message": {
+      "content": "<div class=\"ncm-leak-card\"><strong style=\"color:#ff5252\"><i class=\"fas fa-tower-broadcast\"></i> DATA LEAK</strong><div style=\"margin-top:4px\"><em>Recovered credentials</em> — dumped to the open Net from <b>Arasaka Terminal 3</b>.</div><div style=\"margin-top:4px;opacity:.8;font-size:12px\">netwatch-relay.ncpd.gov v.arasaka Hx9$kRel-2077…</div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "NET // LEAK"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.data-leak",
+      "embeds": 1,
+      "titleIncludes": "DATA LEAK",
+      "textIncludes": [
+        "Recovered credentials",
+        "Arasaka Terminal 3",
+        "NET // LEAK"
+      ],
+      "textExcludes": [
+        "Hx9$kRel-2077",
+        "v.arasaka",
+        "netwatch-relay",
+        "<div"
+      ]
+    }
+  },
+  {
+    "name": "backdoor credentials whisper: username and password never forwarded",
+    "message": {
+      "content": "<b>NCM backdoor:</b> account <b>bd_x7k2q</b> / <b>raven512</b> on Arasaka Terminal 3 (expires in ~24h). Reach it via \"Log in with another account\".",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001",
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.runner-delivery",
+      "embeds": 1,
+      "titleIncludes": "Backdoor delivered",
+      "textIncludes": [
+        "Arasaka Terminal 3",
+        "expires in ~24h",
+        "Credentials withheld"
+      ],
+      "textExcludes": [
+        "bd_x7k2q",
+        "raven512"
+      ]
+    }
+  },
+  {
+    "name": "keylog capture whisper: captured account name never forwarded",
+    "message": {
+      "content": "<b>NCM keylog:</b> KEYLOG // Arasaka Terminal 3: Takemura logged into \"g.takemura\". Type <b>g.takemura</b> at \"Log in with another account\" to reach that mailbox.",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001",
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.runner-delivery",
+      "embeds": 1,
+      "titleIncludes": "Keylog capture",
+      "textIncludes": [
+        "Arasaka Terminal 3",
+        "Takemura",
+        "withheld"
+      ],
+      "textExcludes": [
+        "g.takemura"
+      ]
+    }
+  },
+  {
+    "name": "resident-fired GM alert: forged backdoor username scrubbed",
+    "message": {
+      "content": "<b>NCM resident:</b> Resident &quot;backdoor account&quot; fired on Arasaka Terminal 3 — forged backdoor account &quot;bd_x7k2q&quot; (expires in ~24h).",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.gm-alert",
+      "embeds": 1,
+      "titleIncludes": "Resident program",
+      "textIncludes": [
+        "Arasaka Terminal 3",
+        "[redacted]"
+      ],
+      "textExcludes": [
+        "bd_x7k2q"
+      ]
+    }
+  },
+  {
+    "name": "expired-backdoor GM alert: username scrubbed",
+    "message": {
+      "content": "<b>NCM resident:</b> Backdoor account &quot;bd_x7k2q&quot; on Arasaka Terminal 3 expired and was closed.",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.gm-alert",
+      "embeds": 1,
+      "titleIncludes": "Resident program",
+      "textIncludes": [
+        "expired and was closed",
+        "[redacted]"
+      ],
+      "textExcludes": [
+        "bd_x7k2q"
+      ]
+    }
+  },
+  {
+    "name": "payload GM alert: username scrubbed",
+    "message": {
+      "content": "<b>NCM payload:</b> Lucy ran &quot;Backdoor&quot; on Arasaka Terminal 3 — forged backdoor &quot;bd_q9w8e&quot; (expires in ~24h).",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.gm-alert",
+      "embeds": 1,
+      "titleIncludes": "Payload",
+      "textIncludes": [
+        "Lucy ran",
+        "[redacted]"
+      ],
+      "textExcludes": [
+        "bd_q9w8e"
+      ]
+    }
+  },
+  {
+    "name": "trace GM alert: suppressed when the whisper resolves to GMs only",
+    "message": {
+      "content": "<b>NCM trace:</b> Lucy tripped a trace — net-hack on DARKNET (heat 62 · HOT).",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.gm-only",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gmUserId00000001",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "playerUserId0001",
+        "name": "Player",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "program-run whisper (SiphonFlow, plain text): not claimed, username scrubbed by htmlTransform",
+    "message": {
+      "content": "<b>Backdoor</b> ran on <b>Arasaka Terminal 3</b><br>forged backdoor &quot;bd_q9w8e&quot; (expires in ~24h)",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Backdoor"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Arasaka Terminal 3",
+        "[redacted]"
+      ],
+      "formattedContentExcludes": [
+        "bd_q9w8e"
+      ]
+    }
+  },
+  {
+    "name": "program-run whisper (UploadFlow inline card): not claimed, username scrubbed by htmlTransform",
+    "message": {
+      "content": "<div style=\"border-left:3px solid #19f3f7;padding:6px 10px;font-size:13px;line-height:1.5;background:rgba(25,243,247,.06);\"><b>Backdoor</b> ran on <b>Arasaka Terminal 3</b><br>forged backdoor \"bd_q9w8e\" (expires in ~24h)</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Backdoor"
+      },
+      "rolls": [],
+      "whisper": [
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "ran on",
+        "[redacted]"
+      ],
+      "formattedContentExcludes": [
+        "bd_q9w8e"
+      ]
+    }
+  },
+  {
+    "name": "backdoor whisper through plain formatText (htmlTransform) never leaks credentials",
+    "message": {
+      "content": "<b>NCM backdoor:</b> account <b>bd_x7k2q</b> / <b>raven512</b> on Arasaka Terminal 3 (expires in ~24h). Reach it via \"Log in with another account\".",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Gamemaster"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001",
+        "playerUserId0001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "night-city-messenger.runner-delivery",
+      "embeds": 1,
+      "formattedContentIncludes": [
+        "Credentials withheld",
+        "Arasaka Terminal 3"
+      ],
+      "formattedContentExcludes": [
+        "bd_x7k2q",
+        "raven512"
+      ]
+    }
+  },
+  {
+    "name": "htmlTransform redacts ICE-encrypted blocks in plain chat text",
+    "message": {
+      "content": "<p>Forwarding this:</p><div class=\"ncm-encrypted-text-block\" data-label=\"ICE-ENCRYPTED\">password is ghost123</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Forwarding this",
+        "ICE-ENCRYPTED",
+        "encrypted content"
+      ],
+      "formattedContentExcludes": [
+        "ghost123",
+        "<div"
+      ]
+    }
+  },
+  {
+    "name": "plain chat message is not claimed",
+    "message": {
+      "content": "<p>Preem work, choom. Drinks at the Afterlife?</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0
+    }
+  },
+  {
+    "name": "fixer-sale GM whisper (plain text) is not claimed",
+    "message": {
+      "content": "Lucy sold <em>Project Relic memo</em> for <b>2,000 eb</b> from Arasaka Terminal 3.",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "FIXER NET"
+      },
+      "rolls": [],
+      "whisper": [
+        "gmUserId00000001"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0
+    }
+  },
+  {
+    "name": "readout nested inside another element is not claimed (root must be top-level)",
+    "message": {
+      "content": "<div class=\"chat-card\"><div class=\"ncm-cc\"><div class=\"ncm-cc__rec\"><span class=\"ncm-cc__kind\">Nested</span></div></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0
+    }
+  }
+]

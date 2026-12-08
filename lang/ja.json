@@ -1,0 +1,247 @@
+{
+  "I18N.LANGUAGE": "日本語",
+  "foundrytodiscord": {
+    "name": "Foundry to Discord",
+    "description": "Foundry VTTのチャットメッセージをDiscordに送信するモジュールです。",
+    "ready": "Ready.",
+    "server": {
+      "stateOffline": "foundrytodiscord | サーバーステータスがOFFLINEになりました。",
+      "stateOfflineMessage": "サーバーステータスがOFFLINEになりました。"
+    },
+    "error": {
+      "editingEmbed": "埋め込み編集時エラー: {status} {statusText}",
+      "parserEmptyResult": "パーサが空の結果を返しました。",
+      "unknownRequestMethod": "不明なリクエストメソッド。",
+      "getMessageInfo": "メッセージ情報取得エラー:",
+      "sendToDiscord": "Discordの送信時にエラーが発生しました。F12でログを確認してください。",
+      "generic": "エラーが発生しました。",
+      "inviteURLNotSet": "招待URLが設定されていません！",
+      "failedParsing": "変換後、メッセージ送信に失敗しました: パーサが空の結果を返しました。",
+      "sendingToDiscord": "Discordの送信時にエラーが発生しました。F12でログを確認してください。"
+    },
+    "warning": {
+      "inviteURLNotSet": "招待URLが指定されていません！アバターの画像はDiscordに表示されません。"
+    },
+    "info": {
+      "sendToDiscordSuccess": "Discordへプレイヤー・ノートの送信が成功しました。",
+      "mediaLinksFound": "リンクが見つかりました。次のメディアをこれらのソースから追加します: {links}",
+      "successfullySent": "Discord送信成功。",
+      "attemptingRequest": "{method} リクエストを試みます...",
+      "unsuccessfulAttempt": "Discord上にメッセージが存在しないため、{msgChange} メッセージの試みは失敗しました。"
+    },
+    "autoping": {
+      "title": "自動通知マッパーツール",
+      "description": "これは@usernameがチャットでメンションされたときにそのDiscordユーザーに通知するツールです。キーワード（大文字小文字区別）を入力しDiscordユーザーIDかロールIDをアサインします。Foundryチャットでそのキーワードが書かれるたび、対応した通知がそのキーワードを置換します（例：fooをキーワードにしたなら、チャットで@fooと投稿するとDiscordユーザーfooにメンションが飛びます）。IDを取得するには、ユーザーか権限に右クリックして、IDをコピーしてください。この機能は開発者モードでのみ動作します。",
+      "selectType": "タイプを選択",
+      "user": "ユーザー",
+      "role": "権限",
+      "delete": "削除"
+    },
+    "threadedchat": {
+      "title": "シーン-スレッドマッピング",
+      "description": "シーンを選択し、Discordのスレッドに連携してみましょう！シーンでのチャットは連携したスレッドに送られ、デフォルトのウェブフックURLやロール用ウェブフックURLを無視します。スレッドのIDを取得するには、Discord上のスレッドを右クリックし、スレッドIDをコピーしてください。Discordが開発者モードになっていることを忘れずに。メッセージはチャットスレッドIDに送られ、ロールスレッドIDは主ウェブフックURLとロールウェブフックURLのそれぞれに送られます。どちらかを空欄にできますが、スレッドIDを更新したい場合、エントリーを全て削除する必要があります。",
+      "selectScene": "シーン選択",
+      "delete": "削除"
+    },
+    "modulePrefix": "foundrytodiscord",
+    "logs": {
+      "inviteURLNotSet": "招待URLが設定されていません！画像は送信されませんでした。",
+      "serverStateOffline": "サーバーステータスがOFFLINEに設定されました",
+      "errorEditingEmbed": "埋め込み編集エラー: {status} {statusText}",
+      "systemDetected": "ゲームシステム「{systemId}」が検出されました。",
+      "systemNotSupported": "ゲームシステム「{systemId}」は完全にサポートされていません。「汎用」モードを使用します。",
+      "systemNotSupportedRollEmbeds": "ゲームシステム\"{systemId}\"は特殊ロール埋め込みに対応していません。",
+      "autoUuidEmbedItemNotExist": "UUID埋め込みが自動生成できませんでした: アイテムが存在しません。",
+      "limitingTo10Pages": "10ページに制限します...",
+      "couldNotParseDice": "特殊なロール構造によりダイスを解析できませんでした。",
+      "deletingMessagesQuickly": "短時間で２つ以上のメッセージを削除しようとしています。思考中...",
+      "deletionRescuePartyTriggered": "削除救援隊が起動されました！同時に１０以上の削除が検知されました。",
+      "deletionRescuePartyMessage": "ඞඞඞඞඞ お呼びですか？私たちがメッセージ・キューをきれいにしますよ！ ඞඞඞඞඞ",
+      "requestQueueCleared": "リクエスト・キューがクリアされました。5秒後に次をリクエストします...",
+      "deletionRescuePartyNotTriggered": "削除救援隊が起動されませんでした。処理中...",
+      "requestSucceeded": "{method} リクエスト成功。",
+      "rateLimitExceeded": "レート制限を超えました！次のリクエストは{seconds}秒後に実行されます。",
+      "fetchError": "取得エラー／Fetch error: {status}",
+      "requestDiscarded": "２回の再試行後にリクエストをキューから除外しました。",
+      "retrying": "再試行中...",
+      "autoPingConfigRendering": "[AutoPingConfig] Rendering with autoPingMap:",
+      "attemptingEditServerStatus": "サーバーステータスの変更を試みています...",
+      "falseAlarmResetServerStatus": "誤発報...サーバーステータスをリセットしています。",
+      "polyglotFailedLanguagePath": "Polyglot連携用の特定の言語パス\"{path}\"をもつプレイヤー所有のアクターが見つかりませんでした。",
+      "polyglotIntegrationFailed": "エラーによりPolyglotとの統合に失敗しました: {error}",
+      "cprRegistryFailed": "Cyberpunk RED card registry failed, falling back to the generic parser: {error}",
+      "cprHandlerFailed": "Card handler \"{id}\" failed and was skipped: {error}",
+      "cprTransformFailed": "HTML transform \"{id}\" failed and was skipped: {error}",
+      "cprHtmlCleanupFailed": "Cyberpunk RED HTML cleanup failed: {error}"
+    },
+    "notifications": {
+      "errorSendingToDiscord": "Discordの送信時にエラーが発生しました。F12でログを確認してください。",
+      "successfullySentToDiscord": "Discordへの送信に成功しました。",
+      "journalPageNotSupported": "この資料ページのタイプはサポートされていません。",
+      "journalPagesNotSupported": "１つまたはそれ以上の資料ページが自動的なDiscord送信をサポートしていません。テキストと画像のみサポートされています。",
+      "editLongerThanDiscordMessages": "Foundry to Discordはメッセージを編集しようとしましたが、編集結果がメッセージにリンクされたDiscordメッセージより長いです。",
+      "fillOutAllFields": "すべてのフィールドを埋めてください。"
+    },
+    "loginMonitor": {
+      "userConnectionStatus": "ユーザー： {userName} {action} {direction} {worldTitle}. __**({activeUsers}/{totalUsers})**__",
+      "adminClosedServer": "管理者がサーバーを閉じました。"
+    },
+    "statusMonitor": {
+      "setupTitle": "サーバーステータス設定手順",
+      "setupDescription": "**重要**: このモジュールの制限として、ゲームマスターのアカウントがオンライン時*のみ*、ワールドがオンライン状態だと検知できます。また、このメッセージをOFFLINEにするにはコマンド'ftd serveroff'が必要です。\n\n**手順 1:** このメッセージをピン止めし、チャンネル内の誰もが見れるようにします。\n**手順 2**: このメッセージを右クリックし、**\"メッセージIDをコピー\"**をクリックします。この選択肢が表示されるには、Discordの**ユーザー設定 > 詳細設定 > 開発者モード** が **ON** である必要があります。\n**手順 3**: **設定 > Foundry to Discord > サーバーステータスメッセージID**に行き、手順2でコピーしたIDを**貼り付け**ます。その後変更を保存すると、ワールドが再起動されるはずです。\n**手順 4**: ワールドが再起動後にこのメッセージを再度ご確認ください。正しいサーバーステータスが表示されているはずです。",
+      "serverStatusTitle": "サーバーステータス: {worldId}",
+      "onlineStatus": "## ONLINE",
+      "offlineStatus": "## OFFLINE",
+      "inviteLink": "**招待リンク: **{inviteURL}",
+      "activeUsers": "__**{activeUsers}/{totalUsers} アクティブユーザー**__",
+      "offlineFooter": "Foundry上でGMに\"ftd serveroff\"と入力してもらえればサーバーステータスがOFFLINEに切り替わります。これは次にGMがログインするまで継続します。"
+    },
+    "settings": {
+      "inviteURL": {
+        "name": "ゲーム招待URL",
+        "hint": "ゲームセッションのための招待用リンク（URL）を設定してください。ドメインが公開されていることを事前にご確認くださいね！URLが正しいのか確認するためには、<https://あなたのURL.例>/modules/foundrytodiscord/src/images/defaultavatar.png を開いてみてください(当然ながら<>は除いてください)。正常なら、デフォルトのFoundryVTTアイコンが表示されるはずです！"
+      },
+      "webHookURL": {
+        "name": "ウェブフックURL",
+        "hint": "チャットメッセージを送る宛先であるdiscordチャンネルのウェブフックURLを設定してください。空欄の場合、Foundry to Discordは通常のチャットメッセージを無視します。"
+      },
+      "rollWebHookURL": {
+        "name": "ロール用ウェブフックURL",
+        "hint": "ダイスのロール結果を送る宛先であるウェブフックURLを設定してください。空欄の場合、Foundry to Discordはロール結果を無視します。上記と同じウェブフックURLを使用できます。"
+      },
+      "cprRollsToRollWebhook": {
+        "name": "Send Cyberpunk RED rolls to the Roll Webhook",
+        "hint": "When on, Cyberpunk RED roll cards (skill, attack, damage, death save, NET rolls... and the dice results of supported companion modules) go to the Roll Webhook URL if one is set, otherwise to the main Webhook URL. When off, they always go to the main Webhook URL (the previous behaviour)."
+      },
+      "serverStatusMessage": {
+        "name": "サーバーステータスメッセージを有効化",
+        "hint": "チェックをつけるとこのワールドがオンラインかどうかを検知できるようになります。サーバーが再起動された時、ウェブフックURLと招待リンクを設定してある前提で、初期設定の手順をそちらに送信します。これが有効化された後に、この設定画面に戻ってきてください。"
+      },
+      "messageID": {
+        "name": "サーバーステータスメッセージID",
+        "hint": "このワールドがオンライン・オフライン状態を検知するためにモジュールが編集する、discordのメッセージIDです。ウェブフックURLを設定したチャンネルに送信された手順を行ってください。空欄の場合、再起動後にウェブフックURL先へ新しく手順メッセージを送信します。"
+      },
+      "showInvite": {
+        "name": "招待リンクを表示",
+        "hint": "チェックをつけると、サーバーステータスメッセージにこのワールドの公開招待リンクを追記します。"
+      },
+      "userMonitor": {
+        "name": "ユーザーのログイン・ログアウトを監視",
+        "hint": "Foundry to Discordはウェブフックにユーザーの接続・切断した時にメッセージを送信します。"
+      },
+      "prettierEmojis": {
+        "name": "外部絵文字を使用",
+        "hint": "このMODに他のDiscordサーバーからの外部絵文字の使用許可を与え、ユーザー体験を向上させましょう！@everyone権限でチャンネル/サーバーに外部絵文字が有効になっていることを確認してください。"
+      },
+      "ignoreWhispers": {
+        "name": "秘匿・プライベートロールを無視",
+        "hint": "チェックを外すと、Foundry to Discordは秘匿とプライベートロールを検知できるようになり、他のメッセージのようにウェブフックへ送信します。"
+      },
+      "allowNoGM": {
+        "name": "GM不在でもチャットミラーリングを許可",
+        "hint": "チェックしてある場合、Foundry to DiscordはGMがワールドに不在でもメッセージをミラーリングします。"
+      },
+      "allowPlayerSend": {
+        "name": "『Discordに送信』を全員に有効化",
+        "hint": "チェックしてある場合、プレイヤーはチャット欄のコンテキスト（右クリック）メニューから\"Discordに送信\"が選べるようになります。\"プレイヤーメモ用ウェブフックURL\"が記入済みの場合\"プレイヤーメモに送信\"も選べるようになります。"
+      },
+      "notesWebHookURL": {
+        "name": "プレイヤーメモ用ウェブフックURL",
+        "hint": "これはプレイヤーのメモ用のウェブフックです。\" _ をプレイヤーメモに送信\"がクリックされた時に使用されます。 (この選択肢はURLが記載されていないとウィンドウや右クリックメニューに表示されません)"
+      },
+      "showDescription": {
+        "name": "チャットカードの説明を表示",
+        "hint": "チェックを外すとチャットカードの説明文がDiscordへ送信されなくなります。例えば、長い呪文の説明文をログ取得したくない時などに便利です。"
+      },
+      "sendEmbeds": {
+        "name": "チャットカード埋め込みを表示",
+        "hint": "チェックを外すと、チャットカードの説明文がDiscordへ送信されなくなります。 (そのチャットカードに付随する、midi-qolなどのダイスのロール結果は引き続き送信されます)"
+      },
+      "showFormula": {
+        "name": "可能な限りロール計算式を表示",
+        "hint": "チェックをつけると、埋め込みに可能な限りダイスロールの計算式を表記します。この設定はロール計算式の可視性に関する基礎ルールより優先されません。例えば、これにチェックがついていてもGMのロールの大半は隠されます。そしてGMロールの計算式はGMロールの詳細を秘匿設定が\"なし\"の時のみ、midi-qolで表記されます。"
+      },
+      "enablePolyglot": {
+        "name": "(Polyglot) 言語チェックを有効化",
+        "hint": "チェックを外すとPolyglotとFoundry to Discordの連携を無効化されます。"
+      },
+      "includeOnly": {
+        "name": "(Polyglot) はこれらの言語だけ理解できます:",
+        "hint": "Discordへ送る際、カンマ「,」で区切られた言語リストにある言語のメッセージのみ理解するようになります。空欄にするとデフォルトのPolyglot挙動を使用します。"
+      },
+      "includeLanguage": {
+        "name": "(Polyglot) 言語をメッセージに表示",
+        "hint": "メッセージが共通語でない場合、言語を表記します。"
+      },
+      "polyglotShowMode": {
+        "name": "(Polyglot) 曖昧化されたメッセージ、元のメッセージ、または両方を表示",
+        "hint": "手書き言語のメッセージは曖昧化されません",
+        "choices": {
+          "showOriginal": "誰も分からないメッセージのみ曖昧化する",
+          "showIfOne": "曖昧化するが、誰かが理解できるならネタバレに原文を表示",
+          "showAll": "曖昧化するが、ネタバレに原文を表示"
+        }
+      },
+      "enableAnon": {
+        "name": "(Anonymous) 代替の名前を使用",
+        "hint": "Anonymous MODをDiscordのメッセージで使用し、説明文やフッターにある名前を代替にしたり、取り除きます。通常状態でメタ情報を限定したい場合はチェックを外さないでください。"
+      },
+      "forceShowNames": {
+        "name": "強制的にDiscordへ名前表示",
+        "hint": "チェックをつけると、コマ名の表示形式に関わらずうDiscord上のメッセージにコマ名を強制表記します。デフォルトの挙動ではプレイヤーが見れる時のみコマ名が表記されます。この設定はAnonymousより優先されます。"
+      },
+      "forceShowRolls": {
+        "name": "GMロール結果、ダイス計算式、詳細を強制表示",
+        "hint": "チェックをつけると、このモジュールはGMロールの詳細を隠さなくなります。計算式とロール結果を表記するには\"可能な限りロール計算式を表示\"にもチェックが必要です。これは公開ロールにのみ影響し、他のメタ情報は非表示のままです。"
+      },
+      "autoUuidEmbed": {
+        "name": "UUIDリンクメッセージの自動埋め込み",
+        "hint": "チェックをつけると、アイテムの説明か資料メッセージが最大で10件のアイテムリンクまたは資料ページまでの、UUIDリンクだけが記載されたメッセージを自動的に埋め込み結合します。非常に長い資料を送信する場合、Foundry上でUUIDリンクを含んだメッセージを削除すると、Discord側の長い埋め込みも取り除かれます。"
+      },
+      "showAuthor": {
+        "name": "埋め込みにユーザー名を表示",
+        "hint": "チェックをつけると、メッセージ送信者のFoundryユーザー名とアバター（存在していれば）を埋め込みに含めます。"
+      },
+      "disableDeletions": {
+        "name": "メッセージ削除無効化",
+        "hint": "チェックをつけると、Foundryで削除されたメッセージはDiscord webhookと同期されません。"
+      },
+      "disableMessages": {
+        "name": "チャットミラーリングを無効化",
+        "hint": "チェックをつけると、新規チャット・メッセージの検知を無効にします。Foundry to DiscordをAPIまたはサーバーステータスメッセージのために使用したい場合はこれを有効化しても良いでしょう。"
+      }
+    },
+    "cpr": {
+      "result": "Result",
+      "roll": "Roll",
+      "total": "Total",
+      "damage": "Damage",
+      "dice": "Dice",
+      "breakdown": "Breakdown",
+      "modifiers": "Modifiers",
+      "critSuccess": "Critical Success!",
+      "critFailure": "Critical Failure!",
+      "critSuccessDetail": "(exploding 10: +{value})",
+      "critFailureDetail": "(imploding 1: -{value})",
+      "critInjury": "Critical Injury!",
+      "critInjuryDetail": "Two or more 6s: +{bonus} bonus damage",
+      "ablation": "Armor Ablation",
+      "nonLethal": "Non-lethal",
+      "nonLethalValue": "Cannot reduce a target below 1 HP",
+      "ignoreArmor": "Ignores Armor",
+      "ignoreArmorPercent": "{percent}% of SP",
+      "ignoreBelowSP": "below SP {sp}",
+      "targets": "Targets",
+      "location": "Location",
+      "netDamage": "NET damage (ignores armor, no critical injuries)",
+      "humanityLost": "Humanity Lost",
+      "criticalInjury": "Critical Injury",
+      "hpReduced": "HP Reduced",
+      "rezReduced": "REZ Reduced",
+      "armorChanges": "Armor",
+      "shieldDamage": "Shield Damage",
+      "itemCard": "Item",
+      "ridingTheEdge": "Riding the Edge"
+    }
+  }
+}

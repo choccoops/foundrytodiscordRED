@@ -1,0 +1,1240 @@
+[
+  {
+    "name": "skill roll (Handgun), plain",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n<div class=\"text-normal text-semi text-nowrap\"\n     data-tooltip=\"\n         Wound State\n         : -2\n         <br/>\n       \">\n  Total Mods: -2\n</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "titleIncludes": "Handgun",
+      "textIncludes": [
+        "__17__",
+        "REF + 8",
+        "Handgun + 6",
+        "Total Mods: -2",
+        "Wound State: -2",
+        "`5`"
+      ],
+      "textExcludes": [
+        "<div",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill roll, crit success (exploding 10)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/>\n<i class=\"fas fa-plus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_6.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">30</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "titleIncludes": "Handgun",
+      "textIncludes": [
+        "__30__",
+        "Critical Success!",
+        "exploding 10: +6",
+        "`10` + `6`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<img"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "stat roll (BODY), crit failure (imploding 1)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        BODY\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_1_fail.svg\"/>\n<i class=\"fas fa-minus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_6.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">2</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">BODY + 7</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.stat-roll",
+      "embeds": 1,
+      "titleIncludes": "BODY",
+      "textIncludes": [
+        "__2__",
+        "Critical Failure!",
+        "imploding 1: -6",
+        "BODY + 7"
+      ],
+      "textExcludes": [
+        "<div",
+        "Critical Success"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "role ability roll (Maker)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Maker Field Expertise\n      </div>\n      <div class=\"text-center text-small\">\n        Role Ability\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">22</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">\n              Ability Rank: 4\n            </div>\n<div class=\"text-normal text-nowrap\">\n                TECH: 6\n              </div>\n<div class=\"text-normal\">\n                Basic Tech: 5\n              </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.role-roll",
+      "embeds": 1,
+      "titleIncludes": "Maker Field Expertise",
+      "textIncludes": [
+        "__22__",
+        "Ability Rank: 4",
+        "Basic Tech: 5",
+        "Role Ability"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "ranged attack (Assault Rifle, AP ammo, luck)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll Damage\"></i>\n          </a>\n        </div>\n        <div class=\"rollcard-subtitle-2-center text-small\">\n          Armor-Piercing\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_6.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">22</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              REF + 8\n            </div>\n<div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n<div class=\"text-normal text-semi text-nowrap\"\n     data-tooltip=\"\n         Smartgun Link\n         : +1\n         <br/>\n       \n         Wound State\n         : -2\n         <br/>\n       \">\n  Total Mods: -1\n</div>\n<div class=\"text-normal text-semi text-nowrap\">\n  LUCK: 3\n</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.attack",
+      "embeds": 1,
+      "titleIncludes": "Militech Assault Rifle",
+      "textIncludes": [
+        "__22__",
+        "Attack",
+        "Armor-Piercing",
+        "Shoulder Arms + 6",
+        "LUCK: 3",
+        "Smartgun Link: +1"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "aimed shot at the head",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Aimed Shot\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"head\"\n             data-attack-type=\"aimed\"\n             data-token-id=\"\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_9.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">15</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"text-normal text-semi\">\n            Location: Head\n          </div>\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">Handgun + 6</div>\n<div class=\"text-normal text-semi text-nowrap\"\n     data-tooltip=\"\n         Aimed Shot Penalty\n         : -8\n         <br/>\n       \">\n  Total Mods: -8\n</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.aimed-attack",
+      "embeds": 1,
+      "titleIncludes": "Heavy Pistol",
+      "textIncludes": [
+        "__15__",
+        "Aimed Shot",
+        "Location: Head",
+        "Aimed Shot Penalty: -8"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "autofire attack",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Autofire\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-attack-type=\"autofire\"\n             data-token-id=\"\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_8.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">21</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">Autofire + 5</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.autofire",
+      "embeds": 1,
+      "titleIncludes": "Autofire",
+      "textIncludes": [
+        "__21__",
+        "Autofire + 5"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "suppressive fire",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Suppressive Fire\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-attack-type=\"suppressive\"\n             data-token-id=\"\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_3.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">16</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">Autofire + 5</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.suppressive-fire",
+      "embeds": 1,
+      "titleIncludes": "Suppressive Fire",
+      "textIncludes": [
+        "__16__"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage roll, critical injury (two 6s) with targets",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Damage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"20\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"bullet\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply Damage\"></i>\n          </a>\n        </div>\n        <div class=\"rollcard-subtitle-2-center text-small\">\n            Armor-Piercing\n          </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/red/d6_6_preem.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/red/d6_6_preem.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_3.svg\"/>\n        </div>\n        <div class=\"d6-number-div\">\n            <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">20</span>\n            </a>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"text-normal text-semi\">\n              Critical Damage:\n              5\n            </div>\n          <div class=\"d6-data-details hide\">\n              <div class=\"text-normal text-semi text-nowrap\"\n     data-tooltip=\"\n         Roll Formula\n         : +5\n         <br/>\n       \">\n  Total Mods: 5\n</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n    <br/>\n    <div class=\"rollcard-top\">\n      <div class=\"cpr-block chat-rollTitle-stat\">\n        <div class=\"text-center text-padding-top text-normal\">\n          Apply damage to the following token(s).\n        </div>\n        <div class=\"rollcard-subtitle\"></div>\n      </div>\n    </div>\n    <div class=\"rollcard-bottom\">\n      <div class=\"cpr-block\">\n          <br/>\n          <div class=\"text-left text-small\">\n            1.  Tyger Claws Ganger\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"local\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"tok1\"\n             data-total-damage=\"20\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"bullet\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply Damage\"></i>\n          </a>\n        </div>\n          <br/>\n          <div class=\"text-left text-small\">\n            2.  Maelstrom Ganger\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"local\"\n             data-actor-id=\"npc2\"\n             data-token-id=\"tok2\"\n             data-total-damage=\"20\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"bullet\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply Damage\"></i>\n          </a>\n        </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "titleIncludes": "Heavy Pistol",
+      "textIncludes": [
+        "__20__",
+        "Critical Injury!",
+        "+5 bonus damage",
+        "`6` `6` `3`",
+        "3d6",
+        "Armor Ablation",
+        "\"2\"",
+        "Tyger Claws Ganger",
+        "Maelstrom Ganger",
+        "Armor-Piercing"
+      ],
+      "textExcludes": [
+        "Critical Damage:",
+        "<a"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "autofire damage x3, no crit",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Autofire Damage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"18\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"bullet\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_4.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_2.svg\"/>\n        </div>\n        <div class=\"d6-number-div\">\n            \n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">18</span>\n            \n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"text-normal text-semi\">\n              Autofire! (x3)\n            </div>\n          <div class=\"d6-data-details hide\">\n              \n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "titleIncludes": "Autofire Damage",
+      "textIncludes": [
+        "__18__",
+        "Autofire! (x3)",
+        "2d6"
+      ],
+      "textExcludes": [
+        "Critical Injury"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "aimed damage to the head, rubber ammo",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Damage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"10\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"head\"\n             data-damage-lethal=\"false\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"bullet\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply Damage\"></i>\n          </a>\n        </div>\n        <div class=\"rollcard-subtitle-2-center text-small\">\n            Rubber\n          </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_5.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_1.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_4.svg\"/>\n        </div>\n        <div class=\"d6-number-div\">\n            \n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">10</span>\n            \n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"text-normal text-semi\">\n              Location: Head\n            </div>\n          <div class=\"d6-data-details hide\">\n              \n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__10__",
+        "Location: Head",
+        "Non-lethal",
+        "Rubber"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "program damage (Sword, brain damage)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Sword\n      </div>\n      <div class=\"rollcard-subtitle\">\n          <div class=\"rollcard-subtitle-center text-small\">\n            Damage\n          </div>\n        <div class=\"rollcard-subtitle-right\">\n        <a class=\"clickable\"\n           data-action=\"applyDamage\"\n           data-scope=\"global\"\n           data-total-damage=\"9\"\n           data-bonus-damage=\"0\"\n           data-damage-location=\"brain\"\n           data-ablation=\"0\"\n           data-ignore-armor-percent=\"0\">\n          <i class=\"fas fa-bolt\"\n             data-tooltip=\"Apply Damage\"></i>\n        </a>\n      </div>\n    </div>\n  </div>\n</div>\n<div class=\"rollcard-bottom\">\n  <div class=\"cpr-block\">\n    <div class=\"d6-rollcard-data\">\n      <div class=\"d6-dice-div\">\n          <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_3.svg\"/>\n          <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_6.svg\"/>\n          <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_6.svg\"/>\n      </div>\n      <div class=\"d6-number-div\">\n          <span class=\"clickable\"\n                data-action=\"toggleVisibility\"\n                data-visible-element=\"d6-data-details\">15</span>\n      </div>\n      <div class=\"d6-data-div\">\n        <!-- Net damage does not critical -->\n        <div class=\"d6-data-details hide\">\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Spider Murphy",
+        "actor": "pc1"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-damage",
+      "embeds": 1,
+      "titleIncludes": "Sword",
+      "textIncludes": [
+        "__15__",
+        "NET damage"
+      ],
+      "textExcludes": [
+        "Critical Injury!"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "critical injury table roll",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Broken Arm\n      </div>\n      <div class=\"text-center text-small\">\n        Critical Injuries (Body)\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_2.svg\"/>\n            <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_6.svg\"/>\n        </div>\n        <div class=\"d6-number-div\">\n          <span class=\"clickable\"\n                data-action=\"toggleVisibility\"\n                data-visible-element=\"d6-data-details\">\n            8\n          </span>\n        </div>\n        <div class=\"rollcard-critinjury-data text-padding-bottom-small\">\n          <img class=\"rollcard-critinjury-icon\"\n               src=\"systems/cyberpunk-red-core/icons/critical-injuries/broken-arm.svg\"/>\n            <a class=\"clickable text-padding-left-small\"\n               data-action=\"displayInjury\"\n               data-item-name=\"Broken Arm\"\n               data-item-comp=\"cyberpunk-red-core.internal_critical-injuries\">\n              Broken Arm\n            </a>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.critical-injury",
+      "embeds": 1,
+      "titleIncludes": "Broken Arm",
+      "textIncludes": [
+        "__8__",
+        "Critical Injuries (Body)",
+        "`2` `6`"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "death save, success",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Death Save\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"\n             text-massive\n             text-center\n               roll-success\n             \">\n        Success\n      </div>\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n              <img class=\"d10\"\n                   src=\"systems/cyberpunk-red-core/icons/dice/red/d10_3.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              4\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              BODY: 6\n            </div>\n              <span class=\"text-normal text-nowrap text-semi\">\n                Death Penalty: 1\n              </span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.death-save",
+      "embeds": 1,
+      "titleIncludes": "Death Save",
+      "textIncludes": [
+        "Success",
+        "__4__",
+        "BODY: 6",
+        "Death Penalty: 1"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "death save, failure",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Death Save\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"\n             text-massive\n             text-center\n               roll-failure\n             \">\n        Failure\n      </div>\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n              <img class=\"d10\"\n                   src=\"systems/cyberpunk-red-core/icons/dice/red/d10_9.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              10\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              BODY: 6\n            </div>\n              <span class=\"text-normal text-nowrap text-semi\">\n                Death Penalty: 1\n              </span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.death-save",
+      "embeds": 1,
+      "textIncludes": [
+        "Failure",
+        "__10__"
+      ],
+      "textExcludes": [
+        "Success"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "facedown",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Facedown\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_4.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">12</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">\n              COOL: 6\n            </div>\n<div class=\"text-normal text-nowrap\">\n              Reputation: 2\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.facedown",
+      "embeds": 1,
+      "titleIncludes": "Facedown",
+      "textIncludes": [
+        "__12__",
+        "COOL: 6",
+        "Reputation: 2"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "humanity loss (Cyberarm, 2d6)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Humanity Loss\n      </div>\n      <div class=\"text-center text-small\">Cyberarm</div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n          <div class=\"d6-dice-div\">\n              <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_4.svg\"/>\n              <img class=\"d6\" src=\"systems/cyberpunk-red-core/icons/dice/black/d6_3.svg\"/>\n          </div>\n        <div class=\"d6-number-div\">\n          <span class=\"\">7</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details\"></div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.humanity-loss",
+      "embeds": 1,
+      "titleIncludes": "Cyberarm",
+      "textIncludes": [
+        "Humanity Lost",
+        "__7__",
+        "`4` `3`"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "initiative",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Initiative\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_6.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">14</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.initiative",
+      "embeds": 1,
+      "titleIncludes": "Initiative",
+      "textIncludes": [
+        "__14__",
+        "REF + 8"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "cyberdeck interface ability (Zap)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Zap\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n            <a class=\"clickable\"\n               data-action=\"rollDamage\"\n               data-actor-id=\"pc1\"\n               data-damage-location=\"brain\"\n               data-token-id=\"\"\n               data-item-id=\"deck1\"\n               data-program-id=\"zap\">\n              <i class=\"fas fa-droplet red-fg\"\n                 data-tooltip=\"CPR.actorSheets.commonActions.rollDamage\"></i>\n            </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">13</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">Netrunner: 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Spider Murphy",
+        "actor": "pc1"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.cyberdeck",
+      "embeds": 1,
+      "titleIncludes": "Zap",
+      "textIncludes": [
+        "__13__",
+        "Netrunner: 6",
+        "Attack"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "cyberdeck interface ability (Pathfinder, no damage)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Pathfinder\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            Netrunner Role Ability\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">11</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">Netrunner: 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Spider Murphy",
+        "actor": "pc1"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.cyberdeck",
+      "embeds": 1,
+      "titleIncludes": "Pathfinder",
+      "textIncludes": [
+        "__11__"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "program attack (Sword)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Sword\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Attack\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n              <a class=\"clickable\"\n                 data-action=\"rollDamage\"\n                 data-actor-id=\"pc1\"\n                 data-damage-location=\"brain\"\n                 data-token-id=\"\"\n                 data-item-id=\"deck1\"\n                 data-program-id=\"prog1\">\n                <i class=\"fas fa-droplet red-fg\"\n                   data-tooltip=\"CPR.actorSheets.commonActions.rollDamage\"></i>\n              </a>\n          </div>\n          <div class=\"rollcard-subtitle-2-center text-small\">\n            Anti-Program Attacker\n            </div>\n          </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/>\n<i class=\"fas fa-plus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_3.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">25</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">ATK + 3</div>\n<div class=\"text-normal text-semi\">Interface + 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-attack",
+      "embeds": 1,
+      "titleIncludes": "Sword",
+      "textIncludes": [
+        "__25__",
+        "Anti-Program Attacker",
+        "Critical Success!"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Black ICE stat roll (Hellhound ATK), GM-rolled",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Hellhound\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            ATK\n        </div>\n        <div class=\"rollcard-subtitle-right\"></div>\n        <div class=\"rollcard-subtitle-2-center text-small\">\n            Anti-Personnel Black ICE\n          </div>\n        </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_4.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">10</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">ATK + 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Hellhound",
+        "actor": "npc1"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-stat",
+      "embeds": 1,
+      "titleIncludes": "Hellhound",
+      "textIncludes": [
+        "__10__",
+        "Black ICE"
+      ],
+      "textExcludes": [
+        "ATK + 6",
+        "Breakdown"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage application (headshot, armor ablated)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Damage Dealt To\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">Tyger Claws Ganger</div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"reverseDamage\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"\"\n             data-hp-reduction=\"23\"\n             data-location=\"head\"\n             data-ablation=\"2\"\n             data-shield-ablation=\"0\">\n            <i class=\"fas fa-rotate-left\"\n               data-tooltip=\"Reverse Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"cpr-d6-rollcard-data\"></div>\n      <div class=\"d6-dice-div\"></div>\n      <div class=\"d6-number-div\">\n        <div class=\"text-center\">\n          <a> <span class=\"clickable text-semi\"\n       data-action=\"toggleVisibility\"\n       data-visible-element=\"d6-data-details\">23</span> </a>\n        </div>\n      </div>\n        <div class=\"text-normal text-semi\">\n          <div class=\"text-right\">\n            Location: Head\n          </div>\n        </div>\n      <div class=\"d6-data-div\">\n        <div class=\"d6-data-details hide\">\n          <div class=\"text-right text-normal\">\n                  Damage Rolled: <span class=\"text-semi\">20</span>\n                </div>\n<div class=\"text-right text-normal\">\n                  Reduced By Armor: <span class=\"text-semi\">-11</span>\n                </div>\n<div class=\"text-right text-normal\">\n                  Headshot Damage (x2): <span class=\"text-semi\">18</span>\n                </div>\n<div class=\"text-right text-normal\">\n                  Critical Damage: <span class=\"text-semi\">+5</span>\n                </div>\n<hr/>\n<div class=\"text-right text-normal\">\n                  HP Reduced By: <span class=\"text-semi\">23</span>\n                </div>\n<div class=\"text-right text-normal\">\n                  Armor Ablation: <span class=\"text-semi\">2</span>\n                </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Tyger Claws Ganger"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-application",
+      "embeds": 1,
+      "titleIncludes": "Tyger Claws Ganger",
+      "textIncludes": [
+        "HP Reduced",
+        "__23__",
+        "Location: Head",
+        "Armor Ablation",
+        "Headshot Damage (x2)",
+        "Reduced By Armor",
+        "-11"
+      ],
+      "textExcludes": [
+        "<span",
+        "<hr"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "damage application, armor stopped it",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Damage Dealt To\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">Rogue</div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"reverseDamage\"\n             data-actor-id=\"pc1\"\n             data-token-id=\"\"\n             data-hp-reduction=\"0\"\n             data-location=\"body\"\n             data-ablation=\"0\"\n             data-shield-ablation=\"0\">\n            <i class=\"fas fa-rotate-left\"\n               data-tooltip=\"Reverse Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"cpr-d6-rollcard-data\"></div>\n      <div class=\"d6-dice-div\"></div>\n      <div class=\"d6-number-div\">\n        <div class=\"text-center\">\n          <a> <span class=\"clickable text-semi\"\n       data-action=\"toggleVisibility\"\n       data-visible-element=\"d6-data-details\">0</span> </a>\n        </div>\n      </div>\n      <div class=\"d6-data-div\">\n        <div class=\"d6-data-details hide\">\n          <div class=\"text-center text-normal\">\n                    The damage did not penetrate the armor.\n                  </div>\n<hr/>\n<div class=\"text-right text-normal\">\n                  Damage Rolled: <span class=\"text-semi\">9</span>\n                </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Rogue"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-application",
+      "embeds": 1,
+      "textIncludes": [
+        "__0__",
+        "did not penetrate",
+        "Damage Rolled"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "damage application to a demon (REZ)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Damage Dealt To\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">Imp</div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"reverseDamage\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"\"\n             data-hp-reduction=\"6\"\n             data-location=\"\"\n             data-ablation=\"\"\n             data-shield-ablation=\"0\">\n            <i class=\"fas fa-rotate-left\"\n               data-tooltip=\"Reverse Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"cpr-d6-rollcard-data\"></div>\n      <div class=\"d6-dice-div\"></div>\n      <div class=\"d6-number-div\">\n        <div class=\"text-center\">\n          <a> <span class=\"clickable text-semi\"\n       data-action=\"toggleVisibility\"\n       data-visible-element=\"d6-data-details\">6</span> </a>\n        </div>\n      </div>\n      <div class=\"d6-data-div\">\n        <div class=\"d6-data-details hide\">\n          <div class=\"text-right text-normal\">\n              REZ reduced by: <span class=\"text-semi\">6</span>\n            </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Imp"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-application",
+      "embeds": 1,
+      "textIncludes": [
+        "REZ Reduced",
+        "__6__"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "/red 1d10+3 base roll with description",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Roll (1d10)\n      </div>\n        <div class=\"rollcard-subtitle\">\n          <div class=\"rollcard-subtitle-center text-small\">\n            Climbing the Arasaka tower\n          </div>\n        </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n              <img class=\"d10\"\n                   src=\"systems/cyberpunk-red-core/icons/dice/black/d10_7.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">10</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n              <div class=\"text-normal text-semi text-nowrap\"\n     data-tooltip=\"\n         Roll Formula\n         : +3\n         <br/>\n       \">\n  Total Mods: 3\n</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.base-roll",
+      "embeds": 1,
+      "titleIncludes": "Roll (1d10)",
+      "textIncludes": [
+        "__10__",
+        "Climbing the Arasaka tower",
+        "Roll Formula: +3",
+        "`7`"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "GM-hidden: NPC skill roll by GM hides breakdown and die faces",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/>\n<i class=\"fas fa-plus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">28</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 7</div>\n<div class=\"text-normal text-semi\">Handgun + 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "titleIncludes": "Handgun",
+      "textIncludes": [
+        "__28__",
+        "Critical Success!"
+      ],
+      "textExcludes": [
+        "REF + 7",
+        "Breakdown",
+        "exploding 10",
+        "`10`"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "forceShowRolls: NPC skill roll by GM shows breakdown",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/>\n<i class=\"fas fa-plus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">28</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 7</div>\n<div class=\"text-normal text-semi\">Handgun + 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "gm"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__28__",
+        "REF + 7",
+        "exploding 10: +5"
+      ],
+      "roll": true
+    },
+    "settings": {
+      "forceShowRolls": true
+    }
+  },
+  {
+    "name": "showFormula off: player roll hides breakdown",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__17__"
+      ],
+      "textExcludes": [
+        "REF + 8"
+      ],
+      "roll": true
+    },
+    "settings": {
+      "showFormula": false
+    }
+  },
+  {
+    "name": "blind roll: suppressed (players never see it)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1"
+      ],
+      "blind": true,
+      "author": "p1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 0,
+      "suppressed": true,
+      "roll": false
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "p1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "p2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "GM roll whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_10_preem.svg\"/>\n<i class=\"fas fa-plus\"></i>\n<img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/red/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">28</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 7</div>\n<div class=\"text-normal text-semi\">Handgun + 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1"
+      ],
+      "blind": false,
+      "author": "gm1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 0,
+      "suppressed": true,
+      "roll": false
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "p1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "p2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "roll whispered to GM and a player: NOT suppressed (follows Ignore Whispers upstream)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "p2"
+      ],
+      "blind": false,
+      "author": "p1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "suppressed": false,
+      "textIncludes": [
+        "__17__"
+      ],
+      "roll": true
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "p1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "p2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "whisper to an unknown user id counts as a player: NOT suppressed",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "ghost"
+      ],
+      "blind": false,
+      "author": "p1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "suppressed": false,
+      "roll": true
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "p1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "p2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "attack with Neon Arsenal hit/miss notes (flags only)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll Damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_6.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">22</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              REF + 8\n            </div>\n<div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "arsenal": {
+            "kind": "attack",
+            "mode": "single",
+            "total": 22,
+            "hits": [
+              {
+                "name": "Tyger Claws Ganger",
+                "dv": 15
+              },
+              {
+                "name": "Maelstrom Ganger",
+                "dv": 24
+              }
+            ]
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.attack",
+      "embeds": 1,
+      "textIncludes": [
+        "**Tyger Claws Ganger**: beats DV15 by 7, a hit.",
+        "**Maelstrom Ganger**: missed DV24 by 3."
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill roll after Riding the Edge (Second Chance)",
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_5.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          \n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n<div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "roll": {
+            "kind": "skill",
+            "total": 17
+          },
+          "edge": "secondChance"
+        }
+      },
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "Riding the Edge:",
+        "Second Chance used"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "literal <tags> typed in chat survive formatting (generic _htmlCodeCleanup fix)",
+    "message": {
+      "content": "<p>Plug the &lt;ICE&gt; breaker in, then type &lt;b&gt;run&lt;/b&gt;. 3 &lt; 5</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Plug the <ICE> breaker in, then type <b>run</b>. 3 < 5"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "item card (Heavy Pistol)",
+    "message": {
+      "content": "<div class=\"item-card-grid-container\">\n  <div class=\"item-card-icon\">\n    <img class=\"item-card-icon-img\" src=\"systems/cyberpunk-red-core/icons/compendium/weapons/heavy_pistol.svg\"/>\n  </div>\n  <div class=\"item-card-header\">\n    <div class=\"item-card-name text-large text-semi text-left text-padding-left\">\n      Heavy Pistol\n    </div>\n    <div class=\"item-card-type text-left text-padding-left\">\n      Weapon\n    </div>\n  </div>\n  <div class=\"item-card-description text-small text-left text-padding-left\">\n    <p>A <strong>reliable</strong> sidearm. 3d6 damage.</p>\n  </div>\n</div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.item-card",
+      "embeds": 1,
+      "titleIncludes": "Heavy Pistol",
+      "textIncludes": [
+        "*Weapon*",
+        "**reliable**"
+      ],
+      "textExcludes": [
+        "<p>",
+        "<img"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "plain chat text is not claimed",
+    "message": {
+      "content": "<p>Choom, meet me at the Afterlife.</p>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "roll": false
+    }
+  },
+  {
+    "name": "foreign chat-card is not claimed",
+    "message": {
+      "content": "<div class=\"chat-card\"><header class=\"card-header\"><h3>Something</h3></header><div class=\"card-content\"><p>x</p></div></div>",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": null,
+        "token": null
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false,
+      "author": "player1"
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "roll": false
+    }
+  }
+]

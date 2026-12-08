@@ -1,0 +1,965 @@
+[
+  {
+    "name": "masked occupant roll, real card (maskedRoll: real): suppressed",
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ],
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Drive Land Vehicle</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_6.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">18</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">REF + 6</div><div class=\"text-normal text-semi\">Drive Land Vehicle + 6</div></div></div></div></div></div></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "maskedRoll": "real"
+        }
+      },
+      "speaker": {
+        "alias": "Jackie Welles",
+        "actor": "pc1"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "player1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.masked-roll",
+      "embeds": 0,
+      "suppressed": true
+    }
+  },
+  {
+    "name": "tarot offer whispered to the GM only: suppressed",
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ],
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\"><header><div><span class=\"ncm-kicker\">// Tarot Critical</span><h3>Draw a card for V?</h3></div></header><div class=\"ncm-chat-body\"><p>The damage roll crit: draw from the Tarot?</p></div><footer><button data-ncm-action=\"tarot-draw\" data-gm=\"1\">Draw</button></footer></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "roller": {
+            "type": "tarotOffer"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.gm-only",
+      "embeds": 0,
+      "suppressed": true
+    }
+  },
+  {
+    "name": "condition gained card",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Combat</span>\n      <h3>V: Prone</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>On the ground: -2 to attacks; standing up is a Move Action.</p><p class=\"ncm-ref\">CP:R p.168</p></div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.card",
+      "embeds": 1,
+      "titleIncludes": "V: Prone",
+      "textIncludes": [
+        "Combat",
+        "On the ground",
+        "*CP:R p.168*",
+        "Neon Combat Manager"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "death save prompt (buttons stripped) (GM + player whisper: posted)",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-red\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Mortally Wounded</span>\n      <h3>V: Death Save</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>Roll 1d10 + penalty under BODY 6 to hold on (penalty 1; a 10 always fails).</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"deathSave\" data-actor=\"Actor.abc\"><i class=\"fa-solid fa-heart-crack\"></i> Roll Death Save</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "player1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.card",
+      "embeds": 1,
+      "titleIncludes": "Death Save",
+      "textIncludes": [
+        "Mortally Wounded",
+        "BODY 6",
+        "16730955"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Roll Death Save",
+        "data-ncm-action"
+      ],
+      "suppressed": false,
+      "roll": false
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "hazard damage with Apply button",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-red\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// On fire</span>\n      <h3>V: 4 damage</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>Straight to HP; armor isn't touched. <span class=\"ncm-roll\">(2d6 = 4)</span></p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"applyDamage\" data-actor=\"Actor.abc\" data-amount=\"4\"><i class=\"fa-solid fa-droplet\"></i> Apply</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.card",
+      "embeds": 1,
+      "titleIncludes": "4 damage",
+      "textIncludes": [
+        "Straight to HP",
+        "(2d6 = 4)"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Apply"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "weather hazard card whispered to the GM only: suppressed",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-yellow\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Weather hazard</span>\n      <h3>Acid Rain</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>A full minute in acid rain: worn armor of everyone out in it without protection ablates by 1.</p><p class=\"ncm-ref\">V, Jackie</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"ablate\" data-actor=\"Actor.abc\" data-amount=\"1\" data-gm=\"true\"><i class=\"fa-solid fa-shield-halved\"></i> Ablate V's armor</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.gm-only",
+      "embeds": 0,
+      "suppressed": true
+    },
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ]
+  },
+  {
+    "name": "combat over / world time card",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    \n    <div>\n      <span class=\"ncm-kicker\">// Combat over</span>\n      <h3>7 Rounds</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>21s passed in the world. It's now 23:14.</p></div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.card",
+      "embeds": 1,
+      "titleIncludes": "7 Rounds",
+      "textIncludes": [
+        "Combat over",
+        "21s passed in the world"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "encounter mode (stealth -> combat) round card",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-red\">\n  <header>\n    \n    <div>\n      <span class=\"ncm-kicker\">// Spotted</span>\n      <h3>Full combat</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>Round 3. Same Initiative order: carry on from the Turn under way.</p></div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.card",
+      "embeds": 1,
+      "titleIncludes": "Full combat",
+      "textIncludes": [
+        "Spotted",
+        "Round 3"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ],
+      "roll": false
+    }
+  },
+  {
+    "name": "plot die result (stakes)",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Plot Die: 6</span>\n      <h3>Opportunity for V</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><div class=\"ncm-plot-face kind-opportunity\">6</div><p>Pick 1 Opportunity(s) below.</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"stakes-opp\" data-actor=\"Actor.abc\" data-option=\"aidAlly\" data-owner=\"true\">Aid an Ally</button>\n    <button type=\"button\" data-ncm-action=\"stakes-opp\" data-actor=\"Actor.abc\" data-option=\"feelingLucky\" data-owner=\"true\">Feeling Lucky</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "stakes": {
+            "type": "result",
+            "kind": "opportunity",
+            "count": 1,
+            "picks": 0,
+            "actor": "Actor.abc",
+            "how": "rolled",
+            "inline": false
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.stakes",
+      "embeds": 1,
+      "titleIncludes": "Opportunity for V",
+      "textIncludes": [
+        "Plot Die",
+        "**6**",
+        "Opportunity",
+        "Pick 1 Opportunity"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Aid an Ally",
+        "Feeling Lucky"
+      ]
+    }
+  },
+  {
+    "name": "chain reaction card",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Chain Reaction</span>\n      <h3>V: an explosion chain, 2 link(s)</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p class=\"ncm-roll\">Handgun · chain: 10 → 10 → 4</p><ul class=\"ncm-chain-pay\"><li>1 Opportunity(s).</li><li>On a hit: +1d6 damage.</li></ul><p class=\"ncm-ref\">Chain dice don't change the total.</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"roller-opps\" data-actor=\"Actor.abc\" data-count=\"1\" data-owner=\"true\"><i class=\"fa-solid fa-star\"></i> Take 1 Opportunity</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "roller": {
+            "type": "chain"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.chain-reaction",
+      "embeds": 1,
+      "titleIncludes": "explosion chain",
+      "textIncludes": [
+        "10 → 10 → 4",
+        "- 1 Opportunity(s).",
+        "Chain Reaction"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Take 1 Opportunity"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "tarot critical drawn",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-red\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Tarot Critical</span>\n      <h3>XIII · Death</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><div class=\"ncm-tarot-card\"><b>XIII</b><span>Death</span></div><p>The victim is Mortally Wounded at once.</p><p class=\"ncm-ref\">Applies: Mortally Wounded</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"roller-tarot\" data-apply=\"mortallyWounded\" data-gm=\"true\">Apply to Jackie</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "roller": {
+            "type": "tarot",
+            "card": "death"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.tarot",
+      "embeds": 1,
+      "titleIncludes": "XIII · Death",
+      "textIncludes": [
+        "Mortally Wounded at once",
+        "Tarot Critical"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Apply to Jackie",
+        "**XIII**"
+      ]
+    }
+  },
+  {
+    "name": "neon arsenal area attack (blast)",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-pink\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Neon Arsenal</span>\n      <h3>V's Grenade Launcher: the blast</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>17 vs DV15: on target.</p><p>In the area (2): Maelstrom Ganger, Maelstrom Ganger 2.</p><p class=\"ncm-ref\">One damage roll for everyone in it, body armor only, and it ablates.</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"arsenal-apply\" data-actor=\"Actor.abc\" data-template=\"Scene.s.MeasuredTemplate.t\" data-gm=\"true\"><i class=\"fa-solid fa-burst\"></i> Apply the area</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "arsenal": {
+            "blast": "Scene.s.MeasuredTemplate.t"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.arsenal-area",
+      "embeds": 1,
+      "titleIncludes": "the blast",
+      "textIncludes": [
+        "17 vs DV15: on target.",
+        "In the area (2)",
+        "Area attack"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Apply the area"
+      ]
+    }
+  },
+  {
+    "name": "neon arsenal defense result",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    \n    <div>\n      <span class=\"ncm-kicker\">// Defense</span>\n      <h3>Jackie dodges V's attack (Evasion 18 vs 15).</h3>\n    </div>\n  </header>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "defended": {
+            "attack": "msg1",
+            "target": "tok1",
+            "outcome": "dodged",
+            "by": -3
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Jackie"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.arsenal-defense",
+      "embeds": 1,
+      "titleIncludes": "dodges",
+      "textIncludes": [
+        "Defense",
+        "Attack vs Evasion",
+        "-3"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ]
+    }
+  },
+  {
+    "name": "humanity loss call",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-red\">\n  <header>\n    \n    <div>\n      <span class=\"ncm-kicker\">// Humanity Loss</span>\n      <h3>V: 2d6 Humanity Loss</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>Watched a friend flatline.</p></div>\n  <footer>\n    <button type=\"button\" data-ncm-action=\"humanity-roll\" data-actor=\"Actor.abc\" data-formula=\"2d6\" data-key=\"event\" data-owner=\"true\"><i class=\"fa-solid fa-brain\"></i> Roll 2d6 Humanity Loss</button>\n  </footer>\n  \n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "humanity": {
+            "formula": "2d6",
+            "text": "Watched a friend flatline."
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.humanity",
+      "embeds": 1,
+      "titleIncludes": "Humanity Loss",
+      "textIncludes": [
+        "Watched a friend flatline.",
+        "`2d6`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span",
+        "Roll 2d6"
+      ]
+    }
+  },
+  {
+    "name": "quickhack step",
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\">\n  <header>\n    <img src=\"modules/cpr-neon-combat-manager/assets/icon.svg\" alt=\"\">\n    <div>\n      <span class=\"ncm-kicker\">// Quickhacking</span>\n      <h3>V jacks into Jackie's cyberdeck</h3>\n    </div>\n  </header>\n  <div class=\"ncm-chat-body\"><p>Interface 6 + 1d10 = 14 vs WILL 11: in.</p></div>\n</div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "hack": true
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.hack",
+      "embeds": 1,
+      "titleIncludes": "jacks into",
+      "textIncludes": [
+        "vs WILL 11",
+        "Quickhacking"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ]
+    }
+  },
+  {
+    "name": "plain roll",
+    "message": {
+      "content": "<div class=\"neon-combat ncm-plain-roll\"><b>Mook Evasion</b><p>6 + 1d10 <span class=\"ncm-die\">7</span> = <b>13</b></p></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "plainRoll": true
+        }
+      },
+      "speaker": {
+        "alias": "Ganger"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.plain-roll",
+      "embeds": 1,
+      "titleIncludes": "Mook Evasion",
+      "textIncludes": [
+        "`7`",
+        "**13**",
+        "Total"
+      ],
+      "textExcludes": [
+        "<div",
+        "<button",
+        "<img",
+        "<h3",
+        "<span"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "narration",
+    "message": {
+      "content": "Rain hammers the <strong>neon</strong> signs of Watson.",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "narration": true
+        }
+      },
+      "speaker": {
+        "alias": "Narrator"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.narration",
+      "embeds": 1,
+      "textIncludes": [
+        "**neon**",
+        "Watson",
+        "Narrat"
+      ],
+      "textExcludes": [
+        "<strong"
+      ]
+    }
+  },
+  {
+    "name": "neon chat typed message (formatting on): not claimed, markdown restored",
+    "message": {
+      "content": "<strong>loud</strong> and <em>soft</em> and <span class=\"ncm-spoiler\" tabindex=\"0\">secret</span><br><blockquote class=\"ncm-quote\">quoted line<br>second</blockquote><h3 class=\"ncm-h\">Big</h3><small class=\"ncm-sub\">fine print</small><ol><li>one</li><li>two</li></ol>see <a href=\"https://example.com/x\" target=\"_blank\" rel=\"noopener nofollow\">the site</a> and <u>under</u> <s>gone</s> <code>/roll</code>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "chat": true,
+          "raw": "**loud** and *soft* and ||secret||\n> quoted line\n> second\n# Big\n-# fine print\n1. one\n2. two\nsee [the site](https://example.com/x) and __under__ ~~gone~~ `/roll`"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "**loud**",
+        "*soft*",
+        "||secret||",
+        "> quoted line",
+        "> second",
+        "# Big",
+        "-# fine print",
+        "1. one",
+        "2. two",
+        "[the site](https://example.com/x)",
+        "__under__",
+        "~~gone~~",
+        "`/roll`"
+      ],
+      "formattedContentExcludes": [
+        "## Big",
+        "- one",
+        "<span",
+        "<blockquote"
+      ]
+    }
+  },
+  {
+    "name": "neon chat edited message (edit path re-parses content)",
+    "message": {
+      "content": "fixed it: <span class=\"ncm-spoiler\" tabindex=\"0\">the code is 0451</span>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "chat": true,
+          "raw": "fixed it: ||the code is 0451||",
+          "edited": true
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "fixed it: ||the code is 0451||"
+      ],
+      "formattedContentExcludes": [
+        "edited"
+      ]
+    }
+  },
+  {
+    "name": "neon chat with formatting off: raw markdown survives",
+    "message": {
+      "content": "**choom** this is ||not for you|| ~~ok~~",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "chat": true,
+          "raw": "**choom** this is ||not for you|| ~~ok~~"
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "**choom** this is ||not for you|| ~~ok~~"
+      ],
+      "formattedContentExcludes": [
+        "****"
+      ]
+    }
+  },
+  {
+    "name": "plain chat message is not claimed",
+    "message": {
+      "content": "Let's get out of here.",
+      "flavor": "",
+      "flags": {},
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "Let's get out of here."
+      ]
+    }
+  },
+  {
+    "name": "Cyberpunk RED roll card carrying Neon roller/arsenal flags is left to the system parser",
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-title\">Handgun</div><div class=\"rollcard-total\">17</div></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "roll": {
+            "kind": "attack",
+            "title": "Handgun",
+            "total": 17
+          },
+          "arsenal": {
+            "kind": "attack",
+            "total": 17,
+            "hits": [
+              {
+                "name": "Jackie",
+                "dv": 15
+              }
+            ]
+          }
+        }
+      },
+      "speaker": {
+        "alias": "V"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0
+    }
+  },
+  {
+    "name": "masked occupant roll, alias twin (maskedRoll: alias): posted as a system roll",
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ],
+    "message": {
+      "content": "<div class=\"rollcard\"><div class=\"rollcard-top\"><div class=\"cpr-block chat-rollTitle-stat\"><div class=\"text-center text-padding-top text-normal text-semi\">Drive Land Vehicle</div><div class=\"text-center text-small\">Skill</div></div></div><div class=\"rollcard-bottom\"><div class=\"cpr-block\"><div class=\"d10-rollcard-data\"><div class=\"d10-dice-div\"><img class=\"d10\" src=\"systems/cyberpunk-red-core/icons/dice/black/d10_6.svg\"/></div><div class=\"d10-number-div\"><a><span class=\"clickable\" data-action=\"toggleVisibility\" data-visible-element=\"d10-data-details\">18</span></a></div><div class=\"d10-data-div\"><div class=\"d10-data-details hide\"><div class=\"text-normal text-semi\">REF + 6</div><div class=\"text-normal text-semi\">Drive Land Vehicle + 6</div></div></div></div></div></div></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "maskedRoll": "alias"
+        }
+      },
+      "speaker": {
+        "alias": "Delamain Excelsior, driver"
+      },
+      "rolls": [],
+      "whisper": [
+        "player2"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "suppressed": false,
+      "textIncludes": [
+        "__18__"
+      ],
+      "textExcludes": [
+        "Jackie"
+      ]
+    }
+  },
+  {
+    "name": "tarot card whispered to GM and player: NOT suppressed",
+    "users": [
+      {
+        "id": "gm1",
+        "name": "GM",
+        "isGM": true
+      },
+      {
+        "id": "player1",
+        "name": "Player One",
+        "isGM": false
+      },
+      {
+        "id": "player2",
+        "name": "Player Two",
+        "isGM": false
+      }
+    ],
+    "message": {
+      "content": "<div class=\"neon-combat-chat ncm-chat tone-cyan\"><header><div><span class=\"ncm-kicker\">// Tarot Critical</span><h3>Draw a card for V?</h3></div></header><div class=\"ncm-chat-body\"><p>The damage roll crit: draw from the Tarot?</p></div><footer><button data-ncm-action=\"tarot-draw\" data-gm=\"1\">Draw</button></footer></div>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "card": true,
+          "roller": {
+            "type": "tarot"
+          }
+        }
+      },
+      "speaker": {
+        "alias": "Neon Combat Manager"
+      },
+      "rolls": [],
+      "whisper": [
+        "gm1",
+        "player1"
+      ],
+      "blind": false
+    },
+    "expect": {
+      "handler": "cpr-neon-combat-manager.tarot",
+      "embeds": 1,
+      "suppressed": false,
+      "titleIncludes": "Draw a card for V?"
+    }
+  },
+  {
+    "name": "Neon Chat code block keeps indentation and literal <tags> (generic _htmlCodeCleanup fix)",
+    "message": {
+      "content": "<p>Look:</p><pre class=\"ncm-code\"><code data-lang=\"js\">if (ice) {\n    jack(\"&lt;daemon&gt;\");\n        return;\n}</code></pre>",
+      "flavor": "",
+      "flags": {
+        "cpr-neon-combat-manager": {
+          "chat": true,
+          "raw": "..."
+        }
+      },
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1"
+      },
+      "rolls": [],
+      "whisper": [],
+      "blind": false
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "formattedContentIncludes": [
+        "```js\nif (ice) {\n    jack(\"<daemon>\");\n        return;\n}\n```",
+        "Look:"
+      ]
+    }
+  }
+]
