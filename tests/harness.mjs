@@ -105,7 +105,7 @@ function installStubs() {
         makeActor("npc2", "Maelstrom Ganger", false, "mook")
     ]);
     actors.tokens = {};
-    const modules = new Map([["foundrytodiscord", { id: "foundrytodiscord", active: true, version: "4.0.1-red.1", api: {} }]]);
+    const modules = new Map([["foundrytodiscord", { id: "foundrytodiscord", active: true, version: "4.1.0-red.1", api: {} }]]);
     globalThis.__harnessModules = modules;
 
     class DiceTerm { constructor(data = {}) { Object.assign(this, data); this.results = this.results ?? []; } get total() { return (this.results ?? []).filter(r => r.active !== false).reduce((s, r) => s + r.result, 0); } }
@@ -117,14 +117,18 @@ function installStubs() {
     class ApplicationV2 { constructor(options = {}) { this.options = options; } render() { return this; } close() {} }
 
     globalThis.game = {
-        system: { id: "cyberpunk-red-core", version: "0.92.4" },
-        release: { generation: 12, build: 331 },
-        version: "12.331",
+        system: { id: "cyberpunk-red-core", version: "0.93.2" },
+        release: { generation: 13, build: 351 },
+        version: "13.351",
         world: { id: "harness", title: "Harness" },
         users,
         user: users.get("gm"),
         actors,
-        scenes: new StubCollection([]),
+        // A populated speaker (RED 0.93) points at a scene and token; tokens with a hidden name would post as "Unknown".
+        scenes: new StubCollection([{
+            id: "s1", name: "Kabuki",
+            tokens: new Map([["t1", "pc1"], ["t2", "npc1"]].map(([id, actor]) => [id, { id, name: actors.get(actor).name, actor: actors.get(actor), displayName: 50, hasPlayerOwner: actors.get(actor).hasPlayerOwner }]))
+        }]),
         messages: new StubCollection([]),
         items: new StubCollection([]),
         combat: null,
@@ -165,7 +169,7 @@ function installStubs() {
     globalThis.Hooks = { on: () => 0, once: () => 0, off: () => undefined, call: () => true, callAll: () => true };
     globalThis.foundry = {
         dice: { terms: { DiceTerm, Die, FunctionTerm, PoolTerm, OperatorTerm, NumericTerm } },
-        applications: { api: { ApplicationV2, HandlebarsApplicationMixin: (Base) => class extends Base {} } },
+        applications: { ux: { TextEditor: { implementation: { enrichHTML: async (content) => String(content ?? "") } } }, api: { ApplicationV2, HandlebarsApplicationMixin: (Base) => class extends Base {} } },
         utils: {
             duplicate: (o) => structuredClone(o),
             deepClone: (o) => structuredClone(o),
@@ -174,8 +178,6 @@ function installStubs() {
             randomID: () => Math.random().toString(36).slice(2, 18)
         }
     };
-    // v12-style global TextEditor (exercises the enrich.mjs v12 fallback).
-    globalThis.TextEditor = { enrichHTML: async (content) => String(content ?? "") };
     globalThis.CONST = {
         TOKEN_DISPLAY_MODES: { NONE: 0, CONTROL: 10, OWNER_HOVER: 20, HOVER: 30, OWNER: 40, ALWAYS: 50 },
         KEYBINDING_PRECEDENCE: { PRIORITY: 0, NORMAL: 1, DEFERRED: 2 }
@@ -190,7 +192,6 @@ function installStubs() {
         globalThis[name] = globalThis[name] ?? class {};
     }
     globalThis.ChatMessage = globalThis.ChatMessage ?? class { static getSpeaker() { return {}; } static create() { return null; } };
-    globalThis.ImagePopout = globalThis.ImagePopout ?? class {};
 }
 
 function flatten(obj, prefix = "", out = {}) {
@@ -220,6 +221,24 @@ async function loadI18n() {
 /* Fixture runner                                                      */
 /* ------------------------------------------------------------------ */
 
+/**
+ * What Roll.fromData gives other clients: an instance of the class named in the saved roll, with its terms and
+ * their results and options. Like RED's CPRRoll#toJSON, the saved data has none of the card's own values.
+ */
+function reviveRoll(data) {
+    if (!data?.class) return data;
+    const { Die, NumericTerm, OperatorTerm } = foundry.dice.terms;
+    const TERMS = { NumericTerm, OperatorTerm };
+    // Named like the original: the parser goes by the class name.
+    const RollClass = { [data.class]: class {
+        get dice() { return this.terms.filter(term => term instanceof Die); }
+    } }[data.class];
+    const { dice, ...fields } = structuredClone(data);
+    return Object.assign(new RollClass(), fields, {
+        terms: data.terms.map(term => new (TERMS[term.class] ?? Die)(structuredClone(term)))
+    });
+}
+
 function buildMessage(raw, index) {
     const speaker = { scene: null, actor: null, token: null, alias: undefined, ...(raw.speaker ?? {}) };
     const authorRaw = raw.author ?? raw.user;
@@ -239,13 +258,13 @@ function buildMessage(raw, index) {
         flavor: raw.flavor ?? "",
         flags: structuredClone(raw.flags ?? {}),
         speaker,
-        rolls: raw.rolls ?? [],
+        rolls: (raw.rolls ?? []).map(reviveRoll),
         whisper: raw.whisper ?? [],
         blind: !!raw.blind,
         alias: raw.alias ?? speaker.alias ?? author?.name ?? "",
         author,
         user: author,
-        isRoll: !!raw.isRoll,
+        isRoll: raw.isRoll ?? (raw.rolls ?? []).length > 0, // V13: a getter for rolls.length > 0
         timestamp: raw.timestamp ?? 1765200000000,
         actor: speaker.actor ? game.actors.get(speaker.actor) : undefined
     };
@@ -296,6 +315,19 @@ async function runFixture(parser, fixture, index) {
         }
         if (!Array.isArray(raw)) {
             errors.push(`_getSystemSpecificCards returned ${typeof raw}, expected an array`);
+        }
+        if (fixture.sentIncludes || fixture.sentExcludes) {
+            const sent = JSON.stringify(await parser.parseMessage(buildMessage(fixture.message ?? {}, index), false));
+            for (const needle of asArray(fixture.sentIncludes)) if (!sent.includes(needle)) errors.push(`the request does not include ${JSON.stringify(needle)}`);
+            for (const needle of asArray(fixture.sentExcludes)) if (sent.includes(needle)) errors.push(`the request must not include ${JSON.stringify(needle)}`);
+        }
+        if (fixture.pipeline && !suppressed) {
+            // End to end, as main.js does it: exactly one request, holding the same card.
+            const requests = await parser.parseMessage(buildMessage(fixture.message ?? {}, index), false);
+            const sent = requests?.flatMap(request => request.params.embeds) ?? [];
+            if (requests?.length !== 1 || sent.length !== raw.length || sent[0]?.title !== await parser.formatText(raw[0]?.title ?? "")) {
+                errors.push(`parseMessage sent ${JSON.stringify(requests)?.slice(0, 300)}`);
+            }
         }
         embeds = structuredClone(Array.isArray(raw) ? raw : []);
         // Same post-processing generic.mjs applies to system cards.
@@ -513,7 +545,7 @@ async function main() {
         let moduleError = parserError;
         if (!moduleError) {
             try {
-                await import(`../scripts/systemparsers/cpr/${file.replace(/\.json$/, ".mjs")}`);
+                await import(`../scripts/systemparsers/cpr/${file.replace(/(?:@[\d.]+)?\.json$/, ".mjs")}`);
             }
             catch (e) {
                 moduleError = e;
@@ -565,7 +597,11 @@ async function main() {
     document.title = `${summary.failed ? "FAIL" : "PASS"} (${summary.passed}/${summary.passed + summary.failed}) — FtD RED harness`;
 }
 
-main().catch(e => {
+if (typeof document === "undefined") {
+    await (await import("./node-env.mjs")).install(); // plain Node: node tests/harness.mjs
+}
+
+await main().catch(e => {
     console.error(e);
     const summary = { passed: 0, failed: 1, failures: [{ file: "(harness)", name: "harness crashed", errors: [String(e?.stack ?? e)] }] };
     window.__results = summary;

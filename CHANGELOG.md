@@ -1,3 +1,20 @@
+# 4.1.0-red.1 (Foundry to Discord RED)
+
+Foundry v13 and Cyberpunk RED 0.93. **Needs Foundry v13**; stay on 4.0.1-red.1 for v12.
+
+- (cyberpunk-red-core) Cards are read from the roll RED 0.93 attaches to its messages, instead of the die images it no longer uses. Dice, critical successes and failures and critical injuries are back on Discord. Cards from 0.92 still in the chat log keep working.
+- (cyberpunk-red-core) Critical injuries follow the weapon: its own rule, its own bonus damage, and none for weapons and ammo that never cause them. Two 6s alone no longer count.
+- (cyberpunk-red-core) Damage with other dice, flat numbers or dropped dice (`2d10+1d6+2`, `3d6kh2`) is shown in full.
+- (cyberpunk-red-core) New: chat rolls with RED's modifiers (`/r 3d6dmgab2`, `/r 1d10red+8`), the homebrew Luck Roll, and purchases from RED's item browser.
+- **Send Page** is back on journal sheets, in the header menu. The v12 button never appeared on v13's journals.
+- Fixed: with Anonymous, the name of a speaker without a token on the scene could reach Discord. RED 0.93 fills in the scene for every speaker, which made this common.
+- Fixed: auto-embedding a linked journal failed, roll tables without a result description failed, and deleting one mirrored message made the module forget all the others.
+- The Threaded Scenes and Auto-Ping windows no longer use jQuery. The screenshot key uses v13's image window.
+- The optional modules no longer point to old, fixed versions.
+- Tests run with `npm test`, on cards made by Cyberpunk RED 0.93.2's own code.
+
+NPC messages from RED now name their token. If the token's name isn't shown to players, Discord shows "Unknown", as it already did for other systems. *Force Show Names* turns that off.
+
 # 4.0.1-red.1 (Foundry to Discord RED)
 
 First release of the Foundry to Discord RED fork (based on Foundry to Discord 4.0.1 by loki123).

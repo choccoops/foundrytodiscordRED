@@ -1,12 +1,16 @@
 /**
- * Card handlers for the chat cards produced by the Cyberpunk RED system itself (cyberpunk-red-core 0.92.x).
+ * Card handlers for the chat cards produced by the Cyberpunk RED system itself (cyberpunk-red-core 0.93.x).
  *
- * Cyberpunk RED renders every roll into the message HTML (templates/chat/*.hbs) and never attaches Roll
- * objects or flags to its ChatMessages, so all data is read back from the rendered DOM:
- *  - dice faces from the die images (icons/dice/<black|red>/d10_<n>[_preem|_fail].svg, d6_<n>[_preem].svg),
- *  - totals from .d10-number-div / .d6-number-div,
- *  - breakdowns from .d10-data-details / .d6-data-details (the modifier list lives in a data-tooltip),
- *  - damage data from the data-* attributes of the applyDamage / reverseDamage glyphs.
+ * RED 0.93 evaluates its rolls natively and attaches them to the message, so each value is read from the most
+ * reliable place that has it:
+ *  - `message.rolls[0]`: the kind of roll (its class name), the dice, and the flags RED's die modifiers leave on
+ *    them (cpr-die-extended.js): `red` marks its extra die cprBonus + cprSuccess | cprFailure (with a negative
+ *    `count` on a failure), `dmg` sets options.cprDamage / cprDamageIsCrit / cprDamageCrit, `abN` cprAblation and
+ *    `cdN` cprCritBonus.
+ *  - the card's HTML (templates/chat/*.hbs): title, final total, breakdown and damage data. RED drops all of that
+ *    from the roll it saves (CPRRoll#toJSON), and `roll.total` is the dice alone, without STAT, Skill and mods.
+ *
+ * Cards from RED 0.92 still in the chat log have die images (icons/dice/...svg) and no rolls; they still parse.
  *
  * Handler contract: see ./registry.mjs.
  */
@@ -44,10 +48,12 @@ const FALLBACK = {
     modifiers: "Modifiers",
     critSuccess: "Critical Success!",
     critFailure: "Critical Failure!",
-    critSuccessDetail: "(exploding 10: +{value})",
+    critSuccessDetail: "(exploding {face}: +{value})",
     critFailureDetail: "(imploding 1: -{value})",
     critInjury: "Critical Injury!",
     critInjuryDetail: "Two or more 6s: +{bonus} bonus damage",
+    critInjuryDetailCustom: "{count} or more dice showing {threshold}+: +{bonus} bonus damage",
+    critInjuryBonus: "+{bonus} bonus damage",
     ablation: "Armor Ablation",
     nonLethal: "Non-lethal",
     nonLethalValue: "Cannot reduce a target below 1 HP",
@@ -64,7 +70,8 @@ const FALLBACK = {
     armorChanges: "Armor",
     shieldDamage: "Shield Damage",
     itemCard: "Item",
-    ridingTheEdge: "Riding the Edge"
+    ridingTheEdge: "Riding the Edge",
+    purchases: "Purchases"
 };
 
 function t(key, data = undefined) {
@@ -131,28 +138,95 @@ function readHeader(doc) {
     };
 }
 
-/** @returns {{die: string, value: number, color: string|null, mark: string|null}[]} */
-function readDice(doc) {
+/** The dice terms of a Foundry roll that were actually rolled. */
+function diceTerms(roll) {
+    const terms = roll?.dice ?? roll?.terms;
+    return Array.isArray(terms) ? terms.filter(term => Number(term?.faces) > 0 && Array.isArray(term.results) && term.results.length > 0) : [];
+}
+
+/** The roll attached to the card (RED 0.93+ attaches exactly one), or null when it has no dice. */
+function cardRoll(message) {
+    const roll = Array.isArray(message?.rolls) ? message.rolls[0] : null;
+    return diceTerms(roll).length > 0 ? roll : null;
+}
+
+/** The die term flagged as damage by RED's `dmg` modifier. */
+const damageTerm = (roll) => diceTerms(roll).find(term => term.options?.cprDamage === true) ?? null;
+
+/**
+ * @typedef {object} CardDie
+ * @property {string} die        "d10", "d6", ... or "generic"
+ * @property {number} value      the face rolled
+ * @property {number} count      what it adds to the total (negative for the extra die of a critical failure)
+ * @property {boolean} dropped   discarded or rerolled
+ * @property {"success"|"failure"|null} extra  the extra die of a critical success / failure
+ * @property {string|null} mark  RED 0.92 only: the "preem" / "fail" die image
+ */
+
+/** @returns {CardDie[]} */
+function diceOfRoll(roll) {
+    return diceTerms(roll).flatMap(term => term.results.map(r => ({
+        die: `d${term.faces}`,
+        value: r.result,
+        count: r.count ?? r.result,
+        dropped: r.active === false,
+        extra: r.cprFailure ? "failure" : r.cprSuccess ? "success" : null,
+        mark: null
+    })));
+}
+
+/** Dice from Foundry's own roll markup, for cards without an attached roll (critical injury tables). */
+function diceOfMarkup(div) {
     const out = [];
-    const div = doc.querySelector('[class$="-dice-div"]');
-    if (!div) {
-        return out;
-    }
-    for (const el of div.querySelectorAll("img, span.text-large")) {
-        if (el.tagName === "IMG") {
-            const m = DIE_SRC.exec(el.getAttribute("src") ?? "");
-            if (m) {
-                out.push({ die: m[2].toLowerCase(), value: Number(m[3]), color: m[1].toLowerCase(), mark: m[4]?.toLowerCase() ?? null });
-            }
+    for (const li of div.querySelectorAll(".dice-rolls li.roll")) {
+        const faces = /(?:^|\s)d(\d+)(?:\s|$)/.exec(li.className)?.[1];
+        const count = toNumber(li.textContent);
+        if (!faces || count === null) {
+            continue;
         }
-        else {
-            const n = toNumber(el.textContent);
-            if (n !== null) {
-                out.push({ die: "generic", value: n, color: null, mark: null });
-            }
-        }
+        out.push({
+            die: `d${faces}`,
+            value: Math.abs(count),
+            count,
+            dropped: li.classList.contains("discarded") || li.classList.contains("rerolled"),
+            extra: has(li, ".cpr-crit-failure") ? "failure" : has(li, ".cpr-crit-success") ? "success" : null,
+            mark: null
+        });
     }
     return out;
+}
+
+/** Dice from the die images of RED 0.92 cards (and of the 0.93 Luck Roll card). */
+function diceOfImages(div) {
+    const out = [];
+    for (const el of div.querySelectorAll("img, span.text-large")) {
+        const m = el.tagName === "IMG" ? DIE_SRC.exec(el.getAttribute("src") ?? "") : null;
+        const value = m ? Number(m[3]) : el.tagName === "IMG" ? null : toNumber(el.textContent);
+        if (value !== null) {
+            out.push({ die: m ? m[2].toLowerCase() : "generic", value, count: value, dropped: false, extra: null, mark: m?.[4]?.toLowerCase() ?? null });
+        }
+    }
+    // A d10 card shows the critical on the first image and the extra die on the second.
+    const failure = out[0]?.mark === "fail" || (out[0] && has(div, "i.fa-minus"));
+    const success = out[0]?.die === "d10" && !failure && (out[0].mark === "preem" || has(div, "i.fa-plus"));
+    if (out[1] && (success || failure)) {
+        out[1].extra = failure ? "failure" : "success";
+        out[1].count = failure ? -out[1].value : out[1].value;
+    }
+    return out;
+}
+
+/** @returns {CardDie[]} the card's dice: attached roll first, then Foundry's roll markup, then die images. */
+function readDice(message, doc) {
+    const roll = cardRoll(message);
+    if (roll) {
+        return diceOfRoll(roll);
+    }
+    const div = doc.querySelector('[class$="-dice-div"]');
+    if (!div) {
+        return [];
+    }
+    return has(div, ".dice-roll") ? diceOfMarkup(div) : diceOfImages(div);
 }
 
 function readTotal(doc) {
@@ -217,13 +291,19 @@ function readDataDivExtras(doc) {
     return lines;
 }
 
-function critInfo(doc, dice) {
-    const first = dice[0];
-    const diceDiv = doc.querySelector('[class$="-dice-div"]');
-    const success = first?.mark === "preem" || (!first && has(diceDiv, "i.fa-plus"));
-    const failure = first?.mark === "fail" || (!first && has(diceDiv, "i.fa-minus"));
-    const extra = (success || failure) && dice[1] ? dice[1].value : null;
-    return { success, failure, extra };
+/** Critical success / failure of a check, and what the extra dice added or took away. */
+function critInfo(dice) {
+    const of = (kind) => dice.filter(d => d.extra === kind);
+    const sum = (list) => (list.length > 0 ? Math.abs(list.reduce((t, d) => t + d.count, 0)) : null);
+    const base = dice.filter(d => !d.extra);
+    return {
+        success: of("success").length > 0 || (base[0]?.die === "d10" && base[0].mark === "preem"),
+        failure: of("failure").length > 0 || base[0]?.mark === "fail",
+        successExtra: sum(of("success")),
+        failureExtra: sum(of("failure")),
+        // The face that exploded: the die itself for a normal check, the highest face for a pool.
+        face: base.length === 1 ? base[0].value : Math.max(0, ...base.map(d => d.value))
+    };
 }
 
 /* ------------------------------------------------------------------ */
@@ -305,18 +385,66 @@ function modifiersField(details) {
     return { name: t("modifiers"), value, inline: true };
 }
 
-function d10RollText(dice, crit) {
-    const faces = dice.filter(d => d.die === "d10");
-    if (faces.length === 0) {
+/** "`10` + `6`", "`6` `6` `3`", with dropped dice marked and the formula's flat numbers last. */
+function diceText(dice, roll = null) {
+    const parts = dice.map(d => {
+        const face = d.die === "generic" ? `\`${d.value}\`` : fmtDie(Number(d.die.slice(1)), d.value);
+        const sign = d.extra === "failure" ? "− " : d.extra === "success" ? "+ " : "";
+        return `${sign}${face}${d.dropped ? "ˣ" : ""}`;
+    });
+    const total = Number(roll?.total);
+    if (roll && dice.length > 0 && Number.isFinite(total)) {
+        const flat = total - dice.reduce((t, d) => t + (d.dropped ? 0 : d.count), 0);
+        if (Number.isInteger(flat) && flat !== 0) {
+            parts.push(`${flat < 0 ? "−" : "+"} ${Math.abs(flat)}`);
+        }
+    }
+    return parts.join(" ");
+}
+
+/** "3d6", "2d6 + 1d10": the dice rolled, without the extra dice of a critical. */
+function diceLabel(dice) {
+    const counts = new Map();
+    for (const d of dice) {
+        if (!d.extra && d.die !== "generic") {
+            counts.set(d.die, (counts.get(d.die) ?? 0) + 1);
+        }
+    }
+    return [...counts].map(([die, n]) => `${n}${die}`).join(" + ");
+}
+
+function diceField(dice, roll = null) {
+    const label = diceLabel(dice);
+    return { name: label ? `${t("dice")} (${label})` : t("dice"), value: diceText(dice, roll), inline: true };
+}
+
+/** The "Critical Success!" / "Critical Failure!" lines of a check. */
+function critLines(crit, showDetail) {
+    const lines = [];
+    if (crit.success) {
+        lines.push(`💥 **${t("critSuccess")}**${showDetail && crit.successExtra !== null ? ` ${t("critSuccessDetail", { face: crit.face, value: crit.successExtra })}` : ""}`);
+    }
+    if (crit.failure) {
+        lines.push(`💀 **${t("critFailure")}**${showDetail && crit.failureExtra !== null ? ` ${t("critFailureDetail", { value: crit.failureExtra })}` : ""}`);
+    }
+    return lines;
+}
+
+/** Why a damage roll is critical. Weapons can set their own rule and bonus since RED 0.93. */
+function critInjuryText(bonus, term) {
+    if (!bonus) {
         return "";
     }
-    if (crit.success && crit.extra !== null) {
-        return `${fmtDie(10, faces[0].value)} + ${fmtDie(10, crit.extra)}`;
+    const rule = term?.options?.cprDamageCrit;
+    if (!term) {
+        return ` ${t("critInjuryDetail", { bonus })}`;
     }
-    if (crit.failure && crit.extra !== null) {
-        return `${fmtDie(10, faces[0].value)} − ${fmtDie(10, crit.extra)}`;
+    if (term.options.cprDamageIsCrit !== true || (rule?.op ?? ">=") !== ">=") {
+        return ` ${t("critInjuryBonus", { bonus })}`; // ruled critical by something other than the dice
     }
-    return fmtDie(10, faces[0].value);
+    return rule && (rule.count !== 2 || rule.threshold !== 6 || term.faces !== 6)
+        ? ` ${t("critInjuryDetailCustom", { count: rule.count, threshold: rule.threshold, bonus })}`
+        : ` ${t("critInjuryDetail", { bonus })}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -378,8 +506,9 @@ function buildD10Card(message, doc, options = {}) {
     }
     const header = readHeader(doc);
     const total = readTotal(doc);
-    const dice = readDice(doc);
-    const crit = critInfo(doc, dice);
+    const roll = cardRoll(message);
+    const dice = readDice(message, doc);
+    const crit = critInfo(dice);
     const details = readDetails(doc);
     const showDetail = canShowDetail(message);
 
@@ -392,12 +521,7 @@ function buildD10Card(message, doc, options = {}) {
         desc.push(`🎯 **${line}**`);
     }
     desc.push(`${dieIcon()} **${t("result")}: __${total}__**`);
-    if (crit.success) {
-        desc.push(`💥 **${t("critSuccess")}**${showDetail && crit.extra !== null ? ` ${t("critSuccessDetail", { value: crit.extra })}` : ""}`);
-    }
-    else if (crit.failure) {
-        desc.push(`💀 **${t("critFailure")}**${showDetail && crit.extra !== null ? ` ${t("critFailureDetail", { value: crit.extra })}` : ""}`);
-    }
+    desc.push(...critLines(crit, showDetail));
 
     for (const line of options.arsenal ? safeArsenalNotes(message) : []) {
         desc.push(`🎯 ${line}`);
@@ -409,9 +533,8 @@ function buildD10Card(message, doc, options = {}) {
 
     const fields = [];
     if (showDetail) {
-        const rollText = d10RollText(dice, crit);
-        if (rollText) {
-            fields.push({ name: `${t("roll")} (d10)`, value: rollText, inline: true });
+        if (dice.length > 0) {
+            fields.push({ name: `${t("roll")} (${dice[0].die})`, value: diceText(dice, roll), inline: true });
         }
         if (details.lines.length > 0) {
             fields.push({ name: t("breakdown"), value: details.lines.join("\n"), inline: true });
@@ -436,37 +559,36 @@ function buildD10Card(message, doc, options = {}) {
     return [embed];
 }
 
+/** RED makes the total of a critical roll bold. */
+const isTotalMarked = (doc) => !!doc.querySelector('[class$="-number-div"] span')?.classList.contains("text-semi");
+
 function buildBaseRoll(message, doc) {
     if (isGmOnly(message)) {
         return SUPPRESS;
     }
     const header = readHeader(doc);
     const total = readTotal(doc);
-    const dice = readDice(doc);
+    const roll = cardRoll(message);
+    const dice = readDice(message, doc);
     const details = readDetails(doc);
     const showDetail = canShowDetail(message);
-    const totalSpan = doc.querySelector('[class$="-number-div"] span');
-    const critical = !!totalSpan?.classList.contains("text-semi");
-    const d10 = dice.length > 0 && dice[0].die === "d10";
-    const critSuccess = critical && d10 && dice[0].value === 10;
-    const critFailure = critical && d10 && dice[0].value === 1;
+    const crit = critInfo(dice);
+    if (!roll && !has(doc, ".dice-roll") && dice[0]?.die === "d10" && isTotalMarked(doc)) {
+        // RED 0.92 showed no extra die on this card, only a bold total.
+        crit.success = dice[0].value === 10;
+        crit.failure = dice[0].value === 1;
+    }
 
     const desc = [];
     if (header.subtitle) {
         desc.push(`*${header.subtitle}*`);
     }
     desc.push(`${dieIcon()} **${t("result")}: __${total}__**`);
-    if (critSuccess) {
-        desc.push(`💥 **${t("critSuccess")}**`);
-    }
-    else if (critFailure) {
-        desc.push(`💀 **${t("critFailure")}**`);
-    }
+    desc.push(...critLines(crit, showDetail));
     const fields = [];
     if (showDetail) {
         if (dice.length > 0) {
-            const faces = dice.map(d => (d.die === "generic" ? `\`${d.value}\`` : fmtDie(Number(d.die.slice(1)), d.value))).join(" ");
-            fields.push({ name: t("dice"), value: faces, inline: true });
+            fields.push(diceField(dice, roll));
         }
         const mods = modifiersField(details);
         if (mods) {
@@ -476,7 +598,7 @@ function buildBaseRoll(message, doc) {
     const embed = {
         title: header.title,
         description: desc.join("\n"),
-        color: critSuccess ? COLORS.critSuccess : critFailure ? COLORS.critFailure : COLORS.default
+        color: crit.success ? COLORS.critSuccess : crit.failure ? COLORS.critFailure : COLORS.default
     };
     if (fields.length > 0) {
         embed.fields = fields;
@@ -512,10 +634,16 @@ function buildDamageRoll(message, doc, options = {}) {
     const apply = doc.querySelector('a[data-action="applyDamage"][data-scope="global"]');
     const dataset = (name) => apply?.getAttribute(name) ?? "";
     const total = readTotal(doc) || dataset("data-total-damage");
-    const dice = readDice(doc).filter(d => d.die === "d6");
-    const bonus = Number(dataset("data-bonus-damage")) || 0;
-    const sixes = dice.filter(d => d.value === 6).length;
-    const critical = !net && (bonus > 0 || dice.some(d => d.mark === "preem") || sixes >= 2);
+    const roll = cardRoll(message);
+    const term = damageTerm(roll);
+    const dice = readDice(message, doc);
+    // The card has the last word: its bonus is what "apply damage" uses, and a module may rule on a critical.
+    // Counting sixes is only right for RED 0.92, where every weapon followed that rule.
+    const legacy = !roll && !has(doc, ".dice-roll");
+    const sixes = dice.filter(d => d.die === "d6" && d.value === 6).length;
+    const cardBonus = Number(dataset("data-bonus-damage")) || 0;
+    const critical = !net && (cardBonus > 0 || (legacy ? dice.some(d => d.mark === "preem") || sixes >= 2 : isTotalMarked(doc)));
+    const bonus = cardBonus || (legacy ? 5 : 0);
     const details = readDetails(doc);
     const showDetail = canShowDetail(message);
 
@@ -528,7 +656,7 @@ function buildDamageRoll(message, doc, options = {}) {
     }
     desc.push(`${dieIcon()} **${t("damage")}: __${total}__**`);
     if (critical) {
-        desc.push(`💥 **${t("critInjury")}** ${t("critInjuryDetail", { bonus: bonus || 5 })}`);
+        desc.push(`💥 **${t("critInjury")}**${critInjuryText(bonus, term)}`);
     }
     for (const line of extras) {
         desc.push(`🎯 **${line}**`);
@@ -540,14 +668,14 @@ function buildDamageRoll(message, doc, options = {}) {
     const fields = [];
     if (showDetail) {
         if (dice.length > 0) {
-            fields.push({ name: `${t("dice")} (${dice.length}d6)`, value: dice.map(d => fmtDie(6, d.value)).join(" "), inline: true });
+            fields.push(diceField(dice, roll));
         }
         const mods = modifiersField(details);
         if (mods) {
             fields.push(mods);
         }
         if (!net) {
-            const ablation = toNumber(dataset("data-ablation"));
+            const ablation = toNumber(dataset("data-ablation")) ?? term?.options?.cprAblation ?? null;
             if (ablation !== null) {
                 fields.push({ name: t("ablation"), value: String(ablation), inline: true });
             }
@@ -647,7 +775,7 @@ function buildCriticalInjury(message, doc) {
     }
     const header = readHeader(doc);
     const total = readTotal(doc);
-    const dice = readDice(doc).filter(d => d.die === "d6");
+    const dice = readDice(message, doc);
     const injury = textOf(doc.querySelector(".rollcard-critinjury-data a")) || header.title;
     const desc = [];
     if (header.subtitle) {
@@ -656,7 +784,7 @@ function buildCriticalInjury(message, doc) {
     desc.push(`${dieIcon()} **${t("roll")}: __${total}__**`);
     const fields = [];
     if (canShowDetail(message) && dice.length > 0) {
-        fields.push({ name: `${t("dice")} (${dice.length}d6)`, value: dice.map(d => fmtDie(6, d.value)).join(" "), inline: true });
+        fields.push(diceField(dice, cardRoll(message)));
     }
     const embed = {
         title: `🩹 ${t("criticalInjury")}: ${injury}`,
@@ -675,15 +803,15 @@ function buildHumanityLoss(message, doc) {
     }
     const header = readHeader(doc);
     const total = readTotal(doc);
-    const dice = readDice(doc).filter(d => d.die === "d6");
     const staticText = textOf(doc.querySelector(".humanity-static-div"));
+    const dice = staticText ? [] : readDice(message, doc);
     const desc = [`🧠 **${t("humanityLost")}: __${total}__**`];
     if (staticText) {
         desc.push(`*${staticText}*`);
     }
     const fields = [];
     if (canShowDetail(message) && dice.length > 0) {
-        fields.push({ name: `${t("dice")} (${dice.length}d6)`, value: dice.map(d => fmtDie(6, d.value)).join(" "), inline: true });
+        fields.push(diceField(dice, cardRoll(message)));
     }
     const embed = { title: joinTitle(header.title, header.subtitle), description: desc.join("\n"), color: COLORS.humanity };
     if (fields.length > 0) {
@@ -692,7 +820,8 @@ function buildHumanityLoss(message, doc) {
     return [embed];
 }
 
-function buildDeathSave(message, doc) {
+/** Roll-under checks with a Success / Failure banner: Death Save and the homebrew Luck Roll. */
+function buildSave(message, doc) {
     if (isGmOnly(message)) {
         return SUPPRESS;
     }
@@ -701,7 +830,8 @@ function buildDeathSave(message, doc) {
     const success = !!resultEl?.classList.contains("roll-success");
     const resultText = textOf(resultEl) || (success ? "Success" : "Failure");
     const total = readTotal(doc);
-    const dice = readDice(doc).filter(d => d.die === "d10");
+    const roll = cardRoll(message);
+    const dice = readDice(message, doc);
     const details = readDetails(doc);
     const desc = [
         `${success ? "✅" : "☠️"} **__${resultText}__**`,
@@ -710,7 +840,7 @@ function buildDeathSave(message, doc) {
     const fields = [];
     if (canShowDetail(message)) {
         if (dice.length > 0) {
-            fields.push({ name: `${t("roll")} (d10)`, value: fmtDie(10, dice[0].value), inline: true });
+            fields.push({ name: `${t("roll")} (${dice[0].die})`, value: diceText(dice, roll), inline: true });
         }
         if (details.lines.length > 0) {
             fields.push({ name: t("breakdown"), value: details.lines.join("\n"), inline: true });
@@ -746,6 +876,71 @@ async function buildItemCard(message, doc, parser) {
     return [{ title: name || t("itemCard"), description: description || " ", color: COLORS.info }];
 }
 
+const purchaseLog = (message) => {
+    const items = message?.flags?.[ID]?.purchaseLog?.items;
+    return Array.isArray(items) && items.length > 0 ? items : null;
+};
+
+/** Purchases made in RED 0.93's own item browser. RED edits the same message for later purchases. */
+function buildPurchaseLog(message) {
+    if (isGmOnly(message)) {
+        return SUPPRESS;
+    }
+    const escape = (text) => clean(text).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    let total = 0;
+    const lines = purchaseLog(message).map(item => {
+        const quantity = Number(item?.quantity) || 1;
+        const cost = (Number(item?.price) || 0) * quantity;
+        total += cost;
+        return `- ${escape(item?.name)}${quantity > 1 ? ` ×${quantity}` : ""}: ${cost}eb`;
+    });
+    // The total comes first, so that a long list can't push it out of the embed.
+    return [{ title: `🛒 ${t("purchases")}`, description: `**${t("total")}: __${total}eb__**<br>${lines.join("<br>")}`, color: COLORS.info }];
+}
+
+/** Does a roll use one of RED's own die modifiers (`/r 1d10red+8`, `/r 3d6dmgab2`)? */
+const isRedRoll = (roll) => diceTerms(roll).some(term => term.options?.cprDamage === true
+    || term.results.some(r => r.cprBonus) || (Array.isArray(term.modifiers) && term.modifiers.some(m => /red/i.test(m))));
+
+/**
+ * Plain chat rolls with RED's modifiers. They have no card: RED adds the critical and the apply-damage bolt when
+ * it draws the message (hooks/chat/add-damage-application.js), so its defaults are repeated here.
+ */
+function buildNativeRoll(message) {
+    if (isGmOnly(message)) {
+        return SUPPRESS;
+    }
+    const showDetail = canShowDetail(message);
+    const desc = [];
+    const fields = [];
+    let color = COLORS.default;
+    for (const roll of message.rolls) {
+        const dice = diceOfRoll(roll);
+        const term = damageTerm(roll);
+        desc.push(`${dieIcon()} **${t(term ? "damage" : "result")}: __${roll.total}__**`);
+        if (term?.options.cprDamageIsCrit === true) {
+            desc.push(`💥 **${t("critInjury")}**${critInjuryText(term.options.cprCritBonus ?? 5, term)}`);
+            color = COLORS.critInjury;
+        }
+        const crit = critInfo(dice);
+        desc.push(...critLines(crit, showDetail));
+        if (crit.success || crit.failure) {
+            color = crit.success ? COLORS.critSuccess : COLORS.critFailure;
+        }
+        if (showDetail && dice.length > 0) {
+            fields.push({ name: `${t("roll")} (${roll.formula})`, value: diceText(dice, roll), inline: true });
+            if (term) {
+                fields.push({ name: t("ablation"), value: String(term.options.cprAblation ?? 1), inline: true });
+            }
+        }
+    }
+    const embed = { title: clean(message.flavor) || t(message.rolls.some(damageTerm) ? "damage" : "roll"), description: desc.join("\n"), color };
+    if (fields.length > 0) {
+        embed.fields = fields;
+    }
+    return [embed];
+}
+
 /* ------------------------------------------------------------------ */
 /* Card recognition                                                    */
 /* ------------------------------------------------------------------ */
@@ -776,7 +971,7 @@ function isBaseRollCard(doc) {
         return false;
     }
     const title = readHeader(doc).title;
-    return /\(\s*\d*d\d+\s*\)$/i.test(title);
+    return /\(.*\d*d\d+.*\)$/i.test(title); // "Roll (1d10red+3)"
 }
 
 function subtitleMatches(doc, keys) {
@@ -787,17 +982,47 @@ function subtitleMatches(doc, keys) {
     return keys.some(([key, fallback]) => clean(sysT(key, fallback)).toLowerCase() === subtitle);
 }
 
-export const handlers = [
-    {
-        id: `${ID}.damage-application`,
-        test: (message, doc) => has(doc, 'a[data-action="reverseDamage"]'),
-        build: async (message, doc) => buildDamageApplication(message, doc)
-    },
-    {
-        id: `${ID}.item-card`,
-        test: (message, doc) => has(doc, ".item-card-grid-container .item-card-name"),
-        build: async (message, doc, parser) => buildItemCard(message, doc, parser)
-    },
+/**
+ * RED's roll classes, by the card they draw. Where one class draws several cards (program damage, NET stat rolls)
+ * the entry looks at the card; a class that isn't listed (CPRInterfaceRoll, or a future one) is recognised from
+ * the card's markup alone.
+ */
+const CARD_OF_CLASS = {
+    CPRRoll: () => "base-roll",
+    CPRInitiative: () => "initiative",
+    CPRStatRoll: (doc) => (hasSubtitle2(doc) ? "program-stat" : "stat-roll"),
+    CPRProgramStatRoll: () => "program-stat",
+    CPRSkillRoll: () => "skill-roll",
+    CPRFacedownRoll: () => "facedown",
+    CPRHumanityLossRoll: () => "humanity-loss",
+    CPRAttackRoll: () => "attack",
+    CPRAimedAttackRoll: () => "aimed-attack",
+    CPRAutofireRoll: () => "autofire",
+    CPRSuppressiveFireRoll: () => "suppressive-fire",
+    CPRRoleRoll: () => "role-roll",
+    CPRDeathSaveRoll: () => "death-save",
+    CPRLuckRoll: () => "luck-roll",
+    CPRDamageRoll: (doc) => (has(doc, 'a[data-action="applyDamage"][data-damage-location="brain"]') ? "program-damage" : "damage-roll")
+};
+
+function cardOfClass(message, doc) {
+    const name = message?.rolls?.[0]?.constructor?.name;
+    return Object.hasOwn(CARD_OF_CLASS, name ?? "") && has(doc, ".rollcard") ? CARD_OF_CLASS[name](doc) : null;
+}
+
+/** The attached roll's class decides which card this is; without one, the card's markup does. */
+function byClassFirst(handler) {
+    const card = handler.id.slice(ID.length + 1);
+    return {
+        ...handler,
+        test: (message, doc) => {
+            const known = cardOfClass(message, doc);
+            return known ? known === card : handler.test(message, doc);
+        }
+    };
+}
+
+const rollCardHandlers = [
     {
         id: `${ID}.critical-injury`,
         roll: true,
@@ -827,7 +1052,13 @@ export const handlers = [
         id: `${ID}.death-save`,
         roll: true,
         test: (message, doc) => isD10Card(doc) && has(doc, ".rollcard .roll-success, .rollcard .roll-failure"),
-        build: async (message, doc) => buildDeathSave(message, doc)
+        build: async (message, doc) => buildSave(message, doc)
+    },
+    {
+        id: `${ID}.luck-roll`,
+        roll: true,
+        test: () => false, // same markup as a Death Save: only the roll's class tells them apart
+        build: async (message, doc) => buildSave(message, doc)
     },
     {
         id: `${ID}.aimed-attack`,
@@ -906,7 +1137,7 @@ export const handlers = [
         roll: true,
         test: (message, doc) => isD10Card(doc) && hasNoSubtitle(doc) && (
             readHeader(doc).title.toLowerCase() === clean(sysT("CPR.chat.initiative", "Initiative")).toLowerCase()
-            || (has(doc, ".d10-dice-div") && !has(doc, ".d10-dice-div img"))
+            || (has(doc, ".d10-dice-div") && !has(doc, ".d10-dice-div img, .d10-dice-div .dice-roll"))
         ),
         build: async (message, doc) => buildD10Card(message, doc)
     },
@@ -915,6 +1146,32 @@ export const handlers = [
         roll: true,
         test: (message, doc) => isD10Card(doc) && hasNoSubtitle(doc),
         build: async (message, doc) => buildD10Card(message, doc)
+    }
+];
+
+export const handlers = [
+    {
+        id: `${ID}.damage-application`,
+        test: (message, doc) => has(doc, 'a[data-action="reverseDamage"]'),
+        build: async (message, doc) => buildDamageApplication(message, doc)
+    },
+    {
+        id: `${ID}.item-card`,
+        test: (message, doc) => has(doc, ".item-card-grid-container .item-card-name"),
+        build: async (message, doc, parser) => buildItemCard(message, doc, parser)
+    },
+    {
+        id: `${ID}.purchase-log`,
+        test: (message) => purchaseLog(message) !== null,
+        build: async (message) => buildPurchaseLog(message)
+    },
+    ...rollCardHandlers.map(byClassFirst),
+    {
+        id: `${ID}.native-roll`,
+        roll: true,
+        // Only bare rolls: Foundry fills their content with the total. Anything with markup is somebody's card.
+        test: (message, doc) => doc.children.length === 0 && Array.isArray(message?.rolls) && message.rolls.some(isRedRoll),
+        build: async (message) => buildNativeRoll(message)
     }
 ];
 

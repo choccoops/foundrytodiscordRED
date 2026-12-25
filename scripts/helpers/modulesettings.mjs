@@ -320,10 +320,11 @@ export function initModuleSettings() {
         onDown: async () => {
             canvas.app.render();
             let data = await canvas.app.renderer.extract.base64();
-            const ip = new ImagePopout(data, {
-                title: "Screen Capture",
+            const ip = new foundry.applications.apps.ImagePopout({
+                src: data,
+                window: { title: "Screen Capture" }
             });
-            ip.render(true);
+            ip.render({ force: true });
         },
         onUp: () => { },
         restricted: !getThisModuleSetting('allowPlayerSend'),

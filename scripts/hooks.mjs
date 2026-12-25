@@ -19,145 +19,80 @@ export async function initOtherHooks() {
             }
         }
     });
-    let imagePopoutHookString = "";
-    let chatLogHookString = "";
-    // v12 compatibility (Foundry to Discord RED): ImagePopout and ChatLog are still ApplicationV1 on v12.
-    // v12: getImagePopoutHeaderButtons(app, buttons[]) / getChatLogEntryContext(jQuery html, options[]), callbacks get a jQuery <li>.
-    // v13+: getHeaderControlsImagePopout(app, controls[]) / getChatMessageContextOptions(app, options[]), callbacks get an HTMLElement.
-    const isV12 = isFoundryV12();
-    if (isV12) {
-        imagePopoutHookString = "getImagePopoutHeaderButtons";
-        chatLogHookString = "getChatLogEntryContext";
-    }
-    else {
-        imagePopoutHookString = "getHeaderControlsImagePopout";
-        chatLogHookString = "getChatMessageContextOptions";
-    }
+    const canSend = () => getThisModuleSetting('allowPlayerSend') || game.user.isGM;
+    const hasNotes = () => (getThisModuleSetting('notesWebHookURL') ?? "") !== "";
 
-    Hooks.on(imagePopoutHookString, (app, controls) => {
-        const notesVisible = getThisModuleSetting('notesWebHookURL') !== "" && (getThisModuleSetting('allowPlayerSend') || game.user.isGM);
-        if (isV12) {
-            // ApplicationV1 header buttons have no "visible" property, so only add the buttons that should be shown.
-            const v12Buttons = [{
-                label: "Send Image (Main Channel)",
-                class: 'send-image-to-discord',
-                icon: 'fa-brands fa-discord',
-                onclick: async () => {
-                    sendImage(app);
-                }
-            }];
-            if (notesVisible) {
-                v12Buttons.push({
-                    label: "Send Image (Notes)",
-                    class: 'send-image-to-discord-notes',
-                    icon: 'fa-brands fa-discord',
-                    onclick: async () => {
-                        sendImage(app, getThisModuleSetting('notesWebHookURL'));
-                    }
-                });
-            }
-            controls.unshift(...v12Buttons);
-            return;
-        }
+    Hooks.on("getHeaderControlsImagePopout", (app, controls) => {
         controls.unshift(
             {
+                action: "ftdSendImage",
                 label: "Send Image (Main Channel)",
-                class: 'send-image-to-discord',
                 icon: 'fa-brands fa-discord',
-                onClick: async () => {
-                    sendImage(app);
-                },
-                onclick: async () => { //janky v12 compatibility
-                    sendImage(app);
-                }
+                onClick: () => sendImage(app)
             },
             {
+                action: "ftdSendImageNotes",
                 label: "Send Image (Notes)",
-                class: 'send-image-to-discord-notes',
                 icon: 'fa-brands fa-discord',
-                onClick: async () => {
-                    sendImage(app, getThisModuleSetting('notesWebHookURL'));
-                },
-                onclick: async () => { //janky v12 compatibility
-                    sendImage(app, getThisModuleSetting('notesWebHookURL'));
-                },
-                visible: getThisModuleSetting('notesWebHookURL') !== "" && (getThisModuleSetting('allowPlayerSend') || game.user.isGM)
+                onClick: () => sendImage(app, getThisModuleSetting('notesWebHookURL')),
+                visible: hasNotes() && canSend()
             }
         );
     });
-    Hooks.on(chatLogHookString, async (html, options) => {
+
+    const sendFromChat = async (li, hookOverride = undefined) => {
+        const response = await api.sendMessageFromID(li.dataset.messageId, hookOverride)
+            .catch(error => {
+                ui.notifications.error(localizeWithPrefix("foundrytodiscord.error.sendToDiscord", {}, false));
+                console.error(error);
+            });
+        if (response?.ok) {
+            ui.notifications.info(localizeWithPrefix("foundrytodiscord.info.successfullySent", {}, false));
+        }
+        else {
+            throw new Error(localizeWithPrefix("foundrytodiscord.error.generic", {}, false));
+        }
+    };
+    Hooks.on("getChatMessageContextOptions", (app, options) => {
         options.unshift(
             {
                 name: "Send (Main Webhook)",
                 icon: '<i class="fa-brands fa-discord"></i>',
-                condition: game.user.isGM || getThisModuleSetting('allowPlayerSend'),
-                callback: async li => {
-                    const response = await api.sendMessageFromID(li.getAttribute ? li.getAttribute("data-message-id") : li.attr("data-message-id")) //v12 compatibility
-                        .catch(error => {
-                            ui.notifications.error(localizeWithPrefix("foundrytodiscord.error.sendToDiscord", {}, false));
-                            console.error(error);
-                        });
-                    if (response?.ok) {
-                        ui.notifications.info(localizeWithPrefix("foundrytodiscord.info.successfullySent", {}, false));
-                    }
-                    else {
-                        throw new Error(localizeWithPrefix("foundrytodiscord.error.generic", {}, false));
-                    }
-                }
+                condition: () => canSend(),
+                callback: li => sendFromChat(li)
             },
             {
                 name: "Send (Player Notes)",
                 icon: '<i class="fa-brands fa-discord"></i>',
-                condition: getThisModuleSetting('notesWebHookURL') !== "" && (getThisModuleSetting('allowPlayerSend') || game.user.isGM),
-                callback: async li => {
-                    const response = await api.sendMessageFromID(li.getAttribute ? li.getAttribute("data-message-id") : li.attr("data-message-id") /*v12 compatibility*/, getThisModuleSetting('notesWebHookURL'))
-                        .catch(error => {
-                            ui.notifications.error(localizeWithPrefix("foundrytodiscord.error.sendToDiscord", {}, false));
-                            console.error(error);
-                        });
-                    if (response?.ok) {
-                        ui.notifications.info(localizeWithPrefix("foundrytodiscord.info.successfullySent", {}, false));
-                    }
-                    else {
-                        throw new Error(localizeWithPrefix("foundrytodiscord.error.generic", {}, false));
-                    }
-                }
+                condition: () => hasNotes() && canSend(),
+                callback: li => sendFromChat(li, getThisModuleSetting('notesWebHookURL'))
             },
             {
                 name: "Delete (Foundry Chat Only)",
                 icon: '<i class="fa-brands fa-discord"></i>',
-                condition: game.user.isGM,
+                condition: () => game.user.isGM,
                 callback: async li => {
-                    const message = game.messages.get(li.getAttribute ? li.getAttribute("data-message-id") : li.attr("data-message-id")); //v12 compatibility
-                    let msgObjects;
-                    if (getThisModuleSetting('messageList').hasOwnProperty(message.id) || getThisModuleSetting('clientMessageList').hasOwnProperty(message.id)) {
-                        if (game.user.isGM) {
-                            msgObjects = getThisModuleSetting('messageList')[message.id];
-                        } else {
-                            msgObjects = getThisModuleSetting('clientMessageList')[message.id];
-                        }
-                        delete msgObjects[message.id];
-                        if (game.user.isGM) {
-                            game.settings.set('foundrytodiscord', 'messageList', msgObjects);
-                        }
-                        else {
-                            game.settings.set('foundrytodiscord', 'clientMessageList', msgObjects);
-                        }
+                    const message = game.messages.get(li.dataset.messageId);
+                    if (!message) {
+                        return;
                     }
-                    message.delete();
+                    // Forget the linked Discord messages first, so that deleting this one leaves them alone.
+                    const messageList = getThisModuleSetting('messageList');
+                    if (Object.hasOwn(messageList, message.id)) {
+                        delete messageList[message.id];
+                        await game.settings.set('foundrytodiscord', 'messageList', messageList);
+                    }
+                    await message.delete();
                 }
-            })
+            });
     });
 
-    //v13 journal sheets have not updated to ApplicationV2 
-    Hooks.on('getJournalSheetHeaderButtons', async (sheet, buttons) => {
-        buttons.unshift({
+    Hooks.on("getHeaderControlsJournalEntrySheet", (sheet, controls) => {
+        controls.unshift({
+            action: "ftdSendPage",
             label: "Send Page (Main Channel)",
-            class: 'send-page-to-discord',
             icon: 'fa-brands fa-discord',
-            onclick: () => {
-                sendJournal(sheet);
-            }
+            onClick: () => sendJournal(sheet)
         });
     });
 
@@ -272,17 +207,21 @@ export async function initOtherHooks() {
     }
 }
 
-/**
- * True when running on Foundry v12 (or older). Used to pick ApplicationV1-era hook names.
- */
-export function isFoundryV12() {
-    const generation = Number(game.release?.generation ?? parseInt(game.version ?? "0", 10));
-    return Number.isFinite(generation) && generation > 0 && generation < 13;
+/** The page a journal sheet is showing (a JournalEntryPage), or undefined. */
+export function shownPage(sheet) {
+    const pages = (sheet.document ?? sheet.entry)?.pages;
+    // The sheet's own list is in display order and leaves out the pages this user can't see.
+    const shown = Object.values(sheet._pages ?? {});
+    const id = sheet.pageId ?? shown[sheet.pageIndex]?._id ?? shown[sheet.pageIndex]?.id;
+    return pages?.get(id);
 }
 
 async function sendJournal(sheet, hookOverride = undefined) {
-    const pageIndex = sheet.pageIndex;
-    const pageData = sheet._pages[pageIndex];
+    const pageData = shownPage(sheet);
+    if (!pageData) {
+        ui.notifications.warn(localizeWithPrefix("foundrytodiscord.notifications.journalPageNotSupported", {}, false));
+        return;
+    }
     let formData = new FormData();
     let embeds = [];
     let msgText = "";
@@ -356,7 +295,7 @@ async function sendImage(app, hookOverride = undefined) {
     let formData = new FormData();
     let msgText = "";
     let imgblob;
-    let src = app.options?.src || app.object; //AppV2 compatibility, removing in v14
+    const src = app.options.src;
     if (src.startsWith("data")) { //if src is data string
         imgblob = dataToBlob(src);
         const parts = src.split(';');

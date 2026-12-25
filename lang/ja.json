@@ -221,10 +221,12 @@
       "modifiers": "Modifiers",
       "critSuccess": "Critical Success!",
       "critFailure": "Critical Failure!",
-      "critSuccessDetail": "(exploding 10: +{value})",
+      "critSuccessDetail": "(exploding {face}: +{value})",
       "critFailureDetail": "(imploding 1: -{value})",
       "critInjury": "Critical Injury!",
       "critInjuryDetail": "Two or more 6s: +{bonus} bonus damage",
+      "critInjuryDetailCustom": "{count} or more dice showing {threshold}+: +{bonus} bonus damage",
+      "critInjuryBonus": "+{bonus} bonus damage",
       "ablation": "Armor Ablation",
       "nonLethal": "Non-lethal",
       "nonLethalValue": "Cannot reduce a target below 1 HP",
@@ -241,7 +243,8 @@
       "armorChanges": "Armor",
       "shieldDamage": "Shield Damage",
       "itemCard": "Item",
-      "ridingTheEdge": "Riding the Edge"
+      "ridingTheEdge": "Riding the Edge",
+      "purchases": "Purchases"
     }
   }
 }

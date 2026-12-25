@@ -41,25 +41,26 @@ export class ThreadedChatConfig extends HandlebarsApplicationMixin(ApplicationV2
     }
 
     _onRender(context, options) {
-        const html = $(this.element);
+        const field = (name) => this.element.querySelector(`[name="${name}"]`);
 
-        html.find('.delete-entry').click(async event => {
-            const sceneId = event.currentTarget.getAttribute('data-scene-id-placeholder');
-            const setting = getThisModuleSetting('threadedChatMap');
-            delete setting[sceneId];
-            await game.settings.set('foundrytodiscord', 'threadedChatMap', setting);
-            this.render();
-        });
+        for (const button of this.element.querySelectorAll('.delete-entry')) {
+            button.addEventListener("click", async event => {
+                event.preventDefault();
+                const setting = getThisModuleSetting('threadedChatMap');
+                delete setting[button.dataset.sceneIdPlaceholder];
+                await game.settings.set('foundrytodiscord', 'threadedChatMap', setting);
+                this.render();
+            });
+        }
 
-        html.find('.add-entry').click(async (event) => {
-            const sceneId = document.getElementById("sceneId").value;
-            const chatThreadId = document.getElementById("chatThreadId").value.trim();
-            const rollThreadId = document.getElementById("rollThreadId").value.trim();
-
-            if (!sceneId || ((!chatThreadId || chatThreadId === "") && (!rollThreadId || rollThreadId === ""))) {
+        this.element.querySelector('.add-entry')?.addEventListener("click", async event => {
+            event.preventDefault();
+            const sceneId = field("sceneId").value;
+            const chatThreadId = field("chatThreadId").value.trim();
+            const rollThreadId = field("rollThreadId").value.trim();
+            if (!sceneId || (!chatThreadId && !rollThreadId)) {
                 return;
             }
-
             const setting = getThisModuleSetting('threadedChatMap');
             setting[sceneId] = { chatThreadId, rollThreadId };
             await game.settings.set('foundrytodiscord', 'threadedChatMap', setting);

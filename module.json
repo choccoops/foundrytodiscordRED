@@ -1,14 +1,14 @@
 {
   "title": "Foundry to Discord RED",
   "description": "Sends Foundry chat to a Discord webhook! A fork of Foundry to Discord with first-class support for the Cyberpunk RED (cyberpunk-red-core) system: roll, attack, damage, netrunning and damage application cards become rich Discord embeds. Also supports PF2e, SF2e, DnD5e, PF1, Fabula Ultima and Cosmere RPG.",
-  "version": "4.0.1-red.1",
+  "version": "4.1.0-red.1",
   "esmodules": [
     "api.js",
     "main.js"
   ],
   "url": "https://github.com/choccoops/foundrytodiscordRED",
   "manifest": "https://github.com/choccoops/foundrytodiscordRED/releases/latest/download/module.json",
-  "download": "https://github.com/choccoops/foundrytodiscordRED/releases/download/4.0.1-red.1/foundrytodiscord.zip",
+  "download": "https://github.com/choccoops/foundrytodiscordRED/releases/download/4.1.0-red.1/foundrytodiscord.zip",
   "readme": "https://github.com/choccoops/foundrytodiscordRED/blob/main/README.md",
   "id": "foundrytodiscord",
   "authors": [
@@ -22,7 +22,7 @@
     }
   ],
   "compatibility": {
-    "minimum": "12",
+    "minimum": "13",
     "verified": "13"
   },
   "languages": [
@@ -44,43 +44,27 @@
         "type": "system",
         "reason": "Foundry to Discord RED renders Cyberpunk RED roll, attack, damage and netrunning chat cards as rich Discord embeds.",
         "compatibility": {
-          "minimum": "0.92.4",
-          "verified": "0.92.4"
+          "minimum": "0.93.0",
+          "verified": "0.93.2"
         }
       }
     ],
     "optional": [
       {
         "id": "polyglot",
-        "type": "module",
-        "manifest": "https://github.com/mclemente/fvtt-module-polyglot/releases/download/2.4.2/module.json",
-        "compatibility": {
-          "verified": "2.4.2"
-        }
+        "type": "module"
       },
       {
         "id": "anonymous",
-        "type": "module",
-        "manifest": "https://github.com/reonZ/anonymous/releases/download/1.5.0/module.json",
-        "compatibility": {
-          "verified": "1.5.0"
-        }
+        "type": "module"
       },
       {
         "id": "midi-qol",
-        "type": "module",
-        "manifest": "https://gitlab.com/tposney/midi-qol/raw/v11/package/module.json",
-        "compatibility": {
-          "verified": "13.0.21"
-        }
+        "type": "module"
       },
       {
         "id": "monks-tokenbar",
-        "type": "module",
-        "manifest": "https://github.com/ironmonk88/monks-tokenbar/releases/download/11.14/module.json",
-        "compatibility": {
-          "verified": "11.14"
-        }
+        "type": "module"
       }
     ]
   },
