@@ -5,7 +5,6 @@
 It keeps everything the original module does (chat mirroring with edits/deletions, rolls, Send-to-Discord buttons, threaded scenes, auto-ping, server status, login alerts, the API, and the parsers for PF2e, SF2e, PF1, DnD5e, Fabula Ultima and Cosmere RPG) and adds:
 
 - **Cyberpunk RED system cards as rich embeds** (see below).
-- **Foundry v12 support restored**: Cyberpunk RED 0.92.x only runs on Foundry v12, so this fork works on **Foundry v12, v13 and v14**.
 - Embeds can carry their own colour (Cyberpunk RED red by default, distinct colours for critical successes / failures, critical injuries, NET actions and death saves).
 
 > **This fork replaces the original module.** It keeps the module id `foundrytodiscord` so your existing settings, webhooks, message links, flags and macros using `game.modules.get('foundrytodiscord').api` keep working. Uninstall/disable the original "Foundry to Discord" before installing this one; the two cannot be installed side by side.
@@ -21,9 +20,11 @@ It keeps everything the original module does (chat mirroring with edits/deletion
 
 | | |
 |---|---|
-| Foundry VTT | v12 (minimum), v13 (verified), v14 |
-| Cyberpunk RED system | `cyberpunk-red-core` 0.92.4 (recommended, not required) |
+| Foundry VTT | v13 |
+| Cyberpunk RED system | `cyberpunk-red-core` 0.93 (verified on 0.93.2; recommended, not required) |
 | Other systems | Everything upstream supports keeps working |
+
+On Foundry v12 with Cyberpunk RED 0.92, stay on 4.0.1-red.1.
 
 ## Installation
 
@@ -80,7 +81,7 @@ Cards from these companion modules are recognised before the system cards and tu
 - **Neon At Home**: maintenance and repair verdicts (roll vs DV), malfunctions and salvage perils, downtime, loadout and cyberware notices, Biomonitor and Relic 2.0, Perk Tree / Spend IP, Deep Dive NET architecture checks (passkeys redacted), Trace & Heat, and Patchwork social cards. Bulletin Board secrets are never posted.
 - **Neon Hub** (and **Neon Hub: Full Borg**): Headquarters months and purchases, lifestyle bills, art and Humanity cards, household rent pools, Street Cred and Role Perks, gigs, screamsheets, the street feed, modular weapons and Go Metal reports. Its **built-in calendar** posts group dates, rent day, the weather forecast and downtime.
 - **Neon Market**: buy and sell receipts (items, totals, balance), clinic and tech-shop services with their check, verdict and fee, and Tech Upgrade stock (GM-only, so not posted).
-- **Night City Messenger** (v2.5.2+): shared messages arrive as in-world emails (sender, recipient, subject, body). Encrypted blocks and credentials are never forwarded.
+- **Night City Messenger** (v2.6.1): shared messages arrive as in-world emails (sender, recipient, subject, body). Encrypted blocks and credentials are never forwarded.
 - **Cyberpunk Calendar** (standalone module): "Show date in chat" date cards.
 
 ## Privacy
@@ -89,9 +90,15 @@ Cards from these companion modules are recognised before the system cards and tu
 - Other whispers follow the upstream **Ignore whispers** setting.
 - If a Foundry message was already posted and a later edit makes it GM-only, the Discord message is left as it is (it is neither edited nor deleted).
 
-## Development: the browser test harness
+## Development: tests
 
-The Cyberpunk RED parser has a static, dependency-free test harness that runs in any modern browser (no Node needed):
+The tests have no dependencies. In Node 22:
+
+```bash
+npm test
+```
+
+This runs the parser harness (`tests/harness.mjs`) on a small stand-in DOM, and then the buttons and forms (`tests/ui.test.mjs`). The harness also runs in a real browser, which is the reference if the two ever disagree:
 
 ```bash
 cd path/to/foundrytodiscordRED      # repository root
@@ -101,7 +108,13 @@ python3 -m http.server 8000
 
 The page stubs the Foundry globals the parser uses, imports `scripts/systemparsers/cyberpunk-red-core.mjs`, runs every fixture listed in `tests/fixtures/index.json` and shows a results table. A JSON summary (`{passed, failed, failures}`) is printed in the page and exposed as `window.__results`.
 
-Fixtures are hand-rendered chat cards (`tests/fixtures/<module>.json`):
+`tests/fixtures/system-cards@0.93.json` is generated, not written by hand: `tests/build-red-fixtures.mjs` runs Cyberpunk RED's own roll classes and chat templates with fixed dice. For a new version of the system, rebuild it and run the tests:
+
+```bash
+node tests/build-red-fixtures.mjs <Cyberpunk RED repository> <folder of the handlebars package>
+```
+
+`system-cards.json` has the cards of Cyberpunk RED 0.92, which can still be in a world's chat log. The other fixtures are hand-rendered chat cards (`tests/fixtures/<module>.json`):
 
 ```json
 [ { "name": "skill roll, crit success",

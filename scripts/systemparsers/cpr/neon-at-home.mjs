@@ -170,7 +170,9 @@ function readRollcards(root) {
             || clean(divs.find((d, i) => i > 0 && d.classList.contains("text-small"))?.textContent);
         const total = clean(rc.querySelector("[class*='-number-div'] span")?.textContent);
         const srcs = [...rc.querySelectorAll("[class*='-dice-div'] img")].map(img => img.getAttribute("src") ?? "");
-        const crit = srcs.some(s => /_preem\.svg/.test(s)) ? "success" : srcs.some(s => /_fail\.svg/.test(s)) ? "fail" : null;
+        // RED 0.93 draws Foundry's dice with the extra die marked; 0.92 used die images.
+        const crit = rc.querySelector(".cpr-crit-success") || srcs.some(s => /_preem\.svg/.test(s)) ? "success"
+            : rc.querySelector(".cpr-crit-failure") || srcs.some(s => /_fail\.svg/.test(s)) ? "fail" : null;
         const details = [...rc.querySelectorAll("[class*='-data-details'] > div")].map(d => clean(d.textContent)).filter(Boolean);
         return { title, sub, total, crit, details };
     }).filter(r => r.title || r.total);

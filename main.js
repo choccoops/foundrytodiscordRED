@@ -231,13 +231,10 @@ function deleteAll(msg) {
             deleteSentMessage(msg.id, discordMessage.id)
         }
     }
-    delete msgObjects[msg.id];
-    if (game.user.isGM) {
-        game.settings.set('foundrytodiscord', 'messageList', msgObjects);
-    }
-    else {
-        game.settings.set('foundrytodiscord', 'clientMessageList', msgObjects);
-    }
+    const key = game.user.isGM ? 'messageList' : 'clientMessageList';
+    const messageList = getThisModuleSetting(key);
+    delete messageList[msg.id];
+    game.settings.set('foundrytodiscord', key, messageList);
 }
 
 function addSentMessage(msgID, params, linkedMsgNum) {

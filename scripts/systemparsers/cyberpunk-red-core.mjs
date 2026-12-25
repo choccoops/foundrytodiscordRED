@@ -6,9 +6,8 @@ import { resolveCard, runHtmlTransforms, handlers as cardHandlers } from "./cpr/
 /**
  * Message parser for the Cyberpunk RED system (system id "cyberpunk-red-core").
  *
- * Cyberpunk RED never attaches Roll objects to its chat messages (all dice results are baked into the
- * rendered roll card HTML), so every card is recognised from its DOM by the handlers collected in
- * ./cpr/registry.mjs (Cyberpunk RED system cards plus the cards of companion modules).
+ * Cards are recognised by the handlers collected in ./cpr/registry.mjs (Cyberpunk RED system cards plus the cards
+ * of companion modules), from the roll attached to the message (RED 0.93+), its flags and its HTML.
  */
 export class MessageParserCPR extends MessageParser {
 

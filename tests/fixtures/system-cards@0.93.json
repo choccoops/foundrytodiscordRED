@@ -1,0 +1,3387 @@
+[
+  {
+    "name": "skill roll with modifiers",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">5</li></ol></div></section></div></div><h4 class=\"dice-total\">5</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">17</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n              <div class=\"text-normal text-semi text-nowrap\"\n                   data-tooltip=\"\n                       Wound State\n              : -2\n                       <br/>\n              \">\n                Total Mods: -2\n              </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 5,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "titleIncludes": "Handgun",
+      "textIncludes": [
+        "__17__",
+        "REF + 8",
+        "Handgun + 6",
+        "Wound State: -2",
+        "`5`",
+        "Roll (d10)"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical",
+        "rolled"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill roll, critical success",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">16</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+6</span></li></ol></div></section></div></div><h4 class=\"dice-total\">16</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">30</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 16,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__30__",
+        "Critical Success!",
+        "(exploding 10: +6)",
+        "`10` + `6`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Failure"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill roll, critical success where the extra die is a 1",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">11</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10 min\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+1</span></li></ol></div></section></div></div><h4 class=\"dice-total\">11</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">25</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 1,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 11,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__25__",
+        "Critical Success!",
+        "+1)"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Failure"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "skill roll, critical failure",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">-9</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 min\">1</li><li class=\"roll die d10 max\"><span class=\"cpr-crit-failure\" title=\"Critical Failure!\">-10</span></li></ol></div></section></div></div><h4 class=\"dice-total\">-9</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">5</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 1,
+                  "active": true,
+                  "cprProcessed": true
+                },
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprFailure": true,
+                  "count": -10,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": -9,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__5__",
+        "Critical Failure!",
+        "(imploding 1: -10)",
+        "`1` − `10`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Success"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "GM's NPC skill roll hides the dice and breakdown",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">15</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+5</span></li></ol></div></section></div></div><h4 class=\"dice-total\">15</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">28</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 7</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": "t2"
+      },
+      "author": "gm",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 15,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__28__",
+        "Critical Success!"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "REF + 7",
+        "exploding",
+        "`10`"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "blind roll is suppressed",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">5</li></ol></div></section></div></div><h4 class=\"dice-total\">5</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">19</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSkillRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 5,
+          "evaluated": true
+        }
+      ],
+      "blind": true,
+      "whisper": [
+        "gm"
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 0,
+      "suppressed": true,
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "stat roll, critical failure",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        BODY\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">-5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 min\">1</li><li class=\"roll die d10\"><span class=\"cpr-crit-failure\" title=\"Critical Failure!\">-6</span></li></ol></div></section></div></div><h4 class=\"dice-total\">-5</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">2</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">BODY + 7</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRStatRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 1,
+                  "active": true,
+                  "cprProcessed": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprFailure": true,
+                  "count": -6,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": -5,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.stat-roll",
+      "embeds": 1,
+      "titleIncludes": "BODY",
+      "textIncludes": [
+        "__2__",
+        "Critical Failure!",
+        "BODY + 7"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "role ability roll",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Maker Field Expertise\n      </div>\n      <div class=\"text-center text-small\">Role Ability</div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">6</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">6</li></ol></div></section></div></div><h4 class=\"dice-total\">6</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">22</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">\n              Ability Rank: 4\n            </div>\n              <div class=\"text-normal text-nowrap\">\n                TECH: 7\n              </div>\n              <div class=\"text-normal\">\n                Basic Tech: 5\n              </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRRoleRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 6,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.role-roll",
+      "embeds": 1,
+      "titleIncludes": "Maker Field Expertise",
+      "textIncludes": [
+        "__22__"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "facedown",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Facedown\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">4</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">4</li></ol></div></section></div></div><h4 class=\"dice-total\">4</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n                   data-action=\"toggleVisibility\"\n                   data-visible-element=\"d10-data-details\">\n          12</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">\n              COOL: 6\n            </div>\n            <div class=\"text-normal text-nowrap\">\n              Reputation: 2\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRFacedownRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 4,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.facedown",
+      "embeds": 1,
+      "titleIncludes": "Facedown",
+      "textIncludes": [
+        "__12__",
+        "COOL: 6",
+        "Reputation: 2"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "attack with AP ammo and LUCK",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"t1\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll damage\"></i>\n          </a>\n        </div>\n          <div class=\"rollcard-subtitle-2-center text-small\">\n            Armor-Piercing\n          </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">5</li></ol></div></section></div></div><h4 class=\"dice-total\">5</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">22</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              REF + 8\n            </div>\n            <div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n              <div class=\"text-normal text-semi text-nowrap\">\n                LUCK: 3\n              </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRAttackRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 5,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.attack",
+      "embeds": 1,
+      "titleIncludes": "Militech Assault Rifle",
+      "textIncludes": [
+        "__22__",
+        "Attack",
+        "Armor-Piercing",
+        "Shoulder Arms + 6",
+        "LUCK: 3"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "attack, critical failure",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"t1\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">-3</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 min\">1</li><li class=\"roll die d10\"><span class=\"cpr-crit-failure\" title=\"Critical Failure!\">-4</span></li></ol></div></section></div></div><h4 class=\"dice-total\">-3</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">11</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              REF + 8\n            </div>\n            <div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRAttackRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 1,
+                  "active": true,
+                  "cprProcessed": true
+                },
+                {
+                  "result": 4,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprFailure": true,
+                  "count": -4,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": -3,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.attack",
+      "embeds": 1,
+      "textIncludes": [
+        "__11__",
+        "Critical Failure!"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "aimed shot",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">Militech Assault Rifle</div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Aimed Shot\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"head\"\n             data-attack-type=\"aimed\"\n             data-token-id=\"t1\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">9</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">9</li></ol></div></section></div></div><h4 class=\"dice-total\">9</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">15</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"text-normal text-semi\">\n            Location: Head\n          </div>\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n              <div class=\"text-normal text-semi text-nowrap\"\n                   data-tooltip=\"\n                       Aimed Shot Penalty\n              : -8\n                       <br/>\n              \">\n                Total Mods: -8\n              </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRAimedAttackRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 9,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 9,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.aimed-attack",
+      "embeds": 1,
+      "textIncludes": [
+        "__15__",
+        "Location: Head",
+        "Aimed Shot Penalty: -8"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "autofire",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Autofire\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"t1\"\n             data-attack-type=\"autofire\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">9</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">9</li></ol></div></section></div></div><h4 class=\"dice-total\">9</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              23\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRAutofireRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 9,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 9,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.autofire",
+      "embeds": 1,
+      "titleIncludes": "Autofire",
+      "textIncludes": [
+        "__23__"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "suppressive fire",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Militech Assault Rifle\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n          Suppressive Fire\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"rollDamage\"\n             data-actor-id=\"pc1\"\n             data-damage-location=\"body\"\n             data-token-id=\"t1\"\n             data-attack-type=\"suppressive\"\n             data-item-id=\"item1\">\n            <i class=\"fas fa-droplet red-fg\"\n               data-tooltip=\"Roll damage\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">2</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">2</li></ol></div></section></div></div><h4 class=\"dice-total\">2</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">16</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Shoulder Arms\n              +\n              6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRSuppressiveFireRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 2,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 2,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.suppressive-fire",
+      "embeds": 1,
+      "titleIncludes": "Suppressive Fire",
+      "textIncludes": [
+        "__16__"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "damage, critical injury, targets, ablation 2",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"15\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n          <div class=\"rollcard-subtitle-2-center text-small\">\n            Armor-Piercing\n          </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">3d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">3d6dmg</span><span class=\"part-total\">15</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 max\">6</li><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">15</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">15</span>\n        </div>\n        <div class=\"d6-data-div\">\n            <div class=\"text-normal text-semi\">\n              Critical Damage:\n              5\n            </div>\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n    <br/>\n    <div class=\"rollcard-top\">\n      <div class=\"cpr-block chat-rollTitle-stat\">\n        <div class=\"text-center text-padding-top text-normal\">\n          Apply damage to the following token(s).\n        </div>\n        <div class=\"rollcard-subtitle\"></div>\n      </div>\n    </div>\n    <div class=\"rollcard-bottom\">\n      <div class=\"cpr-block\">\n          <br/>\n          <div class=\"text-left text-small\">\n            1.  Tyger Claws Ganger\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"local\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"tk1\"\n             data-total-damage=\"15\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to this token.\"></i>\n          </a>\n        </div>\n          <br/>\n          <div class=\"text-left text-small\">\n            2.  Maelstrom Ganger\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"local\"\n             data-actor-id=\"npc2\"\n             data-token-id=\"tk2\"\n             data-total-damage=\"15\"\n             data-bonus-damage=\"5\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"2\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to this token.\"></i>\n          </a>\n        </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": true
+              },
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 15,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "titleIncludes": "Heavy Pistol",
+      "textIncludes": [
+        "__15__",
+        "Critical Injury!",
+        "Two or more 6s: +5 bonus damage",
+        "Dice (3d6)",
+        "`6` `6` `3`",
+        "\"name\":\"Armor Ablation\",\"value\":\"2\"",
+        "1. Tyger Claws Ganger",
+        "2. Maelstrom Ganger",
+        "Armor-Piercing"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Damage:"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage, no critical injury",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"14\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">3d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">3d6dmg</span><span class=\"part-total\">14</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6\">5</li><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">14</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">14</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true
+                },
+                {
+                  "result": 5,
+                  "active": true
+                },
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 14,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__14__"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Injury"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage that never crits, two 6s",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"12\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6dmg0</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6dmg0</span><span class=\"part-total\">12</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 max\">6</li></ol></div></section></div></div><h4 class=\"dice-total\">12</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">12</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg0",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 0,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg0"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 12,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__12__",
+        "`6` `6`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Injury"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage with a weapon's own critical rule",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"17\"\n             data-bonus-damage=\"10\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">4d6dmg3>=5</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">4d6dmg3>=5</span><span class=\"part-total\">17</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6\">5</li><li class=\"roll die d6\">5</li><li class=\"roll die d6 min\">1</li></ol></div></section></div></div><h4 class=\"dice-total\">17</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">17</span>\n        </div>\n        <div class=\"d6-data-div\">\n            <div class=\"text-normal text-semi\">\n              Critical Damage:\n              10\n            </div>\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "4d6dmg3>=5",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 3,
+                  "op": ">=",
+                  "threshold": 5
+                },
+                "cprDamageIsCrit": true
+              },
+              "evaluated": true,
+              "number": 4,
+              "faces": 6,
+              "modifiers": [
+                "dmg3>=5"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 1,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 17,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__17__",
+        "Critical Injury!",
+        "3 or more dice showing 5+: +10 bonus damage"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "damage, critical injury without bonus damage",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"12\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6dmg</span><span class=\"part-total\">12</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 max\">6</li></ol></div></section></div></div><h4 class=\"dice-total\">12</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">12</span>\n        </div>\n        <div class=\"d6-data-div\">\n            <div class=\"text-normal text-semi\">\n              Critical Damage:\n              0\n            </div>\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": true
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                }
+              ]
+            }
+          ],
+          "total": 12,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "Critical Injury!"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "bonus damage"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage formula with other dice and a flat number",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"19\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d10dmg + 1d6 + 2</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d10dmg</span><span class=\"part-total\">14</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 max\">10</li><li class=\"roll die d10\">4</li></ol></div></section><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d6</span><span class=\"part-total\">3</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">19</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">19</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d10dmg + 1d6 + 2",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 10
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 10,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true
+                },
+                {
+                  "result": 4,
+                  "active": true
+                }
+              ]
+            },
+            {
+              "class": "OperatorTerm",
+              "options": {},
+              "evaluated": true,
+              "operator": "+"
+            },
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 6,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            },
+            {
+              "class": "OperatorTerm",
+              "options": {},
+              "evaluated": true,
+              "operator": "+"
+            },
+            {
+              "class": "NumericTerm",
+              "options": {},
+              "evaluated": true,
+              "number": 2
+            }
+          ],
+          "total": 19,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__19__",
+        "Dice (2d10 + 1d6)",
+        "`10` `4` `3` + 2"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Injury"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "damage formula that keeps the highest dice",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"10\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">3d6kh2dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">3d6kh2dmg</span><span class=\"part-total\">10</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 discarded\">2</li><li class=\"roll die d6 max\">6</li><li class=\"roll die d6\">4</li></ol></div></section></div></div><h4 class=\"dice-total\">10</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">10</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6kh2dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [
+                "kh2",
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 2,
+                  "active": false,
+                  "discarded": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                },
+                {
+                  "result": 4,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 10,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__10__",
+        "`2`ˣ `6` `4`"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "autofire damage x3",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"18\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6dmg</span><span class=\"part-total\">6</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">4</li><li class=\"roll die d6\">2</li></ol></div></section></div></div><h4 class=\"dice-total\">6</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">18</span>\n        </div>\n        <div class=\"d6-data-div\">\n            <div class=\"text-normal text-semi\">\n              Autofire! (x3)\n            </div>\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true
+                },
+                {
+                  "result": 2,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 6,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__18__",
+        "Autofire! (x3)",
+        "Dice (2d6)",
+        "`4` `2`\""
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "aimed damage with rubber ammo",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"7\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"head\"\n             data-damage-lethal=\"false\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"0\"\n             data-ignore-below-sp=\"0\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n          <div class=\"rollcard-subtitle-2-center text-small\">\n            Rubber\n          </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6dmg</span><span class=\"part-total\">7</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">4</li><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">7</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">7</span>\n        </div>\n        <div class=\"d6-data-div\">\n            <div class=\"text-normal text-semi\">\n              Location: Head\n            </div>\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true
+                },
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 7,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__7__",
+        "Location: Head",
+        "Non-lethal",
+        "Rubber"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "damage that ignores half the armor",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Heavy Pistol\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nDamage\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"applyDamage\"\n             data-scope=\"global\"\n             data-total-damage=\"7\"\n             data-bonus-damage=\"0\"\n             data-damage-location=\"body\"\n             data-damage-lethal=\"true\"\n             data-ablation=\"1\"\n             data-ammo-variety=\"\"\n             data-ignore-armor-percent=\"50\"\n             data-ignore-below-sp=\"7\">\n            <i class=\"fas fa-bolt\"\n               data-tooltip=\"Apply damage to selected Token(s).\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6dmg</span><span class=\"part-total\">7</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">4</li><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">7</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n            <span class=\"clickable\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d6-data-details\">7</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true
+                },
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 7,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "50% of SP, below SP 7"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "program damage never causes a critical injury",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Hellbolt\n      </div>\n      <div class=\"rollcard-subtitle\">\n          <div class=\"rollcard-subtitle-center text-small\">\n            Damage\n          </div>\n        <div class=\"rollcard-subtitle-right\">\n        <a class=\"clickable\"\n           data-action=\"applyDamage\"\n           data-scope=\"global\"\n           data-total-damage=\"13\"\n           data-bonus-damage=\"5\"\n           data-damage-location=\"brain\"\n           data-ablation=\"0\"\n           data-ignore-armor-percent=\"0\">\n          <i class=\"fas fa-bolt\"\n             data-tooltip=\"Apply damage to this token.\"></i>\n        </a>\n      </div>\n    </div>\n  </div>\n</div>\n<div class=\"rollcard-bottom\">\n  <div class=\"cpr-block\">\n    <div class=\"d6-rollcard-data\">\n      <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">3d6dmg</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">3d6dmg</span><span class=\"part-total\">13</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 min\">1</li></ol></div></section></div></div><h4 class=\"dice-total\">13</h4></div></div>\n        </div>\n      <div class=\"d6-number-div\">\n          <span class=\"clickable text-semi\"\n                data-action=\"toggleVisibility\"\n                data-visible-element=\"d6-data-details\">13</span>\n      </div>\n      <div class=\"d6-data-div\">\n        <!-- Net damage does not critical\n          <div class=\"text-normal text-semi\">\n            Critical Damage:\n            5\n          </div>\n        -->\n        <div class=\"d6-data-details hide\">\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDamageRoll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": true
+              },
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 1,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 13,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-damage",
+      "embeds": 1,
+      "titleIncludes": "Hellbolt",
+      "textIncludes": [
+        "__13__",
+        "NET damage"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical Injury!",
+        "Ablation"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "interface ability",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Pathfinder\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            Netrunner Role Ability\n                  </div>\n        <div class=\"rollcard-subtitle-right\">\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">5</li></ol></div></section></div></div><h4 class=\"dice-total\">5</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">11</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">Netrunner: 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRInterfaceRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 5,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.cyberdeck",
+      "embeds": 1,
+      "titleIncludes": "Pathfinder",
+      "textIncludes": [
+        "__11__",
+        "Netrunner: 6"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "Zap attack, critical success",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Zap\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            Attack\n        </div>\n        <div class=\"rollcard-subtitle-right\">\n            <a class=\"clickable\"\n               data-action=\"rollDamage\"\n               data-actor-id=\"pc1\"\n               data-damage-location=\"brain\"\n               data-token-id=\"t1\"\n               data-item-id=\"deck\"\n               data-program-id=\"zap\">\n              <i class=\"fas fa-droplet red-fg\"\n                 data-tooltip=\"CPR.actorSheets.commonActions.rollDamage\"></i>\n            </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">12</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+2</span></li></ol></div></section></div></div><h4 class=\"dice-total\">12</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">18</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-nowrap\">Netrunner: 6</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRInterfaceRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 2,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 12,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.cyberdeck",
+      "embeds": 1,
+      "titleIncludes": "Zap",
+      "textIncludes": [
+        "__18__",
+        "Critical Success!"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "program attack",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Sword\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\nAttack\n          </div>\n          <div class=\"rollcard-subtitle-right\">\n              <a class=\"clickable\"\n                 data-action=\"rollDamage\"\n                 data-actor-id=\"pc1\"\n                 data-damage-location=\"brain\"\n                 data-token-id=\"t1\"\n                 data-item-id=\"deck\"\n                 data-program-id=\"prog\">\n                <i class=\"fas fa-droplet red-fg\"\n                   data-tooltip=\"CPR.actorSheets.commonActions.rollDamage\"></i>\n              </a>\n          </div>\n          <div class=\"rollcard-subtitle-2-center text-small\">\nAnti-Program\n            </div>\n          </div>\n        </div>\n      </div>\n      <div class=\"rollcard-bottom\">\n        <div class=\"cpr-block\">\n          <div class=\"d10-rollcard-data\">\n            <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">5</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">5</li></ol></div></section></div></div><h4 class=\"dice-total\">5</h4></div></div>\n        </div>\n            <div class=\"d10-number-div\">\n              <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">11</span></a>\n            </div>\n            <div class=\"d10-data-div\">\n              <div class=\"d10-data-details hide\">\n                  <div class=\"text-normal text-semi\">Netrunner + 6</div>\n              </div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRInterfaceRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 5,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-attack",
+      "embeds": 1,
+      "titleIncludes": "Sword",
+      "textIncludes": [
+        "__11__"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "Black ICE stat roll",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Hellhound\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">\n            ATK\n        </div>\n        <div class=\"rollcard-subtitle-right\"></div>\n        <div class=\"rollcard-subtitle-2-center text-small\">\n            Anti-Personnel Black ICE\n          </div>\n        </div>\n      </div>\n    </div>\n    <div class=\"rollcard-bottom\">\n      <div class=\"cpr-block\">\n        <div class=\"d10-rollcard-data\">\n          <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">4</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">4</li></ol></div></section></div></div><h4 class=\"dice-total\">4</h4></div></div>\n        </div>\n          <div class=\"d10-number-div\">\n            <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">10</span></a>\n          </div>\n          <div class=\"d10-data-div\">\n            <div class=\"d10-data-details hide\">\n              <div class=\"text-normal text-semi\">ATK + 6</div>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": "t2"
+      },
+      "author": "gm",
+      "rolls": [
+        {
+          "class": "CPRProgramStatRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true,
+                  "cprProcessed": true
+                }
+              ]
+            }
+          ],
+          "total": 4,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.program-stat",
+      "embeds": 1,
+      "titleIncludes": "Hellhound",
+      "textIncludes": [
+        "__10__",
+        "Black ICE"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "ATK + 6"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "death save, success",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Death Save\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"\n             text-massive\n             text-center\n               roll-success\n\">\n        Success\n      </div>\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10</span><span class=\"part-total\">3</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">3</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              4\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              BODY: 6\n            </div>\n              <span class=\"text-normal text-nowrap text-semi\">\n                Death Penalty: 1\n              </span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDeathSaveRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 3,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.death-save",
+      "embeds": 1,
+      "titleIncludes": "Death Save",
+      "textIncludes": [
+        "Success",
+        "__4__",
+        "BODY: 6",
+        "Death Penalty: 1",
+        "`3`"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "death save, a 10 always fails",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Death Save\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"\n             text-massive\n             text-center\n               roll-failure\n             \">\n        Failure\n      </div>\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10</span><span class=\"part-total\">10</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 max\">10</li></ol></div></section></div></div><h4 class=\"dice-total\">10</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              10\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              BODY: 12\n            </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRDeathSaveRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 10,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.death-save",
+      "embeds": 1,
+      "textIncludes": [
+        "Failure",
+        "__10__"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Success",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "Luck Roll (homebrew)",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Luck Roll\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"\n             text-massive\n             text-center\n               roll-success\n\">\n        Success\n      </div>\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n              <img class=\"d10\"\n                   src=\"systems/cyberpunk-red-core/icons/dice/red/d10_1_preem.svg\"/>\n        </div>\n        <div class=\"d10-number-div\">\n          <a>\n            <span class=\"clickable text-semi\"\n                  data-action=\"toggleVisibility\"\n                  data-visible-element=\"d10-data-details\">\n              1\n            </span>\n          </a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">\n              LUCK: 7\n            </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRLuckRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 1,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 1,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.luck-roll",
+      "embeds": 1,
+      "titleIncludes": "Luck Roll",
+      "textIncludes": [
+        "Success",
+        "__1__",
+        "LUCK: 7"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "humanity loss",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Humanity Loss\n      </div>\n      <div class=\"text-center text-small\">Cyberarm</div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n          <div class=\"d6-dice-div\">\n            <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6</span><span class=\"part-total\">7</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">4</li><li class=\"roll die d6\">3</li></ol></div></section></div></div><h4 class=\"dice-total\">7</h4></div></div>\n          </div>\n        <div class=\"d6-number-div\">\n          <span class=\"\">7</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details\"></div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRHumanityLossRoll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true
+                },
+                {
+                  "result": 3,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 7,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.humanity-loss",
+      "embeds": 1,
+      "titleIncludes": "Cyberarm",
+      "textIncludes": [
+        "__7__",
+        "Dice (2d6)",
+        "`4` `3`"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "humanity loss, static",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Humanity Loss\n      </div>\n      <div class=\"text-center text-small\">Cyberarm</div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n          <div class=\"humanity-static-div\">\n            Static Loss\n          </div>\n        <div class=\"d6-number-div\">\n          <span class=\"\">7</span>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details\"></div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRHumanityLossRoll",
+          "options": {},
+          "dice": [],
+          "formula": "7",
+          "terms": [
+            {
+              "class": "NumericTerm",
+              "options": {},
+              "evaluated": true,
+              "number": 7
+            }
+          ],
+          "total": 7,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.humanity-loss",
+      "embeds": 1,
+      "textIncludes": [
+        "__7__"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Dice"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "initiative with criticals",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Initiative\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">13</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+3</span></li></ol></div></section></div></div><h4 class=\"dice-total\">13</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">21</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRInitiative",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 3,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 13,
+          "evaluated": true
+        }
+      ],
+      "flags": {
+        "core": {
+          "initiativeRoll": true
+        }
+      }
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.initiative",
+      "embeds": 1,
+      "titleIncludes": "Initiative",
+      "textIncludes": [
+        "__21__",
+        "REF + 8",
+        "Critical Success!"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "initiative without criticals",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Initiative\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10</span><span class=\"part-total\">10</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 max\">10</li></ol></div></section></div></div><h4 class=\"dice-total\">10</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">18</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRInitiative",
+          "options": {},
+          "dice": [],
+          "formula": "1d10",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 10,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.initiative",
+      "embeds": 1,
+      "textIncludes": [
+        "__18__"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "base roll",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Number of Floors (3d6)\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">3d6</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">3d6</span><span class=\"part-total\">16</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">4</li><li class=\"roll die d6 max\">6</li><li class=\"roll die d6 max\">6</li></ol></div></section></div></div><h4 class=\"dice-total\">16</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n          <a><span class=\"\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d6-data-details\">16</span></a>\n        </div>\n        <div class=\"d6-data-div\">\n          <div class=\"d6-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRRoll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 4,
+                  "active": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 16,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.base-roll",
+      "embeds": 1,
+      "titleIncludes": "Number of Floors (3d6)",
+      "textIncludes": [
+        "__16__",
+        "`4` `6` `6`"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "base roll with RED's modifier and a flat number",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Roll (1d10red + 3)\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red + 3</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">17</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+7</span></li></ol></div></section></div></div><h4 class=\"dice-total\">20</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\" text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">20</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "CPRRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red + 3",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 7,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            },
+            {
+              "class": "OperatorTerm",
+              "options": {},
+              "evaluated": true,
+              "operator": "+"
+            },
+            {
+              "class": "NumericTerm",
+              "options": {},
+              "evaluated": true,
+              "number": 3
+            }
+          ],
+          "total": 20,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.base-roll",
+      "embeds": 1,
+      "titleIncludes": "Roll (1d10red + 3)",
+      "textIncludes": [
+        "__20__",
+        "Critical Success!",
+        "`10` + `7` + 3"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "critical injury table (no roll attached)",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Broken Arm\n      </div>\n      <div class=\"text-center text-small\">\n        Critical Injuries (Body)\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d6-rollcard-data\">\n        <div class=\"d6-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">2d6</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">2d6</span><span class=\"part-total\">8</span></header><ol class=\"dice-rolls\"><li class=\"roll die d6\">2</li><li class=\"roll die d6 max\">6</li></ol></div></section></div></div><h4 class=\"dice-total\">8</h4></div></div>\n        </div>\n        <div class=\"d6-number-div\">\n          <span class=\"clickable\"\n                data-action=\"toggleVisibility\"\n                data-visible-element=\"d6-data-details\">\n            8\n          </span>\n        </div>\n        <div class=\"rollcard-critinjury-data text-padding-bottom-small\">\n          <img class=\"rollcard-critinjury-icon\"\n               src=\"icons/arm.svg\"/>\n            <a class=\"clickable text-padding-left-small\"\n               data-action=\"displayInjury\"\n               data-item-name=\"item1\"\n               data-item-comp=\"\">\n              Broken Arm\n            </a>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": []
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.critical-injury",
+      "embeds": 1,
+      "titleIncludes": "Broken Arm",
+      "textIncludes": [
+        "__8__",
+        "Critical Injuries (Body)",
+        "Dice (2d6)",
+        "`2` `6`"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "unknown roll class falls back to the markup",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">16</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 exploded max\">10</li><li class=\"roll die d10\"><span class=\"cpr-crit-success\" title=\"Critical Success!\">+6</span></li></ol></div></section></div></div><h4 class=\"dice-total\">16</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">30</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "SomeFutureRoll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 10,
+                  "active": true,
+                  "cprProcessed": true,
+                  "exploded": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprSuccess": true,
+                  "cprParentIndex": 0
+                }
+              ]
+            }
+          ],
+          "total": 16,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__30__",
+        "`10` + `6`"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "card without its roll reads Foundry's dice markup",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Handgun\n      </div>\n      <div class=\"text-center text-small\">\n        Skill\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"d10-rollcard-data\">\n        <div class=\"d10-dice-div\">\n          <div class=\"dice-roll\" data-action=\"expandRoll\"><div class=\"dice-result\"><div class=\"dice-formula\">1d10red</div><div class=\"dice-tooltip\"><div class=\"wrapper\"><section class=\"tooltip-part\"><div class=\"dice\"><header class=\"part-header flexrow\"><span class=\"part-formula\">1d10red</span><span class=\"part-total\">-3</span></header><ol class=\"dice-rolls\"><li class=\"roll die d10 min\">1</li><li class=\"roll die d10\"><span class=\"cpr-crit-failure\" title=\"Critical Failure!\">-4</span></li></ol></div></section></div></div><h4 class=\"dice-total\">-3</h4></div></div>\n        </div>\n        <div class=\"d10-number-div\">\n          <a><span class=\"clickable text-semi\"\n      data-action=\"toggleVisibility\"\n      data-visible-element=\"d10-data-details\">11</span></a>\n        </div>\n        <div class=\"d10-data-div\">\n          <div class=\"d10-data-details hide\">\n            <div class=\"text-normal text-semi\">REF + 8</div>\n            <div class=\"text-normal text-semi\">\n              Handgun + 6\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": []
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.skill-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__11__",
+        "Critical Failure!",
+        "`1` − `4`",
+        "(imploding 1: -4)"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "damage application, headshot through armor",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Damage Dealt To\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">Tyger Claws Ganger</div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"reverseDamage\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"tk1\"\n             data-hp-reduction=\"23\"\n             data-location=\"head\"\n             data-ablation=\"1\"\n             data-shield-ablation=\"\">\n            <i class=\"fas fa-rotate-left\"\n               data-tooltip=\"Reverse Damage to Token.\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"cpr-d6-rollcard-data\"></div>\n      <div class=\"d6-dice-div\"></div>\n      <div class=\"d6-number-div\">\n        <div class=\"text-center\">\n          <a> <span class=\"clickable text-semi\"\n       data-action=\"toggleVisibility\"\n       data-visible-element=\"d6-data-details\">23</span> </a>\n        </div>\n      </div>\n      <!-- If location exists and it isn't \"body\" display it on the card. -->\n        <div class=\"text-normal text-semi\">\n          <div class=\"text-right\">\n            Location: Head\n          </div>\n        </div>\n      <div class=\"d6-data-div\">\n        <div class=\"d6-data-details hide\">\n          <!--If this affects rez, only show rez. -->\n            <!--If damage is affects the brain: -->\n              <!-- If damage did not cause hp reduction. -->\n                <!-- If damage got through and caused HP reduction. -->\n                <div class=\"text-right text-normal\">\n                  Damage Rolled: <span class=\"text-semi\">20</span>\n                </div>\n                    <!-- If damge was dealt and some armor was ignored -->\n                      <!-- If damage was dealt and no armor was ignored -->\n                      <div class=\"text-right text-normal\">\n                        Reduced By Armor: <span class=\"text-semi\">-11</span>\n                      </div>\n                <!-- If damage was dealt to head, show headshot damage (x2). -->\n                  <div class=\"text-right text-normal\">\n                    Headshot Damage (x2): <span class=\"text-semi\">18</span>\n                  </div>\n                <!-- move bonus damage here for users to follow the math -->\n                  <div class=\"text-right text-normal\">\n                    Critical Damage: <span class=\"text-semi\">+5</span>\n                  </div>\n                <!-- add hard return to break up calc vs result -->\n                <hr/>\n                <div class=\"text-right text-normal\">\n                  HP Reduced By: <span class=\"text-semi\">23</span>\n                </div>\n                  <div class=\"text-right text-normal\">\n                    Armor Ablation: <span class=\"text-semi\">1</span>\n                  </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": "t2"
+      },
+      "author": "gm",
+      "rolls": []
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-application",
+      "embeds": 1,
+      "titleIncludes": "Tyger Claws Ganger",
+      "textIncludes": [
+        "HP Reduced",
+        "__23__",
+        "Location: Head",
+        "-11",
+        "+5"
+      ],
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "damage application, armor stopped it",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"rollcard\">\n  <div class=\"rollcard-top\">\n    <div class=\"cpr-block chat-rollTitle-stat\">\n      <div class=\"text-center text-padding-top text-normal text-semi\">\n        Damage Dealt To\n      </div>\n      <div class=\"rollcard-subtitle\">\n        <div class=\"rollcard-subtitle-center text-small\">Tyger Claws Ganger</div>\n        <div class=\"rollcard-subtitle-right\">\n          <a class=\"clickable\"\n             data-action=\"reverseDamage\"\n             data-actor-id=\"npc1\"\n             data-token-id=\"tk1\"\n             data-hp-reduction=\"0\"\n             data-location=\"body\"\n             data-ablation=\"0\"\n             data-shield-ablation=\"\">\n            <i class=\"fas fa-rotate-left\"\n               data-tooltip=\"Reverse Damage to Token.\"></i>\n          </a>\n        </div>\n      </div>\n    </div>\n  </div>\n  <div class=\"rollcard-bottom\">\n    <div class=\"cpr-block\">\n      <div class=\"cpr-d6-rollcard-data\"></div>\n      <div class=\"d6-dice-div\"></div>\n      <div class=\"d6-number-div\">\n        <div class=\"text-center\">\n          <a> <span class=\"clickable text-semi\"\n       data-action=\"toggleVisibility\"\n       data-visible-element=\"d6-data-details\">0</span> </a>\n        </div>\n      </div>\n      <!-- If location exists and it isn't \"body\" display it on the card. -->\n      <div class=\"d6-data-div\">\n        <div class=\"d6-data-details hide\">\n          <!--If this affects rez, only show rez. -->\n            <!--If damage is affects the brain: -->\n              <!-- If damage did not cause hp reduction. -->\n                <!-- If damage did not cause HP reduction because damage reduction stopped it. -->\n                  <!-- If damage did not cause HP reduction because armor stopped it. -->\n                  <div class=\"text-center text-normal\">\n                    The damage did not penetrate the armor.\n                  </div>\n                  <hr/>\n                  <div class=\"text-right text-normal\">\n                    Damage Rolled: <span class=\"text-semi\">20</span>\n                  </div>\n                        </div>\n      </div>\n    </div>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": "t2"
+      },
+      "author": "gm",
+      "rolls": []
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.damage-application",
+      "embeds": 1,
+      "textIncludes": [
+        "__0__",
+        "did not penetrate"
+      ],
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "item card",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"item-card-grid-container\">\n  <div class=\"item-card-icon\">\n    <img class=\"item-card-icon-img\" src=\"x.svg\"/>\n  </div>\n  <div class=\"item-card-header\">\n    <div class=\"item-card-name text-large text-semi text-left text-padding-left\">\n      Heavy Pistol\n    </div>\n    <div class=\"item-card-type text-left text-padding-left\">\n      Weapon\n    </div>\n  </div>\n  <div class=\"item-card-description text-small text-left text-padding-left\">\n    <p>A <strong>reliable</strong> sidearm.</p>\n  </div>\n</div>\n",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": []
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.item-card",
+      "embeds": 1,
+      "titleIncludes": "Heavy Pistol",
+      "textIncludes": [
+        "*Weapon*",
+        "**reliable**"
+      ],
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "/r 3d6dmgab2, critical injury",
+    "pipeline": true,
+    "message": {
+      "content": "13",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "3d6dmgab2",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": true,
+                "cprAblation": 2
+              },
+              "evaluated": true,
+              "number": 3,
+              "faces": 6,
+              "modifiers": [
+                "dmg",
+                "ab2"
+              ],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 1,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 13,
+          "evaluated": true
+        }
+      ],
+      "flavor": "Grenade"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "titleIncludes": "Grenade",
+      "textIncludes": [
+        "Damage: __13__",
+        "Critical Injury!",
+        "+5 bonus damage",
+        "\"value\":\"2\""
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "/r 2d6dmg5cd10, own critical rule",
+    "pipeline": true,
+    "message": {
+      "content": "11",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg5cd10",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 5
+                },
+                "cprDamageIsCrit": true,
+                "cprCritBonus": 10
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg5",
+                "cd10"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true,
+                  "cprDamageCrit": true
+                },
+                {
+                  "result": 6,
+                  "active": true,
+                  "cprDamageCrit": true
+                }
+              ]
+            }
+          ],
+          "total": 11,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "titleIncludes": "Damage",
+      "textIncludes": [
+        "2 or more dice showing 5+: +10 bonus damage"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "/r 2d6dmg, no critical injury",
+    "pipeline": true,
+    "message": {
+      "content": "11",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 11,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "Damage: __11__",
+        "\"name\":\"Armor Ablation\",\"value\":\"1\""
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "Critical"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "/r 1d10red+8, critical failure",
+    "pipeline": true,
+    "message": {
+      "content": "2",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "1d10red + 8",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 1,
+              "faces": 10,
+              "modifiers": [
+                "red"
+              ],
+              "results": [
+                {
+                  "result": 1,
+                  "active": true,
+                  "cprProcessed": true
+                },
+                {
+                  "result": 7,
+                  "active": true,
+                  "cprProcessed": true,
+                  "cprBonus": true,
+                  "cprFailure": true,
+                  "count": -7,
+                  "cprParentIndex": 0
+                }
+              ]
+            },
+            {
+              "class": "OperatorTerm",
+              "options": {},
+              "evaluated": true,
+              "operator": "+"
+            },
+            {
+              "class": "NumericTerm",
+              "options": {},
+              "evaluated": true,
+              "number": 8
+            }
+          ],
+          "total": 2,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__2__",
+        "Critical Failure!",
+        "`1` − `7` + 8"
+      ],
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "GM's NPC /r 2d6dmg hides the dice",
+    "pipeline": true,
+    "message": {
+      "content": "9",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": "t2"
+      },
+      "author": "gm",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true
+                },
+                {
+                  "result": 4,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 9,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "textIncludes": [
+        "__9__"
+      ],
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN",
+        "`5`",
+        "Ablation",
+        "2d6"
+      ],
+      "roll": true
+    }
+  },
+  {
+    "name": "/r 2d6 is an ordinary Foundry roll",
+    "pipeline": false,
+    "message": {
+      "content": "12",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {},
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [],
+              "results": [
+                {
+                  "result": 6,
+                  "active": true
+                },
+                {
+                  "result": 6,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 12,
+          "evaluated": true
+        }
+      ]
+    },
+    "expect": {
+      "handler": null,
+      "embeds": 0,
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "purchases in RED's item browser",
+    "pipeline": true,
+    "message": {
+      "content": "<div class=\"cpr-purchase-log\"><p class=\"cpr-purchase-log-header\">Purchased:</p><ul class=\"cpr-purchase-log-list\"><li class=\"cpr-purchase-log-line\"><img class=\"cpr-purchase-log-icon\" src=\"a.svg\" alt=\"\" /> <a class=\"content-link\" data-uuid=\"Actor.pc1.Item.a\">item</a></li><li class=\"cpr-purchase-log-line\"><img class=\"cpr-purchase-log-icon\" src=\"b.svg\" alt=\"\" /> <a class=\"content-link\" data-uuid=\"Actor.pc1.Item.b\">item</a></li></ul></div>",
+      "speaker": {
+        "alias": "V",
+        "actor": "pc1",
+        "scene": "s1",
+        "token": "t1"
+      },
+      "author": "player1",
+      "rolls": [],
+      "flags": {
+        "cyberpunk-red-core": {
+          "purchaseLog": {
+            "actorId": "pc1",
+            "userId": "player1",
+            "updated": 1,
+            "items": [
+              {
+                "uuid": "Actor.pc1.Item.a",
+                "name": "Heavy Pistol",
+                "img": "a.svg",
+                "price": 100,
+                "quantity": 1
+              },
+              {
+                "uuid": "Actor.pc1.Item.b",
+                "name": "Medium <Ammo>",
+                "img": "b.svg",
+                "price": 10,
+                "quantity": 3
+              }
+            ]
+          }
+        }
+      }
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.purchase-log",
+      "embeds": 1,
+      "titleIncludes": "Purchases",
+      "textIncludes": [
+        "__130eb__",
+        "- Heavy Pistol: 100eb",
+        "- Medium <Ammo> ×3: 30eb"
+      ],
+      "roll": false,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  },
+  {
+    "name": "Anonymous: a speaker with a scene but no token stays hidden",
+    "pipeline": false,
+    "anonymous": {
+      "hidden": [
+        "npc1"
+      ],
+      "name": "Unknown NPC"
+    },
+    "sentIncludes": [
+      "Unknown NPC"
+    ],
+    "sentExcludes": [
+      "Tyger Claws Ganger"
+    ],
+    "message": {
+      "content": "9",
+      "speaker": {
+        "alias": "Tyger Claws Ganger",
+        "actor": "npc1",
+        "scene": "s1",
+        "token": null
+      },
+      "author": "gm",
+      "rolls": [
+        {
+          "class": "Roll",
+          "options": {},
+          "dice": [],
+          "formula": "2d6dmg",
+          "terms": [
+            {
+              "class": "CPRDie",
+              "options": {
+                "cprDamage": true,
+                "cprDamageCrit": {
+                  "count": 2,
+                  "op": ">=",
+                  "threshold": 6
+                },
+                "cprDamageIsCrit": false
+              },
+              "evaluated": true,
+              "number": 2,
+              "faces": 6,
+              "modifiers": [
+                "dmg"
+              ],
+              "results": [
+                {
+                  "result": 5,
+                  "active": true
+                },
+                {
+                  "result": 4,
+                  "active": true
+                }
+              ]
+            }
+          ],
+          "total": 9,
+          "evaluated": true
+        }
+      ],
+      "flavor": "Tyger Claws Ganger attacks"
+    },
+    "expect": {
+      "handler": "cyberpunk-red-core.native-roll",
+      "embeds": 1,
+      "roll": true,
+      "textExcludes": [
+        "<div",
+        "<span",
+        "<img",
+        "undefined",
+        "NaN"
+      ]
+    }
+  }
+]

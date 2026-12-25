@@ -286,7 +286,7 @@ export class MessageParser {
     }
 
     async _getSystemAgnosticCards(message) {
-        if (game.modules.get('monks-tokenbar')?.active && this._isTokenBarCard(message.content)) {
+        if (game.modules.get('monks-tokenbar')?.active && message.flags?.["monks-tokenbar"] && this._isTokenBarCard(message.content)) {
             return this._createTokenBarCard(message);
         }
         else if (this._isRollTableCard(message)) {
@@ -411,8 +411,8 @@ export class MessageParser {
         const resultArrayElement = div.querySelector(".table-results");
         for (const resultRow of resultArrayElement.querySelectorAll('li')) {
             const resultName = resultRow.querySelector('.name');
-            const description = resultRow.querySelector('.description') ?? " ";
-            embeds[0].description += `\n<hr>${dieIcon(20)} ${await this.formatText(resultName ? resultName.outerHTML : "")}\n${await this.formatText(description.innerHTML)}`;
+            const description = resultRow.querySelector('.description');
+            embeds[0].description += `\n<hr>${dieIcon(20)} ${await this.formatText(resultName ? resultName.outerHTML : "")}\n${await this.formatText(description?.innerHTML ?? "")}`;
         }
         return embeds;
     }
@@ -459,7 +459,10 @@ export class MessageParser {
                 if (actorData.length > 0) {
                     for (let i = 0; i < actorData.length; i++) {
                         const tokenID = actorData[i].getAttribute('data-item-id');
-                        const tokenData = message.flags["monks-tokenbar"]["token" + tokenID]
+                        const tokenData = message.flags["monks-tokenbar"]["token" + tokenID];
+                        if (!tokenData) {
+                            continue;
+                        }
                         switch (tokenData.passed) {
                             case 'waiting':
                                 desc += `${dieIcon(20)} `;
@@ -481,7 +484,7 @@ export class MessageParser {
                             }
                             else {
                                 let actor = game.actors.get(tokenData.actorid);
-                                if (actor.hasPlayerOwner) {
+                                if (actor?.hasPlayerOwner) {
                                     desc += "(" + (tokenData.passed === 'won' ? "" : "__") + tokenData.total + "__)**";
                                 }
                                 else {
@@ -504,6 +507,9 @@ export class MessageParser {
                     for (let i = 0; i < actorData.length; i++) {
                         const tokenID = actorData[i].getAttribute('data-item-id');
                         const tokenData = message.flags["monks-tokenbar"]["token" + tokenID];
+                        if (!tokenData) {
+                            continue;
+                        }
                         if (message.flags["monks-tokenbar"].rollmode !== "gmroll") {
                             if (tokenData.hasOwnProperty("passed")) {
                                 switch (tokenData.passed) {
@@ -541,7 +547,7 @@ export class MessageParser {
                             }
                             else {
                                 let actor = game.actors.get(tokenData.actorid);
-                                if (actor.hasPlayerOwner) {
+                                if (actor?.hasPlayerOwner) {
                                     desc += "(__" + tokenData.total + "__)**";
                                 }
                                 else {
@@ -558,7 +564,7 @@ export class MessageParser {
                 break;
             default: //"what" doesn't exist in an experience card. Not the cleanest solution. There's only three anyways.
                 title = "Experience: " + message.flags["monks-tokenbar"].xp;
-                if (message.flags["monks-tokenbar"].actors.length > 0) {
+                if (message.flags["monks-tokenbar"].actors?.length > 0) {
                     message.flags["monks-tokenbar"].actors.forEach(actor => {
                         desc += "**" + actor.name + " (" + actor.xp + ")**";
                         if (actor.assigned) {
@@ -577,12 +583,7 @@ export class MessageParser {
         const div = document.createElement('div');
         div.innerHTML = htmlString;
 
-        const divElement = div.querySelector('.monks-tokenbar');
-        if (divElement !== null) {
-            return true;
-        } else {
-            return false;
-        }
+        return div.querySelector('.monks-tokenbar') !== null;
     }
 
     async _generateAutoUUIDEmbeds(message, enrichmentOptions = {}) {
@@ -611,7 +612,7 @@ export class MessageParser {
                         else if (originDoc instanceof JournalEntryPage) {
                             pages = [originDoc];
                         }
-                        let journalEmbeds = await this._embedsFromJournalPages(pages, reformatMessage);
+                        let journalEmbeds = await this._embedsFromJournalPages(pages);
                         if (journalEmbeds.length > 0) {
                             journalEmbeds[0].author = { name: "From Journal " + originDoc.name }
                         }
@@ -741,18 +742,22 @@ export class MessageParser {
 
     _anonymizeText(text, message) {
         const anon = game.modules.get("anonymous").api;
-        const curScene = game.scenes.get(message.speaker.scene);
-        const speakerActor = message.actor;
-        let anonymizedText = text;
-        if (curScene) {
-            const speakerToken = curScene.tokens.get(message.speaker.token);
-            if (text && speakerToken?.actor && !anon.playersSeeName(speakerToken.actor)) {
-                anonymizedText = anonymizedText
-                    .replace(new RegExp(`\\b${speakerToken.name}\\b`, 'gi'), anon.getName(speakerToken.actor));
-            }
+        if (!text) {
+            return text;
         }
-        else if (speakerActor && !anon.playersSeeName(speakerActor)) {
-            anonymizedText = anonymizedText.replace(new RegExp(`\\b${speakerActor.name}\\b`, 'gi'), anon.getName(speakerActor));
+        // A speaker can have a scene without a token (an actor with none on the canvas), so fall back to the actor.
+        const speakerToken = game.scenes.get(message.speaker?.scene)?.tokens?.get(message.speaker?.token);
+        const actor = speakerToken?.actor ?? message.actor;
+        if (!actor || anon.playersSeeName(actor)) {
+            return text;
+        }
+        const replacement = anon.getName(actor);
+        let anonymizedText = text;
+        for (const name of new Set([speakerToken?.name, actor.name])) {
+            if (name) {
+                const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                anonymizedText = anonymizedText.replace(new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'giu'), () => replacement);
+            }
         }
         return anonymizedText;
     }
@@ -1067,7 +1072,7 @@ export class MessageParser {
             return username;
         }
         const speakerToken = (message.speaker?.token && message.speaker?.scene)
-            ? game.scenes.get(message.speaker.scene).tokens.get(message.speaker.token)
+            ? game.scenes.get(message.speaker.scene)?.tokens.get(message.speaker.token)
             : undefined;
         let speakerActor = message.speaker?.actor
             ? game.actors.get(message.speaker.actor)

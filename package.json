@@ -1,0 +1,8 @@
+{
+  "name": "foundrytodiscord-red",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/harness.mjs && node tests/ui.test.mjs"
+  }
+}

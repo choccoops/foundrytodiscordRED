@@ -1,5 +1,5 @@
 /**
- * Night City Messenger (module id `night-city-messenger`, target v2.5.2) card handlers
+ * Night City Messenger (module id `night-city-messenger`, target v2.6.1) card handlers
  * for the Cyberpunk RED parser.
  *
  * NCM 2.5.x posts one card family, the "Esper readout": a root `div.ncm-cc` (optional tone class
