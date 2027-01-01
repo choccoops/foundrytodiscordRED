@@ -6,6 +6,7 @@ import { generateimglink, getDefaultAvatarLink } from '../helpers/parser/images.
 import { newEnrichedMessage, toHTML } from '../helpers/parser/enrich.mjs';
 import { getDieEmoji, getDocumentEmoji, swapOrNot, dieIcon, checkFails } from '../helpers/emojis/global.mjs';
 import { SeededRandom } from '../helpers/rng.mjs';
+import { linksOf } from '../helpers/sentmessages.mjs';
 
 export class MessageParser {
 
@@ -23,7 +24,11 @@ export class MessageParser {
         *  and only the more developed systems really use enrichment like this. Mostly, this is needed to make content links
         *  (such as UUID tags) consistent throughout all ChatMessages.
         */
-        const enrichedMsg = await newEnrichedMessage(message, await this._getEnrichmentOptions(message));
+        const enrichedMsg = await newEnrichedMessage(message, {
+            ...await this._getEnrichmentOptions(message),
+            // Foundry embeds a document without asking who may read it, and this may be the GM's client.
+            ...(message.author && !message.author.isGM ? { embeds: false } : {})
+        });
         let constructedMessage = "";
         let embeds = await this._getSystemSpecificCards(enrichedMsg);
         embeds = embeds.length !== 0 ? embeds : await this._getSystemAgnosticCards(enrichedMsg);
@@ -591,11 +596,13 @@ export class MessageParser {
         const div = document.createElement('div');
         div.innerHTML = message.content;
         const links = div.querySelectorAll("a[data-uuid]");
+        // A link gives away no more than whoever posted it may read: the client building this may read everything.
+        const mayShow = doc => !message.author || typeof doc.testUserPermission !== "function" || doc.testUserPermission(message.author, "OBSERVER");
         for (const link of links) {
             if (link) {
                 const uuid = link.getAttribute('data-uuid');
                 const originDoc = await fromUuid(uuid);
-                if (originDoc) {
+                if (originDoc && (originDoc instanceof JournalEntry || mayShow(originDoc))) {
                     if (originDoc instanceof Item) {
                         let title = "";
                         let desc = "";
@@ -607,7 +614,7 @@ export class MessageParser {
                     else if (originDoc instanceof JournalEntry || originDoc instanceof JournalEntryPage) {
                         let pages;
                         if (originDoc instanceof JournalEntry) {
-                            pages = originDoc.pages;
+                            pages = Array.from(originDoc.pages.values()).filter(mayShow);
                         }
                         else if (originDoc instanceof JournalEntryPage) {
                             pages = [originDoc];
@@ -947,19 +954,12 @@ export class MessageParser {
         // For requests that are shorter than the original number of linked messages, only the needed amount of messages
         // will be accommodated, and the rest of the messages will be edited to a ".".
 
-        // Grab the messageList object.
-        let messageList;
-        if (game.user.isGM) {
-            messageList = getThisModuleSetting('messageList');
-        }
-        else {
-            messageList = getThisModuleSetting('clientMessageList');
-        }
-        if (editMode && messageList.hasOwnProperty(message.id) && messageList[message.id][0]) {
+        const linked = editMode ? linksOf(message.id) : undefined;
+        if (linked?.[0]) {
             let shortestLinkedLength = Infinity;
-            for (const linkedMessageIndex in messageList[message.id]) {
-                if (shortestLinkedLength > (Object.keys(messageList[message.id][linkedMessageIndex])).length) {
-                    shortestLinkedLength = (Object.keys(messageList[message.id][linkedMessageIndex])).length;
+            for (const linkedMessageIndex in linked) {
+                if (shortestLinkedLength > (Object.keys(linked[linkedMessageIndex])).length) {
+                    shortestLinkedLength = (Object.keys(linked[linkedMessageIndex])).length;
                 }
             }
             if (allRequests.length > shortestLinkedLength) {

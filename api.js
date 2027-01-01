@@ -2,6 +2,7 @@ import { getThisModuleSetting } from "./scripts/helpers/modulesettings.mjs";
 import { getDefaultAvatarLink } from "./scripts/helpers/parser/images.mjs";
 import { tryPOST } from "./main.js";
 import { requestQueue } from "./main.js";
+import { canRead } from "./scripts/helpers/userfilter.mjs";
 
 Hooks.once("init", function () {
     game.modules.get('foundrytodiscord').api = {
@@ -42,7 +43,8 @@ export function generateSendFormData(content, embeds = [], username = game.user.
 */
 export async function sendMessageFromID(messageID, hookOverride = undefined){
     const message = game.messages.get(messageID);
-    if(message){
+    // A player sees that a private roll was made, not what it says, and can't send it on.
+    if(message && canRead(message)){
         return await tryPOST(message, hookOverride);
     }
 }

@@ -26,6 +26,7 @@
       "sendToDiscordSuccess": "Successfully sent to Discord Player Notes.",
       "mediaLinksFound": "Links found. Adding media from following sources: {links}",
       "successfullySent": "Successfully sent to Discord.",
+      "notSent": "Nothing was sent: this message is empty, or not one for Discord.",
       "attemptingRequest": "Attempting {method} request...",
       "unsuccessfulAttempt": "Attempt to {msgChange} message was unsuccessful due to the message not existing on Discord."
     },
@@ -143,7 +144,7 @@
       },
       "allowPlayerSend": {
         "name": "Enable \"Send to Discord\" for everyone",
-        "hint": "This will allow players to use the \"Send to Discord\" context menu option on chat messages, as well as the \"Send to Player Notes\" context menu option, if you have the \"Player Notes Webhook URL\" filled in."
+        "hint": "This will allow players to use the \"Send to Discord\" context menu option on chat messages they can read and the \"Send\" buttons on images and journal pages, as well as the \"Send to Player Notes\" context menu option, if you have the \"Player Notes Webhook URL\" filled in."
       },
       "notesWebHookURL": {
         "name": "Player Notes Webhook URL",

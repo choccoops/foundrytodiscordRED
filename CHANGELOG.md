@@ -1,3 +1,18 @@
+# 4.1.0-red.3 (Foundry to Discord RED)
+
+Checked from a player's seat: what each player's browser posts, edits and deletes, with one GM, several or none online.
+
+- **Conceal Message takes the message off Discord again.** With a single GM it stayed there, and was even updated.
+- **Private rolls stay private.** With *Enable "Send to Discord" for everyone* on, a player could send on somebody else's private roll, result included. Players can now only send what they can read.
+- **With no GM online**, the player's browser that posts skips whispers and private rolls that player can't read, also with *Ignore whispers* off.
+- **Send Image and Send Page (Main Channel)**, and Forien's Quest Log's button, follow *Enable "Send to Discord" for everyone*. Players had them with the setting off.
+- **Links to hidden documents:** a player's message with `@Embed`, or with a link under *Auto-Embed UUID*, no longer makes the GM's browser post what that player isn't allowed to read.
+- **"ftd serveroff"** is handled by the browser it was typed on. Every player's browser did it too, and got an error for trying to delete the GM's message.
+- **Messages posted while no GM was online** are still edited and deleted after one returns, by the player's browser that posted them. The other way round, players no longer fail to follow what the GM's browser posted.
+- With no GM online, browsers in different languages could disagree on which player posts, giving two copies or none.
+- **Reveal Message** leaves alone messages that a module marked to be ignored.
+- **Send** on a card that isn't for Discord now says nothing was sent. It gave no message before.
+
 # 4.1.0-red.2 (Foundry to Discord RED)
 
 Checked against Foundry 13.351's and Cyberpunk RED 0.93.3's own code.

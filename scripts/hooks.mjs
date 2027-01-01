@@ -2,8 +2,9 @@ import { dataToBlob, generateimglink } from "./helpers/parser/images.mjs";
 import { postParse, addEmbedsToRequests } from "./helpers/parser/messages.mjs";
 import { toHTML } from "./helpers/parser/enrich.mjs";
 import { getThisModuleSetting } from "./helpers/modulesettings.mjs";
+import { forgetSentMessage } from "./helpers/sentmessages.mjs";
 import { localizeWithPrefix } from "./helpers/localization.mjs";
-import { isUserMainGM } from "./helpers/userfilter.mjs";
+import { canRead, isUserMainGM } from "./helpers/userfilter.mjs";
 import * as api from '../api.js';
 import { messageParser } from "../main.js";
 
@@ -28,7 +29,8 @@ export async function initOtherHooks() {
                 action: "ftdSendImage",
                 label: "Send Image (Main Channel)",
                 icon: 'fa-brands fa-discord',
-                onClick: () => sendImage(app)
+                onClick: () => sendImage(app),
+                visible: canSend()
             },
             {
                 action: "ftdSendImageNotes",
@@ -41,8 +43,10 @@ export async function initOtherHooks() {
     });
 
     const sendFromChat = async (li, hookOverride = undefined) => {
+        let failed = false;
         const response = await api.sendMessageFromID(li.dataset.messageId, hookOverride)
             .catch(error => {
+                failed = true;
                 ui.notifications.error(localizeWithPrefix("foundrytodiscord.error.sendToDiscord", {}, false));
                 console.error(error);
             });
@@ -50,21 +54,27 @@ export async function initOtherHooks() {
             ui.notifications.info(localizeWithPrefix("foundrytodiscord.info.successfullySent", {}, false));
         }
         else {
-            throw new Error(localizeWithPrefix("foundrytodiscord.error.generic", {}, false));
+            // Nothing came back: there was nothing to send, or the parser keeps this card to the GM.
+            if (!failed) {
+                ui.notifications.warn(localizeWithPrefix("foundrytodiscord.info.notSent", {}, false));
+            }
+            console.warn(localizeWithPrefix("foundrytodiscord.error.generic", {}, false));
         }
     };
+    /** What a player can't read, such as somebody's private roll, they can't send either. */
+    const readable = li => canRead(game.messages.get(li?.dataset?.messageId));
     Hooks.on("getChatMessageContextOptions", (app, options) => {
         options.unshift(
             {
                 name: "Send (Main Webhook)",
                 icon: '<i class="fa-brands fa-discord"></i>',
-                condition: () => canSend(),
+                condition: li => canSend() && readable(li),
                 callback: li => sendFromChat(li)
             },
             {
                 name: "Send (Player Notes)",
                 icon: '<i class="fa-brands fa-discord"></i>',
-                condition: () => hasNotes() && canSend(),
+                condition: li => hasNotes() && canSend() && readable(li),
                 callback: li => sendFromChat(li, getThisModuleSetting('notesWebHookURL'))
             },
             {
@@ -77,12 +87,9 @@ export async function initOtherHooks() {
                         return;
                     }
                     // Forget the linked Discord messages first, so that deleting this one leaves them alone.
-                    const messageList = getThisModuleSetting('messageList');
-                    if (Object.hasOwn(messageList, message.id)) {
-                        delete messageList[message.id];
-                        await game.settings.set('foundrytodiscord', 'messageList', messageList);
-                    }
-                    await message.delete();
+                    await forgetSentMessage(message.id);
+                    // A player's client may be the one that posted it, and has to leave it alone too.
+                    await message.delete({ ftdFoundryOnly: true });
                 }
             });
     });
@@ -92,13 +99,17 @@ export async function initOtherHooks() {
             action: "ftdSendPage",
             label: "Send Page (Main Channel)",
             icon: 'fa-brands fa-discord',
-            onClick: () => sendJournal(sheet)
+            onClick: () => sendJournal(sheet),
+            visible: canSend()
         });
     });
 
     //Forien's Quest Log
     if (game.modules.get("forien-quest-log")?.active) {
         Hooks.on('getQuestPreviewHeaderButtons', (app, buttons) => {
+            if (!canSend()) {
+                return;
+            }
             buttons.unshift({
                 label: "Send Quest Details to Discord",
                 class: 'send-to-discord',
