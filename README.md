@@ -88,7 +88,10 @@ Cards from these companion modules are recognised before the system cards and tu
 
 - GM-only and blind cards are **not posted at all**: blind messages, and messages whispered only to GM users (Cyberpunk RED GM/blind rolls, companion module cards meant for the GM). A stub would still tell players the GM did something secretly.
 - Other whispers follow the upstream **Ignore whispers** setting.
-- If a Foundry message was already posted and a later edit makes it GM-only, the Discord message is left as it is (it is neither edited nor deleted).
+- **Conceal Message** takes the message off Discord, and **Reveal Message** puts it there. With *Ignore whispers* off, whispers are posted, so a concealed message stays there, except GM-only Cyberpunk RED and companion module cards.
+- **With no GM online** a player's browser does the posting (*Allow no GM*), and it only posts what that player can read in Foundry: never a whisper or a private roll between others, whatever *Ignore whispers* says.
+- With *Enable "Send to Discord" for everyone* on, players can send on messages they can read, images and journal pages. With it off, those buttons are the GM's alone.
+- A player's message can't pull in what they aren't allowed to read: `@Embed` isn't filled in for players, and the *Auto-Embed UUID* option follows the author's permissions.
 
 ## Development: tests
 

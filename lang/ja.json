@@ -26,6 +26,7 @@
       "sendToDiscordSuccess": "Discordへプレイヤー・ノートの送信が成功しました。",
       "mediaLinksFound": "リンクが見つかりました。次のメディアをこれらのソースから追加します: {links}",
       "successfullySent": "Discord送信成功。",
+      "notSent": "送信されませんでした。このメッセージは空か、Discordに送信できないものです。",
       "attemptingRequest": "{method} リクエストを試みます...",
       "unsuccessfulAttempt": "Discord上にメッセージが存在しないため、{msgChange} メッセージの試みは失敗しました。"
     },
