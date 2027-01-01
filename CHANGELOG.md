@@ -1,3 +1,12 @@
+# 4.1.0-red.2 (Foundry to Discord RED)
+
+Checked against Foundry 13.351's and Cyberpunk RED 0.93.3's own code.
+
+- **"Your Invite URL is not set!"** is now logged once per session, not for every message.
+- **Login monitor:** a player joining or leaving is posted once. Every connected client used to post it, so a table of five sent four or five copies.
+- (pf2e, dnd5e, cosmere-rpg) A message whose author was deleted no longer falls back to the old `user` field, which Foundry v13 warns about.
+- `tests/build-red-fixtures.mjs` runs on Cyberpunk RED 0.93.3 again. Its cards came out the same as 0.93.2's, autofire damage included.
+
 # 4.1.0-red.1 (Foundry to Discord RED)
 
 Foundry v13 and Cyberpunk RED 0.93. **Needs Foundry v13**; stay on 4.0.1-red.1 for v12.

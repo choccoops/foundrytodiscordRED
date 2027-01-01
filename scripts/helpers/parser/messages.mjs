@@ -304,8 +304,11 @@ export function censorId(docid) {
 }
 
 
+let warnedNoInviteURL = false; // once per session, not once per message
+
 export async function postParse(message, request, hookOverride = undefined) {
-    if (request.params.avatar_url === "") {
+    if (request.params.avatar_url === "" && !warnedNoInviteURL) {
+        warnedNoInviteURL = true;
         console.warn(game.i18n.localize("foundrytodiscord.warning.inviteURLNotSet"));
     }
     let formData = new FormData();
