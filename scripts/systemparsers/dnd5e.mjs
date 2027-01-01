@@ -509,7 +509,7 @@ export class MessageParserDnD5e extends MessageParser {
     }
 
     _midiMessageHasPlayerOwner(message) {
-        const user = message.author || message.user;
+        const user = message.author;
         if (!user) {
             return false;
         }

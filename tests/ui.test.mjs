@@ -127,3 +127,36 @@ test("Auto-Ping window adds and removes a mapping", async () => {
     await app.element.querySelector(".delete-entry").click();
     assert.deepEqual(settings.autoPingMap, { rogue: { type: "User", ID: "42" } });
 });
+
+test("a missing invite URL is reported once, not for every message", async () => {
+    const { postParse } = await import("../scripts/helpers/parser/messages.mjs");
+    const warn = console.warn;
+    const warnings = [];
+    console.warn = (text) => warnings.push(text);
+    try {
+        for (const content of ["one", "two", "three"]) await postParse({ content }, { hook: MAIN, params: { content, embeds: [], avatar_url: "" } });
+    }
+    finally { console.warn = warn; }
+    assert.deepEqual(warnings, ["foundrytodiscord.warning.inviteURLNotSet"]);
+});
+
+test("login monitor: one client reports a connection, not every client", async () => {
+    const { initLoginMonitor } = await import("../scripts/helpers/monitor/loginmonitor.mjs");
+    globalThis.window = { addEventListener() {}, removeEventListener() {} };
+    initLoginMonitor();
+    const [connected] = hooks.userConnected;
+    Object.assign(settings, { userMonitor: true, serverStatusMessage: false });
+    game.world = { title: "Night City", id: "nc" };
+    const [gm, ana, bob] = [game.user, { id: "ana", name: "Ana", active: true }, { id: "bob", name: "Bob", active: true }];
+    gm.active = true;
+    const posts = async (users, activeGM) => {
+        sent.length = 0;
+        game.users = Object.assign([gm, ana, bob], { activeGM });
+        for (const user of users) { game.user = user; await connected(bob, true); }
+        game.user = gm;
+        return sent.length;
+    };
+    assert.equal(await posts([gm, ana], gm), 1);
+    assert.equal(await posts([ana], null), 1, "the first player stands in when no GM is on");
+    assert.equal(await posts([ana], gm), 0);
+});

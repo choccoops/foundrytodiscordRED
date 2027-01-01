@@ -488,7 +488,7 @@ export class MessageParserPF2e extends MessageParser {
             }
             desc += "\n";
             const speakerActor = game.actors.get(message.speaker.actor);
-            const user = message.author || message.user;
+            const user = message.author;
             const showDetails = getThisModuleSetting('forceShowRolls') || speakerActor?.hasPlayerOwner || (!speakerActor && !user?.isGM);
             if (!message.isReroll) {
                 //Add roll information to embed:
@@ -576,7 +576,7 @@ export class MessageParserPF2e extends MessageParser {
                 }
             }
             const speakerActor = game.actors.get(message.speaker.actor);
-            const user = message.author || message.user;
+            const user = message.author;
             message.rolls.forEach(roll => {
                 if (getThisModuleSetting('showFormula') && (speakerActor?.hasPlayerOwner || (!speakerActor && !user.isGM))) {
                     desc += `${dieIcon()}**\`${roll.formula}\`**\n`

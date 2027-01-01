@@ -21,7 +21,7 @@ It keeps everything the original module does (chat mirroring with edits/deletion
 | | |
 |---|---|
 | Foundry VTT | v13 |
-| Cyberpunk RED system | `cyberpunk-red-core` 0.93 (verified on 0.93.2; recommended, not required) |
+| Cyberpunk RED system | `cyberpunk-red-core` 0.93 (verified on 0.93.3; recommended, not required) |
 | Other systems | Everything upstream supports keeps working |
 
 On Foundry v12 with Cyberpunk RED 0.92, stay on 4.0.1-red.1.

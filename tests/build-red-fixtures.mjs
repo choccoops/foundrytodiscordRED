@@ -70,6 +70,7 @@ class Roll {
     constructor(formula, data = {}, options = {}) {
         Object.assign(this, { data, options, _evaluated: false });
         this.terms = this.constructor.parse(formula, data);
+        this._formula = this.formula; // a plain property in Foundry: RED's autofire damage sets it
     }
     static parse(formula) {
         return [...String(formula).matchAll(/(\d*)d(\d+)([^\s+\-]*)|(\d+)|([+-])/g)].map(([, n, faces, mods, number, op]) => {
@@ -81,7 +82,6 @@ class Roll {
     static replaceFormulaData(formula) { return formula; }
     get dice() { return this.terms.filter(t => t instanceof Die); }
     get formula() { return this.terms.map(t => t.expression).join(""); }
-    get _formula() { return this.formula; }
     get total() {
         let sign = 1;
         return this.terms.reduce((sum, t) => {
@@ -99,10 +99,10 @@ class Roll {
     /** Foundry V13's templates/dice/roll.hbs and tooltip.hbs. */
     async render() {
         const parts = this.dice.map(d => `<section class="tooltip-part"><div class="dice"><header class="part-header flexrow"><span class="part-formula">${d.expression}</span><span class="part-total">${d.total}</span></header><ol class="dice-rolls">${d.results.map(r => `<li class="${d.getResultCSS(r)}">${d.getResultLabel(r)}</li>`).join("")}</ol></div></section>`).join("");
-        return `<div class="dice-roll" data-action="expandRoll"><div class="dice-result"><div class="dice-formula">${this.formula}</div><div class="dice-tooltip"><div class="wrapper">${parts}</div></div><h4 class="dice-total">${this.total}</h4></div></div>`;
+        return `<div class="dice-roll" data-action="expandRoll"><div class="dice-result"><div class="dice-formula">${this._formula}</div><div class="dice-tooltip"><div class="wrapper">${parts}</div></div><h4 class="dice-total">${this.total}</h4></div></div>`;
     }
     toJSON() {
-        return { class: this.constructor.name, options: this.options, dice: [], formula: this.formula, terms: this.terms.map(t => t.toJSON()), total: this.total, evaluated: true };
+        return { class: this.constructor.name, options: this.options, dice: [], formula: this._formula, terms: this.terms.map(t => t.toJSON()), total: this.total, evaluated: true };
     }
 }
 

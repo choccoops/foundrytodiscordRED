@@ -1,6 +1,7 @@
 import { getThisModuleSetting } from "../modulesettings.mjs";
 import { getDefaultAvatarLink } from "../parser/images.mjs";
 import { getMessageInfo } from "../parser/messages.mjs";
+import { isUserMainGM, isUserMainNonGM } from "../userfilter.mjs";
 import { updateServerStatus } from "./serverstatus.mjs";
 import * as api from "../../../api.js"
 
@@ -9,7 +10,8 @@ let adminDisconnect = false;
 
 export function initLoginMonitor() {
     Hooks.on('userConnected', async (user, connected) => {
-        if (!user.isSelf || isUserMainGM() || (!game.users.activeGM && isUserMainNonGM())) {
+        // Foundry only fires this on the other clients: one of them speaks for all.
+        if (isUserMainGM() || (!game.users.activeGM && isUserMainNonGM())) {
             const webhook = getThisModuleSetting('webHookURL');
             await sendUserMonitorMessage(user, connected);
             if (getThisModuleSetting('serverStatusMessage') && webhook !== "") {
