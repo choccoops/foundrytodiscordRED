@@ -1,7 +1,10 @@
 import { MessageParser } from "./generic.mjs";
-import { anonEnabled, getThisModuleSetting } from "../helpers/modulesettings.mjs";
+import { getThisModuleSetting } from "../helpers/modulesettings.mjs";
 import { localizeWithPrefix } from "../helpers/localization.mjs";
-import { resolveCard, runHtmlTransforms, handlers as cardHandlers } from "./cpr/registry.mjs";
+import { resolveCard, runHtmlTransforms, isRollCard, handlers as cardHandlers } from "./cpr/registry.mjs";
+
+/** Cards whose text somebody wrote, or that are about contacts and dates: a name in there is meant to be read. */
+const WRITTEN = /^cpr-neon-combat-manager\.narration$|^(?:neon-hub|night-city-messenger|cyberpunk-calendar)$/;
 
 /**
  * Message parser for the Cyberpunk RED system (system id "cyberpunk-red-core").
@@ -25,6 +28,8 @@ export class MessageParserCPR extends MessageParser {
         this._suppressedMessages = new WeakSet();
         /** Messages whose card a handler built (they pick their webhook in _selectHook). */
         this._claimedMessages = new WeakSet();
+        /** Messages with a card from WRITTEN. */
+        this._writtenMessages = new WeakSet();
         /** Claimed messages whose card is a dice result (Roll Webhook candidates). */
         this._rollMessages = new WeakSet();
         /** Whether the last resolved card was a roll (for the test harness). */
@@ -37,10 +42,15 @@ export class MessageParserCPR extends MessageParser {
      * _selectHook (with the Roll Webhook -> main Webhook fallback).
      */
     claimsMessage(message) {
+        return this._handlerOf(message) !== null;
+    }
+
+    /** The first card handler that recognises the message, with the parsed content, or null. */
+    _handlerOf(message) {
         try {
             const doc = document.createElement('div');
             doc.innerHTML = message?.content ?? "";
-            return cardHandlers.some(handler => {
+            const handler = cardHandlers.find(handler => {
                 try {
                     return Boolean(handler.test(message, doc));
                 }
@@ -48,10 +58,20 @@ export class MessageParserCPR extends MessageParser {
                     return false;
                 }
             });
+            return handler ? { handler, doc } : null;
         }
         catch (e) {
-            return false;
+            return null;
         }
+    }
+
+    isRollMessage(message) {
+        const card = this._handlerOf(message);
+        return card ? isRollCard(card.handler, message, card.doc) : super.isRollMessage(message);
+    }
+
+    _mayNameOthers(message) {
+        return !this._writtenMessages.has(message);
     }
 
     /**
@@ -83,6 +103,7 @@ export class MessageParserCPR extends MessageParser {
         finally {
             if (message && typeof message === "object") {
                 this._claimedMessages.delete(message);
+                this._writtenMessages.delete(message);
                 this._rollMessages.delete(message);
             }
         }
@@ -124,46 +145,18 @@ export class MessageParserCPR extends MessageParser {
         }
         const embeds = resolution?.embeds ?? [];
         if (embeds.length > 0) {
-            this._anonymizeEmbedExtras(embeds, message);
             this.lastIsRoll = !!resolution.isRoll;
             if (message && typeof message === "object") {
                 this._claimedMessages.add(message);
+                if (WRITTEN.test(resolution.handlerId) || WRITTEN.test(resolution.source)) {
+                    this._writtenMessages.add(message);
+                }
                 if (resolution.isRoll) {
                     this._rollMessages.add(message);
                 }
             }
         }
         return embeds;
-    }
-
-    /**
-     * generic.mjs anonymises embed titles and descriptions only; do the same for fields, footer and author
-     * so a hidden speaker's name can't leak through them.
-     */
-    _anonymizeEmbedExtras(embeds, message) {
-        try {
-            if (!anonEnabled()) {
-                return;
-            }
-            const anon = (text) => (typeof text === "string" && text !== "" ? this._anonymizeText(text, message) : text);
-            for (const embed of embeds) {
-                if (Array.isArray(embed.fields)) {
-                    for (const field of embed.fields) {
-                        field.name = anon(field.name);
-                        field.value = anon(field.value);
-                    }
-                }
-                if (embed.footer && typeof embed.footer === "object") {
-                    embed.footer.text = anon(embed.footer.text);
-                }
-                if (embed.author && typeof embed.author === "object") {
-                    embed.author.name = anon(embed.author.name);
-                }
-            }
-        }
-        catch (e) {
-            console.warn(localizeWithPrefix("foundrytodiscord.logs.cprHtmlCleanupFailed", { error: e?.message ?? e }), e);
-        }
     }
 
     _systemHTMLParser(htmlString) {

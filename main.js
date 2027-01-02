@@ -5,6 +5,7 @@ import { updateServerStatus, initSystemStatus } from './scripts/helpers/monitor/
 import { sendUserMonitorMessage } from './scripts/helpers/monitor/loginmonitor.mjs';
 import { initLoginMonitor } from './scripts/helpers/monitor/loginmonitor.mjs';
 import { canRead, isUserMainGM, isUserMainNonGM, isUserPoster, mayMirror } from './scripts/helpers/userfilter.mjs';
+import { isGmOnly } from './scripts/systemparsers/cpr/util.mjs';
 import { addSentMessage, forgetSentMessage, linksOf } from './scripts/helpers/sentmessages.mjs';
 import { DiscordRequestQueue, delay } from './src/objects/requestQueue.mjs';
 
@@ -61,7 +62,7 @@ Hooks.on('createChatMessage', async (msg) => {
     }
     // A card claimed by a system parser that routes its own cards (Cyberpunk RED) picks its webhook itself.
     const ownRouting = !!messageParser.claimsMessage?.(msg);
-    if (!ownRouting && msg.isRoll && (!messageParser.isCard(msg.content) && msg.rolls.length > 0) && getThisModuleSetting("rollWebHookURL") === "") {
+    if (isRollKept(msg, ownRouting)) {
         return;
     }
     if (!ownRouting && !msg.isRoll && (messageParser.isCard(msg.content) && msg.rolls.length < 1) && getThisModuleSetting("webHookURL") === "") {
@@ -91,7 +92,7 @@ Hooks.on('updateChatMessage', async (msg, change) => {
     }
     if (change.whisper?.length === 0 && !linksOf(msg.id)) {
         // Revealed: it wasn't posted before.
-        if (isUserPoster() && mayMirror(msg)) {
+        if (isUserPoster() && mayMirror(msg) && !isRollKept(msg)) {
             await tryPOST(msg);
         }
         return;
@@ -126,6 +127,16 @@ Hooks.on('deleteChatMessage', async (msg, options) => {
         deleteAll(msg);
     }
 });
+
+/**
+ * Dice that stay in Foundry: all of them with "Send rolls to Discord" off. Also, without a Roll Webhook, a plain
+ * roll only GMs can read, which "Ignore whispers" off would otherwise now put in the main channel.
+ */
+function isRollKept(msg, ownRouting = !!messageParser.claimsMessage?.(msg)) {
+    if (!messageParser.isRollMessage(msg)) return false;
+    if (getThisModuleSetting("sendRolls") === false) return true;
+    return !ownRouting && (getThisModuleSetting("rollWebHookURL") ?? "").trim() === "" && isGmOnly(msg);
+}
 
 /** The address of one Discord message, from the webhook address it was posted to. */
 function linkedURL(url, id) {

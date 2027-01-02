@@ -1,4 +1,5 @@
 import { getThisModuleSetting } from "../modulesettings.mjs";
+import { avatarURL, encodePath, isAbsolute, publicBase } from "../avatar.mjs";
 
 //Convert base64 to a blob
 export function dataToBlob(base64String) {
@@ -24,50 +25,32 @@ export function dataToBlob(base64String) {
     return new Blob(byteArrays, { type: mimeType });
 }
 
-
-export async function imageIsAvatarCompatible(src) {
-    try {
-        const supportedFormats = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
-        const urlParts = src.split('.');
-        let fileExtension = urlParts[urlParts.length - 1].toLowerCase();
-        if (fileExtension.split('?').length > 1) {
-            fileExtension = fileExtension.split('?')[0];
-        }
-        return supportedFormats.includes(fileExtension);
-    }catch(e){
-        return false;
-    }
+/** Foundry's public address, or "": see publicBase in ../avatar.mjs. */
+export function getPublicBase() {
+    return publicBase({
+        inviteURL: getThisModuleSetting("inviteURL"),
+        origin: globalThis.window?.location?.origin,
+        routePrefix: globalThis.ROUTE_PREFIX
+    });
 }
 
-// Image links from server
+/**
+ * The address of one of Foundry's images, or "" without a usable one.
+ * @param {boolean} requireAvatarCompatible - for avatars and embed icons: only what Discord can fetch and draw,
+ *   else the default avatar
+ */
 export async function generateimglink(imgSrc, requireAvatarCompatible = false) {
-    const defaultavatar = getDefaultAvatarLink();
-    if (!imgSrc) return defaultavatar;
-
-    if (requireAvatarCompatible && !(await imageIsAvatarCompatible(imgSrc))) {
-        return defaultavatar;
-    }
-
-    if (imgSrc.includes("http")) return imgSrc;
-
-    const base = getThisModuleSetting("inviteURL");
-    return base !== "http://" ? `${base}${convertToValidURI(imgSrc)}` : "";
+    if (!imgSrc) return getDefaultAvatarLink();
+    const base = getPublicBase();
+    if (requireAvatarCompatible) return avatarURL(imgSrc, base) || getDefaultAvatarLink();
+    if (isAbsolute(imgSrc)) return imgSrc;
+    if (/^(?:data|blob):/i.test(imgSrc)) return "";
+    // A link in a message may point into a home network, if that's the Invite URL somebody chose.
+    const invite = getThisModuleSetting("inviteURL") ?? "";
+    const linkBase = base || (/^https?:\/\/[^/]/i.test(invite) ? invite.replace(/\/*$/, "/") : "");
+    return linkBase ? `${linkBase}${encodePath(imgSrc)}` : "";
 }
-
 
 export function getDefaultAvatarLink() {
-    if (getThisModuleSetting('inviteURL') !== "http://") {
-        return getThisModuleSetting('inviteURL') + "modules/foundrytodiscord/src/images/defaultavatar.png";
-    }
-    else {
-        return "";
-    }
-}
-
-function convertToValidURI(filePath) {
-    try {
-        return decodeURI(filePath) !== filePath ? filePath : encodeURI(filePath);
-    } catch {
-        return encodeURI(filePath);
-    }
+    return avatarURL("modules/foundrytodiscord/src/images/defaultavatar.png", getPublicBase());
 }

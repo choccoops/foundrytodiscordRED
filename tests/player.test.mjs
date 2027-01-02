@@ -19,7 +19,7 @@ Object.assign(globalThis, {
     document, DOMParser,
     window: { addEventListener() {}, removeEventListener() {} },
     Hooks: { on: (name, fn) => { (hooks[name] ??= []).push(fn); }, once: (name, fn) => { (hooks[name] ??= []).push(fn); } },
-    CONST: { KEYBINDING_PRECEDENCE: {}, TOKEN_DISPLAY_MODES: {} },
+    CONST: { KEYBINDING_PRECEDENCE: {}, TOKEN_DISPLAY_MODES: { NONE: 0, CONTROL: 10, OWNER_HOVER: 20, HOVER: 30, OWNER: 40, ALWAYS: 50 } },
     CONFIG: { Dice: { rolls: [], terms: {} } },
     Item: class {}, JournalEntry: class {}, JournalEntryPage: class {},
     ui: { notifications: { info() {}, warn: text => warnings.push(text), error() {} } },
@@ -55,6 +55,7 @@ const { initOtherHooks } = await import("../scripts/hooks.mjs");
 const main = await import("../main.js");
 const api = await import("../api.js");
 await initOtherHooks();
+(await import("../scripts/helpers/modulesettings.mjs")).initModuleSettings(); // picks the Cyberpunk RED parser
 // Every browser has a queue of its own and here they share one, so note who asked instead of waiting for it.
 const asked = (method, url, formData) => fetch(url, { method, body: formData });
 main.requestQueue.sendMessage = (url, formData) => asked("POST", url, formData);
@@ -235,4 +236,133 @@ test("auto-embedded links follow what the author may read", async () => {
     const content = `<a data-uuid="Item.hidden">Hidden</a>`;
     assert.deepEqual(await main.messageParser._generateAutoUUIDEmbeds({ content, author: ana }), []);
     assert.equal((await main.messageParser._generateAutoUUIDEmbeds({ content, author: gm })).length, 1);
+});
+
+/* Avatars, hidden names and rolls: what one GM's browser sends. */
+
+const SITE = "https://foundry.example.com/";
+const NCM = "cpr-neon-combat-manager";
+const actor = (id, name, img, hasPlayerOwner = false) => ({ id, name, img, hasPlayerOwner, prototypeToken: { texture: { src: `${id}-token.png` } } });
+const token = (id, name, who, displayName) => ({ id, name, actor: who, displayName, hasPlayerOwner: who.hasPlayerOwner, texture: { src: `${id}.png` } });
+const v = actor("v", "V", "v.png", true);
+const boss = actor("boss", "Tyger Claw Boss", "boss.png");
+const ganger = actor("ganger", "Maelstrom", "ganger.png");
+const speak = (tokenId, who, alias) => ({ speaker: { scene: "s1", token: tokenId, actor: who.id, alias }, alias });
+const asBoss = speak("HdDjBoss", boss, "Tyger Claw Tyger");
+const asV = speak("vtoken", v, "V");
+const send = async (data, { author = gm, settings = {} } = {}) => {
+    Object.assign(world, { inviteURL: SITE, rollWebHookURL: "", avatarSource: "portrait", showFormula: true }, settings);
+    sent = [];
+    seat(gm, ana);
+    await everyone("createChatMessage", message("m", author, data));
+    return sent[0]?.body;
+};
+const scene = { id: "s1", tokens: new Map([token("HdDjBoss", "Tyger Claw Tyger", boss, 0), token("XyZwGang", "Maelstrom Ganger", ganger, 40), token("vtoken", "V", v, 0)].map(t => [t.id, t])) };
+const card = (title, body, flags = { card: true }) => ({
+    content: `<div class="neon-combat-chat ncm-chat tone-pink"><header><div><span class="ncm-kicker">// Combat</span><h3>${title}</h3></div></header><div class="ncm-chat-body"><p>${body}</p></div></div>`, flags: { [NCM]: flags }, style: 0
+});
+beforeEach(() => {
+    game.actors = new Map([v, boss, ganger].map(a => [a.id, a]));
+    game.scenes = Object.assign(new Map([["s1", scene]]), { filter: () => [], active: scene });
+    ana.character = v;
+    gm.avatar = "gm.png";
+});
+
+test("avatars: character, out of character, narrator, notices", async () => {
+    assert.equal((await send({ ...asV, style: 2 })).avatar_url, `${SITE}v.png`);
+    assert.equal((await send({ style: 1 }, { author: ana })).avatar_url, `${SITE}v.png`, "the assigned character");
+    assert.equal((await send({ style: 1 })).avatar_url, `${SITE}gm.png`);
+    const narration = { alias: "Narrator", speaker: { alias: "Narrator" }, flags: { [NCM]: { narration: true } } };
+    assert.equal((await send(narration)).avatar_url, `${SITE}modules/foundrytodiscord/src/images/narrator.png`);
+    assert.equal((await send(narration, { settings: { narratorImage: "me.png" } })).avatar_url, `${SITE}me.png`);
+    assert.match((await send({ alias: "Neon Combat Manager" })).avatar_url, /defaultavatar\.png$/);
+});
+
+test("avatars: the setting, and no address", async () => {
+    assert.equal((await send(asV, { settings: { avatarSource: "token" } })).avatar_url, `${SITE}vtoken.png`);
+    assert.equal((await send(asV, { settings: { avatarSource: "user" } })).avatar_url, `${SITE}gm.png`);
+    assert.equal("avatar_url" in await send(asV, { settings: { avatarSource: "none" } }), false);
+    assert.equal("avatar_url" in await send(asV, { settings: { inviteURL: "http://" } }), false);
+});
+
+test("the embed's author line has the user's picture, if there is one", async () => {
+    const roll = { ...asV, isRoll: true, rolls: [{ total: 7, formula: "1d10", terms: [] }], content: "7", flavor: "Luck" };
+    assert.deepEqual((await send(roll)).embeds[0].author, { name: "Gamemaster", icon_url: `${SITE}gm.png` });
+    gm.avatar = "icons/svg/mystery-man.svg";
+    assert.deepEqual((await send(roll)).embeds[0].author, { name: "Gamemaster" });
+});
+
+test("a hidden speaker: name, face and emote", async () => {
+    const emote = { ...asBoss, style: 3, content: "Tyger Claw Tyger cracks his knuckles" };
+    const body = await send(emote);
+    assert.equal(body.username, "Unknown (HdDj****)");
+    assert.equal(body.content, "Unknown cracks his knuckles");
+    assert.match(body.avatar_url, /defaultavatar\.png$/);
+    assert.equal((await send({ ...emote, content: "<p>Tyger Claw Tyger <strong>laughs</strong></p>" })).content, "Unknown **laughs**");
+    assert.equal((await send({ ...asBoss, style: 2, content: "I am Tyger Claw Tyger!" })).content, "I am Tyger Claw Tyger!", "said on purpose");
+    const shown = await send(emote, { settings: { forceShowNames: true } });
+    assert.deepEqual([shown.username, shown.content, shown.avatar_url], ["Tyger Claw Tyger", emote.content, `${SITE}boss.png`]);
+});
+
+test("hidden names on cards: the speaker's, and everybody else's", async () => {
+    const own = await send({ ...asBoss, ...card("Tyger Claw Tyger gains Prone", "Tyger Claw Boss fell. V laughs.") });
+    assert.equal(own.embeds[0].title, "Unknown gains Prone");
+    assert.match(own.embeds[0].description, /^Unknown fell\. V laughs/);
+    const other = await send({ ...asV, ...card("V attacks", "Maelstrom Ganger and Tyger Claw Tyger are inside") });
+    assert.equal(other.embeds[0].title, "V attacks");
+    assert.equal(other.embeds[0].description, "Unknown (XyZw) and Unknown (HdDj) are inside");
+    const typed = await send({ ...asV, style: 2, content: "Maelstrom Ganger, run!" });
+    assert.equal(typed.content, "Maelstrom Ganger, run!");
+    const told = await send({ alias: "Narrator", content: "<p>Maelstrom Ganger falls</p>", flags: { [NCM]: { narration: true } } });
+    assert.match(JSON.stringify(told), /Maelstrom Ganger falls/);
+});
+
+test("Anonymous: its names, for speakers and others", async () => {
+    game.modules.set("anonymous", { active: true, api: { playersSeeName: a => a.hasPlayerOwner, getName: () => "Shadow" } });
+    try {
+        const body = await send({ ...asV, ...card("V attacks", "Maelstrom Ganger") }, { settings: { enableAnon: true } });
+        assert.equal(body.embeds[0].description, "Shadow");
+        const line = await send({ ...asBoss, style: 2, content: "I am Tyger Claw Tyger!" }, { settings: { enableAnon: true } });
+        assert.deepEqual([line.username, line.content], ["Shadow (HdDj****)", "I am Shadow!"]);
+    }
+    finally { game.modules.delete("anonymous"); }
+});
+
+test("a masked card doesn't show whose it is", async () => {
+    const body = await send({ alias: "Van, seat 2", speaker: { alias: "Van, seat 2" }, ...card("Evasion", "12", { maskedRoll: "alias", card: true }) }, { author: ana });
+    assert.doesNotMatch(JSON.stringify(body), /v\.png|a\.png|Ána/);
+});
+
+test("rolls go to the main webhook without a Roll Webhook, unless they're off", async () => {
+    const roll = { ...asV, isRoll: true, rolls: [{ total: 7, formula: "1d10", terms: [] }], content: "7" };
+    const red = { ...asV, ...card("Chain", "boom", { card: true, roller: { type: "chain" } }) };
+    const ROLL = "https://discord.example/api/webhooks/2/roll";
+    for (const data of [roll, red]) {
+        await send(data);
+        assert.ok(sent[0].url.startsWith(MAIN));
+        await send(data, { settings: { rollWebHookURL: ROLL } });
+        assert.ok(sent[0].url.startsWith(ROLL));
+        assert.equal(await send(data, { settings: { sendRolls: false } }), undefined);
+        world.sendRolls = true;
+    }
+    assert.ok(await send({ ...asV, ...card("Fell", "ouch") }, { settings: { sendRolls: false } }), "other cards still go");
+    world.sendRolls = true;
+    assert.equal(await send({ ...roll, whisper: [gm.id] }, { settings: { ignoreWhispers: false } }), undefined, "a GM's private roll stays out of the main channel");
+    await api.sendMessage(api.generateSendFormData("x"), true);
+    assert.ok(sent.at(-1).url.startsWith(MAIN));
+    world.webHookURL = "";
+    assert.equal(await api.sendMessage(api.generateSendFormData("x")), undefined);
+});
+
+test("RED damage targets and Neon Arsenal hits go by token", async () => {
+    const { arsenalRollNotes } = await import("../scripts/systemparsers/cpr/neon-combat-manager.mjs");
+    const arsenal = { kind: "attack", mode: "single", total: 10, targets: ["HdDjBoss", "vtoken"], hits: [{ name: "Tyger Claw Tyger", dv: 13 }, { name: "V", dv: 8 }] };
+    const notes = arsenalRollNotes({ author: gm, speaker: { scene: "s1" }, flags: { [NCM]: { arsenal } } });
+    assert.match(notes[0], /^\*\*Unknown \(HdDj\)\*\*: missed/);
+    assert.match(notes[1], /^\*\*V\*\*: beats/);
+    const { handlers } = await import("../scripts/systemparsers/cpr/system-cards.mjs");
+    const doc = document.createElement("div");
+    doc.innerHTML = '<div class="rollcard"><div class="d6-rollcard-data"><div class="d6-number-div"><span>12</span></div><a data-action="applyDamage" data-scope="global"></a></div><div>1. Tyger Claw Tyger<a data-action="applyDamage" data-scope="local" data-actor-id="boss" data-token-id="HdDjBoss"></a></div></div>';
+    const [embed] = await handlers.find(h => h.id.endsWith(".damage-roll")).build({ author: gm, speaker: { scene: "s1" }, rolls: [] }, doc);
+    assert.equal(embed.fields.at(-1).value, "1. Unknown (HdDj)");
 });

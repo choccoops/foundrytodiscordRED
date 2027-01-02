@@ -40,6 +40,14 @@ export function initModuleSettings() {
         requiresReload: true,
         type: String
     });
+    game.settings.register('foundrytodiscord', 'sendRolls', {
+        name: game.i18n.localize("foundrytodiscord.settings.sendRolls.name"),
+        hint: game.i18n.localize("foundrytodiscord.settings.sendRolls.hint"),
+        scope: "world",
+        config: true,
+        default: true,
+        type: Boolean
+    });
     game.settings.register('foundrytodiscord', 'cprRollsToRollWebhook', {
         name: game.i18n.localize("foundrytodiscord.settings.cprRollsToRollWebhook.name"),
         hint: game.i18n.localize("foundrytodiscord.settings.cprRollsToRollWebhook.hint"),
@@ -47,6 +55,24 @@ export function initModuleSettings() {
         config: SYSTEM_ID === "cyberpunk-red-core",
         default: true,
         type: Boolean
+    });
+    game.settings.register('foundrytodiscord', 'avatarSource', {
+        name: game.i18n.localize("foundrytodiscord.settings.avatarSource.name"),
+        hint: game.i18n.localize("foundrytodiscord.settings.avatarSource.hint"),
+        scope: "world",
+        config: true,
+        default: "portrait",
+        type: String,
+        choices: Object.fromEntries(["portrait", "token", "user", "none"].map(choice => [choice, game.i18n.localize(`foundrytodiscord.settings.avatarSource.choices.${choice}`)]))
+    });
+    game.settings.register('foundrytodiscord', 'narratorImage', {
+        name: game.i18n.localize("foundrytodiscord.settings.narratorImage.name"),
+        hint: game.i18n.localize("foundrytodiscord.settings.narratorImage.hint"),
+        scope: "world",
+        config: SYSTEM_ID === "cyberpunk-red-core",
+        default: "modules/foundrytodiscord/src/images/narrator.png",
+        type: String,
+        filePicker: "image"
     });
     game.settings.register('foundrytodiscord', 'threadedChatMap', {
         scope: "world",

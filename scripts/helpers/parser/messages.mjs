@@ -1,5 +1,6 @@
 import { getThisModuleSetting } from "../modulesettings.mjs";
-import { dataToBlob, generateimglink } from "./images.mjs";
+import { avatarURL } from "../avatar.mjs";
+import { dataToBlob, generateimglink, getPublicBase } from "./images.mjs";
 
 export function splitEmbed(embed, MAX_LENGTH = 4000) {
     let description = embed.description;
@@ -244,7 +245,7 @@ export async function addEmbedsToRequests(allRequests, hook, username, imgurl, e
             if (!embedGroup[0]?.author && getThisModuleSetting('showAuthor') && user && username !== user.name) {
                 embedGroup[0]["author"] = {
                     name: user.name,
-                    icon_url: await generateimglink(user.avatar)
+                    icon_url: avatarURL(user.avatar, getPublicBase()) || undefined
                 }
             }
             allRequests[allRequests.length - 1].params.embeds = embedGroup;
@@ -307,9 +308,12 @@ export function censorId(docid) {
 let warnedNoInviteURL = false; // once per session, not once per message
 
 export async function postParse(message, request, hookOverride = undefined) {
-    if (request.params.avatar_url === "" && !warnedNoInviteURL) {
-        warnedNoInviteURL = true;
-        console.warn(game.i18n.localize("foundrytodiscord.warning.inviteURLNotSet"));
+    if (!request.params.avatar_url) {
+        delete request.params.avatar_url; // Discord then uses the webhook's own
+        if (!warnedNoInviteURL && getThisModuleSetting("avatarSource") !== "none") {
+            warnedNoInviteURL = true;
+            console.warn(game.i18n.localize("foundrytodiscord.warning.inviteURLNotSet"));
+        }
     }
     let formData = new FormData();
     if (game.modules.get("chat-media")?.active || game.modules.get("chatgifs")?.active) {
@@ -427,7 +431,7 @@ async function addMediaLinks(message) {
         }
     }
     const videos = doc.querySelectorAll('video');
-    for (videoElement of videos) {
+    for (const videoElement of videos) {
         const src = videoElement.getAttribute('src');
         if (src.includes('http')) {
             if (links !== "") {

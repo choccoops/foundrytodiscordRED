@@ -20,7 +20,7 @@
       "sendingToDiscord": "An error occurred while trying to send to Discord. Check F12 for logs."
     },
     "warning": {
-      "inviteURLNotSet": "Your Invite URL is not set! Avatar images cannot be displayed on Discord."
+      "inviteURLNotSet": "Foundry has no public address (see the Game Invite URL setting): avatar images cannot be displayed on Discord."
     },
     "info": {
       "sendToDiscordSuccess": "Successfully sent to Discord Player Notes.",
@@ -108,7 +108,25 @@
       },
       "rollWebHookURL": {
         "name": "Roll Webhook URL",
-        "hint": "This is the webhook for wherever you want rolls to appear in discord. Leave it blank to have Foundry to Discord ignore rolls. You can set this as the same webhook URL as above."
+        "hint": "The webhook for wherever you want rolls to appear in Discord. Leave it blank to have rolls go to the Webhook URL above, with everything else. To keep rolls out of Discord, turn off \"Send rolls to Discord\"."
+      },
+      "sendRolls": {
+        "name": "Send rolls to Discord",
+        "hint": "When on, rolls go to the Roll Webhook URL if one is set, otherwise to the main Webhook URL. When off, no roll is posted, whether it's a plain roll or a system's roll card. A single roll can still be sent from its right-click menu."
+      },
+      "avatarSource": {
+        "name": "Avatar picture",
+        "hint": "The picture Discord shows beside a message. If it can't be used (SVG icons, videos), the next best one is. Discord fetches pictures from the internet, so they need a public address: they work on The Forge or a public server (set the Game Invite URL), not from a game on your own machine. Speakers whose name is hidden get the default picture.",
+        "choices": {
+          "portrait": "Character portrait",
+          "token": "Token image",
+          "user": "User avatar",
+          "none": "None (the webhook's own)"
+        }
+      },
+      "narratorImage": {
+        "name": "Narrator picture",
+        "hint": "The picture for Neon Chat's narration (/narrate). PNG, JPG, GIF or WebP, at a public address like other avatars."
       },
       "cprRollsToRollWebhook": {
         "name": "Send Cyberpunk RED rolls to the Roll Webhook",

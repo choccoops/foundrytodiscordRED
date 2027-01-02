@@ -16,6 +16,7 @@
  */
 import { anonEnabled, getThisModuleSetting } from "../../helpers/modulesettings.mjs";
 import { getDieEmoji, swapOrNot, dieIcon } from "../../helpers/emojis/global.mjs";
+import { findToken, hiddenTarget } from "../../helpers/anonymity.mjs";
 import { isGmOnly, SUPPRESS } from "./util.mjs";
 import { arsenalRollNotes } from "./neon-combat-manager.mjs";
 
@@ -341,20 +342,15 @@ function findActor(actorId, tokenId) {
     }
 }
 
-/** Replaces an actor's name with its Anonymous replacement when players can't see it. */
-function visibleName(actor, name) {
+/** A name on the card, or what stands in for it when players can't see it. */
+function visibleName(actor, name, tokenId, message) {
     try {
-        if (actor && anonEnabled()) {
-            const anon = game.modules.get("anonymous")?.api;
-            if (anon && !anon.playersSeeName(actor)) {
-                return anon.getName(actor);
-            }
-        }
+        const token = findToken(tokenId, message);
+        return hiddenTarget(token, token?.actor ?? actor) ?? name;
     }
     catch (e) {
-        // fall through
+        return name;
     }
-    return name;
 }
 
 
@@ -606,7 +602,7 @@ function buildBaseRoll(message, doc) {
     return [embed];
 }
 
-function readDamageTargets(doc) {
+function readDamageTargets(doc, message) {
     const targets = [];
     doc.querySelectorAll('a[data-action="applyDamage"][data-scope="local"]').forEach(anchor => {
         const row = anchor.parentElement;
@@ -617,7 +613,7 @@ function readDamageTargets(doc) {
         copy.querySelectorAll("a").forEach(a => a.remove());
         let name = textOf(copy).replace(/^\d+\.\s*/, "");
         const actor = findActor(anchor.getAttribute("data-actor-id"), anchor.getAttribute("data-token-id"));
-        name = visibleName(actor, name);
+        name = visibleName(actor, name, anchor.getAttribute("data-token-id"), message);
         if (name) {
             targets.push(name);
         }
@@ -696,7 +692,7 @@ function buildDamageRoll(message, doc, options = {}) {
             }
         }
     }
-    const targets = readDamageTargets(doc);
+    const targets = readDamageTargets(doc, message);
     if (targets.length > 0) {
         fields.push({ name: t("targets"), value: targets.map((name, i) => `${i + 1}. ${name}`).join("\n"), inline: false });
     }
@@ -719,7 +715,7 @@ function buildDamageApplication(message, doc) {
     const header = readHeader(doc);
     const reverse = doc.querySelector('a[data-action="reverseDamage"]');
     const actor = findActor(reverse?.getAttribute("data-actor-id"), reverse?.getAttribute("data-token-id"));
-    const name = visibleName(actor, header.subtitle);
+    const name = visibleName(actor, header.subtitle, reverse?.getAttribute("data-token-id"), message);
     const hp = textOf(doc.querySelector(".d6-number-div span")) || reverse?.getAttribute("data-hp-reduction") || "0";
     const details = doc.querySelector('[class*="-data-details"]');
 

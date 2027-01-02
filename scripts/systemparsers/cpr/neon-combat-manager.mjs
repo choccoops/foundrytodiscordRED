@@ -23,6 +23,7 @@
  *  - Narration (/narrate, narrator mode): flags { narration: true }, speaker alias "Narrator".
  */
 import { dieIcon } from '../../helpers/emojis/global.mjs';
+import { findToken, hiddenTarget } from '../../helpers/anonymity.mjs';
 import { isGmOnly, SUPPRESS } from './util.mjs';
 
 const MODULE_ID = "cpr-neon-combat-manager";
@@ -451,14 +452,17 @@ export function arsenalRollNotes(message) {
         if (game?.settings?.settings?.has?.(`${MODULE_ID}.arsenalHitCheck`) && !game.settings.get(MODULE_ID, "arsenalHitCheck")) return [];
     } catch (e) { /* setting gone: show them */ }
     const out = [];
-    for (const t of a.hits) {
+    for (const [i, t] of a.hits.entries()) {
         if (t?.dv === null || t?.dv === undefined || !Number.isFinite(Number(t.dv))) continue;
         if (t.floor) continue;
         const by = Number(a.total) - Number(t.dv);
         const hit = by > 0;
+        // `targets` has the token ids, in the order of `hits`.
+        const token = findToken(a.targets?.[i], message);
+        const name = (token ? hiddenTarget(token) : null) ?? clean(t.name);
         let line = hit
-            ? `**${clean(t.name)}**: beats DV${Number(t.dv)} by ${by}, a hit.`
-            : `**${clean(t.name)}**: missed DV${Number(t.dv)} by ${1 - by}.`;
+            ? `**${name}**: beats DV${Number(t.dv)} by ${by}, a hit.`
+            : `**${name}**: missed DV${Number(t.dv)} by ${1 - by}.`;
         if (hit && a.mode === "autofire") line += ` Autofire: damage ×${Math.min(by, Number(a.cap) || by)}.`;
         out.push(line);
     }
