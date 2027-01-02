@@ -64,14 +64,44 @@ The world setting **Send Cyberpunk RED rolls to the Roll Webhook** (on by defaul
 | blank | set | Roll Webhook | (not posted) |
 | blank | blank | (not posted) | (not posted) |
 
-With the setting off, every Cyberpunk RED card goes to the main Webhook (the previous behaviour). Threaded Scenes apply as usual (roll thread / chat thread). Edits always go to the webhook the message was first posted to. Other systems and plain Foundry rolls keep upstream's routing.
+With the setting off, every Cyberpunk RED card goes to the main Webhook (the previous behaviour). Threaded Scenes apply as usual (roll thread / chat thread). Edits always go to the webhook the message was first posted to.
+
+Plain Foundry rolls (`/r 1d10`), and rolls in other systems, go to the Roll Webhook if one is set and to the main Webhook otherwise. To keep dice out of Discord, turn off **Send rolls to Discord**: no roll is posted then, to either webhook, and the other cards still are. Without a Roll Webhook, a plain roll that only GMs can read is never put in the main channel, whatever *Ignore whispers* says.
 
 Visibility follows the upstream settings exactly like the other system parsers:
 
 - **Show formula / Force show rolls**: dice faces and stat/skill breakdowns of GM/NPC rolls are hidden unless *Force show rolls* is on (totals and critical calls are always shown, as on the Foundry card).
 - **Blind rolls** only post "Blind Roll" with no result, since Cyberpunk RED hides blind cards from players. Whispers follow the *Ignore whispers* setting.
-- **Anonymous**: speaker names are replaced as upstream does, and hidden actor names in damage application cards and damage target lists are replaced too.
+- **Hidden names**: see [below](#hidden-names).
 - **Polyglot**: languages are read from Polyglot's language provider or, failing that, from the actor's `Language (X)` skills.
+
+## Avatars
+
+Discord shows a picture beside each message. The world setting **Avatar picture** picks it: *Character portrait* (default), *Token image*, *User avatar* or *None* (the webhook's own). With *Character portrait*, the first of these Discord can use is taken:
+
+1. the portrait of the speaking token's actor, then the token's image;
+2. the portrait of the actor in the message, then its token image;
+3. for a post out of character, the portrait of the user's assigned character;
+4. the user's avatar;
+5. the module's default picture.
+
+*Token image* tries the token before the portrait. Neon Chat narration has the **Narrator picture**. Speakers whose name is hidden, and notices posted under a name of their own with no character behind it, have the default picture.
+
+**Discord fetches the picture from the internet**, so it needs a public address:
+
+- An image that already has a full address (The Forge's Assets Library, `https://assets.forge-vtt.com/...`) is used as it is.
+- Any other image gets the *Game Invite URL* in front of it, or, without a usable one, the address Foundry is open at in the browser that posts.
+- Addresses on your own machine or home network (`localhost`, `192.168...`) are never sent. With nothing else, the message goes out without a picture, and Discord shows the webhook's own.
+
+PNG, JPG, GIF and WebP are used. SVG icons (Foundry's and Cyberpunk RED's defaults), AVIF and video tokens are passed over for the next picture on the list. Discord doesn't document which formats it takes here: if WebP portraits don't show up for you, use PNG or JPG. Editing a message doesn't change its picture on Discord.
+
+## Hidden names
+
+A speaker whose name players can't see is posted as "Unknown" with part of an id: with the Anonymous module, whoever it hides; without it, tokens whose *Display Name* isn't "Hovered by Anyone" or "Always for Everyone", unless players own them. **Force show names on Discord** turns all of this off.
+
+- Cards and rolls: the names of the speaker and of every other such token on the scene are replaced in the whole embed, damage targets and attack results included.
+- Emotes: the name Foundry puts in front is replaced.
+- What people type is otherwise left alone, as are narration, Night City Messenger, Neon Hub and calendar cards: a name in there was written to be read. (Anonymous also replaces the speaker's own name in them.)
 
 ## Supported modules
 
@@ -101,7 +131,7 @@ The tests have no dependencies. In Node 22:
 npm test
 ```
 
-This runs the parser harness (`tests/harness.mjs`) on a small stand-in DOM, and then the buttons and forms (`tests/ui.test.mjs`). The harness also runs in a real browser, which is the reference if the two ever disagree:
+This runs the parser harness (`tests/harness.mjs`) on a small stand-in DOM, then picture addresses (`tests/avatar.test.mjs`), the buttons and forms (`tests/ui.test.mjs`) and what each browser at a table sends (`tests/player.test.mjs`). The harness also runs in a real browser, which is the reference if the two ever disagree:
 
 ```bash
 cd path/to/foundrytodiscordRED      # repository root

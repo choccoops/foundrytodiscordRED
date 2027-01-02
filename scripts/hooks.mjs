@@ -121,7 +121,7 @@ export async function initOtherHooks() {
                     let author = { name: "", icon_url: "" };
                     if (questData.giverData) {
                         author.name = questData.giverData.name;
-                        author.icon_url = await generateimglink(questData.giverData.img);
+                        author.icon_url = await generateimglink(questData.giverData.img, true);
                     }
                     //
                     let thumbnail = { url: "" };
@@ -196,7 +196,7 @@ export async function initOtherHooks() {
                     }];
                     const params = {
                         username: game.user.name,
-                        avatar_url: await generateimglink(game.user.avatar, true),
+                        avatar_url: await generateimglink(game.user.avatar, true) || undefined,
                         content: "",
                         embeds: embeds
                     };
@@ -275,7 +275,7 @@ async function sendJournal(sheet, hookOverride = undefined) {
     if (embeds.length > 0 || msgText !== "") {
         const user = game.user;
         const username = user.name;
-        const imgurl = await generateimglink(game.user.avatar);
+        const imgurl = await generateimglink(game.user.avatar, true);
         let allRequests = await addEmbedsToRequests([{
             hook: undefined,
             params: {
@@ -319,7 +319,7 @@ async function sendImage(app, hookOverride = undefined) {
         if (supportedFormats.includes(fileExt)) {
             const params = {
                 username: game.user.name,
-                avatar_url: await generateimglink(game.user.avatar, true),
+                avatar_url: await generateimglink(game.user.avatar, true) || undefined,
                 content: ""
             }
             formData.append('files[0]', imgblob, "foundrytodiscord_sharedimage." + fileExt);
@@ -347,7 +347,7 @@ async function sendImage(app, hookOverride = undefined) {
         msgText += link;
         const params = {
             username: game.user.name,
-            avatar_url: await generateimglink(game.user.avatar, true),
+            avatar_url: await generateimglink(game.user.avatar, true) || undefined,
             content: msgText
         }
         formData.append('payload_json', JSON.stringify(params));

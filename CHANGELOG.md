@@ -1,3 +1,27 @@
+# 4.1.0-red.4 (Foundry to Discord RED)
+
+**Avatars**
+
+- **Discord shows the portrait of whoever is speaking**: the character's portrait, then the token's image, the player's assigned character for posts out of character, and the user's avatar. The token image used to come first: pick *Token image* in the new setting **Avatar picture** to have that back. *User avatar* and *None* are there too.
+- Neon Chat narration has a picture of its own, which you can change (**Narrator picture**).
+- Without a *Game Invite URL*, the address Foundry is open at is used when it's public. Images on The Forge's Assets Library work as they are. Addresses on your own machine or home network are no longer sent for avatars.
+- A Foundry route prefix is added if the *Game Invite URL* has none, and a pasted `/join` is ignored.
+- The author line on embeds only has a picture when the user has one Discord can show.
+
+**Hidden names**
+
+- **A speaker with a hidden name no longer leaks it** through emotes, cards and rolls, nor through their portrait.
+- **Hidden names of others are replaced too**: attack results, damage targets, damage application cards and every other card that names a token players can't read the name of.
+- *Force show names on Discord* now overrides Anonymous in texts as well, as its hint says. It only did for the name of the speaker.
+- A card for somebody concealed aboard a vehicle no longer has their player's name or picture.
+
+**Rolls**
+
+- **Plain rolls go to the main Webhook when there is no Roll Webhook.** They were dropped, while Cyberpunk RED's roll cards were posted. If you left the Roll Webhook URL blank to keep rolls out of Discord, turn off the new setting **Send rolls to Discord**; it also covers Cyberpunk RED's cards. With a Roll Webhook set, nothing changes.
+- API: `sendMessage` for a roll falls back to the main Webhook too, and returns `undefined` when there is no webhook to send to.
+
+Also fixed: a message with only a video in it stopped with an error.
+
 # 4.1.0-red.3 (Foundry to Discord RED)
 
 Checked from a player's seat: what each player's browser posts, edits and deletes, with one GM, several or none online.

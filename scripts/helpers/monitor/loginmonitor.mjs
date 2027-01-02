@@ -107,7 +107,7 @@ export async function sendUserMonitorMessage(user, userConnected) {
         const formData = new FormData();
         formData.append("payload_json", JSON.stringify({
             username: game.world.title,
-            avatar_url: getDefaultAvatarLink(),
+            avatar_url: getDefaultAvatarLink() || undefined,
             content: connectionMessage,
         }));
         return await api.sendMessage(formData, false, "");

@@ -1,12 +1,21 @@
 import { htmlTo2DTable, parse2DTable } from '../helpers/parser/tables.mjs';
 import { anonEnabled, getThisModuleSetting } from '../helpers/modulesettings.mjs';
+import { hiddenName, hiddenNames, redact, redactEmbed, speakerOf } from '../helpers/anonymity.mjs';
+import { avatarSources, firstAvatar } from '../helpers/avatar.mjs';
 import { localizeWithPrefix } from '../helpers/localization.mjs';
 import { getPropertyByString, censorId, removeEmptyEmbeds, splitText, addEmbedsToRequests } from '../helpers/parser/messages.mjs';
-import { generateimglink, getDefaultAvatarLink } from '../helpers/parser/images.mjs';
+import { generateimglink, getDefaultAvatarLink, getPublicBase } from '../helpers/parser/images.mjs';
 import { newEnrichedMessage, toHTML } from '../helpers/parser/enrich.mjs';
 import { getDieEmoji, getDocumentEmoji, swapOrNot, dieIcon, checkFails } from '../helpers/emojis/global.mjs';
 import { SeededRandom } from '../helpers/rng.mjs';
 import { linksOf } from '../helpers/sentmessages.mjs';
+
+/** Neon Combat Manager, whose chat marks what was typed (`chat`) and narrated (`narration`). */
+const NEON_CHAT = "cpr-neon-combat-manager";
+const NARRATOR_IMAGE = "modules/foundrytodiscord/src/images/narrator.png";
+const EMOTE = 3; // CONST.CHAT_MESSAGE_STYLES.EMOTE
+
+const hasWebhook = (setting) => (getThisModuleSetting(setting) ?? "").trim() !== "";
 
 export class MessageParser {
 
@@ -100,20 +109,22 @@ export class MessageParser {
             if (!this._willAutoUUIDEmbed(enrichedMsg.content)) {
                 constructedMessage = (/<[a-z][\s\S]*>/i.test(enrichedMsg.flavor) || enrichedMsg.flavor === embeds[0].title) ? "" : enrichedMsg.flavor;
             }
-            // use anonymous behavior and replace instances of the token/actor's name in titles and descriptions
-            // we have to mimic this behavior here, since visibility is client-sided, and we are parsing raw message content.
-            if (anonEnabled()) {
-                for (let i = 0; i < embeds.length; i++) {
-                    embeds[i].title = this._anonymizeText(embeds[i].title, enrichedMsg);
-                    embeds[i].description = this._anonymizeText(embeds[i].description, enrichedMsg);
-                }
-            }
         }
 
-        if (anonEnabled()) {
-            constructedMessage = this._anonymizeText(constructedMessage, enrichedMsg)
-        }
         constructedMessage = await this.formatText(constructedMessage);
+        // Names players can't see: visibility is client-sided, and we are parsing raw message content.
+        const isCard = embeds.length > 0 && !this._willAutoUUIDEmbed(enrichedMsg.content);
+        if (this._isTyped(enrichedMsg) && !isCard) {
+            constructedMessage = this._redactTyped(constructedMessage, enrichedMsg);
+            if (anonEnabled()) {
+                embeds.forEach(embed => redactEmbed(embed, hiddenNames(enrichedMsg)));
+            }
+        }
+        else {
+            const names = hiddenNames(enrichedMsg, this._mayNameOthers(enrichedMsg));
+            constructedMessage = redact(constructedMessage, names);
+            embeds.forEach(embed => redactEmbed(embed, names));
+        }
         return await this._getRequestParams(enrichedMsg, constructedMessage, embeds, edit);
     }
 
@@ -747,26 +758,26 @@ export class MessageParser {
         return `${scrambledMessage.trim()}`;
     }
 
-    _anonymizeText(text, message) {
-        const anon = game.modules.get("anonymous").api;
-        if (!text) {
-            return text;
+    /** Did somebody type this in the chat box? Cards and other modules' messages have no chat style (0). */
+    _isTyped(message) {
+        return (message.style > 0 || !!message.flags?.[NEON_CHAT]?.chat) && !message.isRoll;
+    }
+
+    /** May a card's text name others than its speaker, without them being named on purpose? Overridable. */
+    _mayNameOthers(message) {
+        return true;
+    }
+
+    /**
+     * A typed message of a hidden speaker. Anonymous replaces the name wherever it is. Otherwise only the one Foundry
+     * puts in front of an emote goes: whatever else is in there, its author wrote.
+     */
+    _redactTyped(text, message) {
+        const names = hiddenNames(message);
+        if (anonEnabled()) {
+            return redact(text, names);
         }
-        // A speaker can have a scene without a token (an actor with none on the canvas), so fall back to the actor.
-        const speakerToken = game.scenes.get(message.speaker?.scene)?.tokens?.get(message.speaker?.token);
-        const actor = speakerToken?.actor ?? message.actor;
-        if (!actor || anon.playersSeeName(actor)) {
-            return text;
-        }
-        const replacement = anon.getName(actor);
-        let anonymizedText = text;
-        for (const name of new Set([speakerToken?.name, actor.name])) {
-            if (name) {
-                const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-                anonymizedText = anonymizedText.replace(new RegExp(`(?<![\\p{L}\\p{N}_])${escaped}(?![\\p{L}\\p{N}_])`, 'giu'), () => replacement);
-            }
-        }
-        return anonymizedText;
+        return message.style === EMOTE ? redact(text, names, { once: true }) : text;
     }
 
     async _embedsFromJournalPages(pages) {
@@ -945,8 +956,7 @@ export class MessageParser {
             });
         }
         if (embeds && embeds.length > 0) {
-            const user = message.author;
-            allRequests = await addEmbedsToRequests(allRequests, hook, username, imgurl, embeds, user);
+            allRequests = await addEmbedsToRequests(allRequests, hook, username, imgurl, embeds, this._isMasked(message) ? undefined : user);
         }
         // For edit requests, we will trim the amount of requests if and only if there are more requests than
         // linked messages for the edit. This makes it so that we don't need to make new messages to accommodate
@@ -1011,111 +1021,86 @@ export class MessageParser {
     }
 
     /**
-     * The webhook a parsed message is sent to: the Roll Webhook for Foundry rolls, the main Webhook otherwise,
+     * The webhook a parsed message is sent to: the Roll Webhook (if there is one) for Foundry rolls, the main Webhook otherwise,
      * with the scene's thread when Threaded Scenes maps the author's viewed scene. Overridable.
      */
     _selectHook(message) {
-        const user = message.author;
-        let hook = "";
-        if (message.isRoll && (!this.isCard(message.content) && message.rolls.length > 0)) {
-            hook = this._rollHook(user);
-        } else {
-            hook = this._mainHook(user);
-        }
-        return hook;
+        return this.isRollMessage(message) ? this._rollHook(message.author) : this._mainHook(message.author);
+    }
+
+    /** Is this a dice result, as far as webhooks and "Send rolls to Discord" go? Overridable. */
+    isRollMessage(message) {
+        return !!message.isRoll && message.rolls.length > 0 && !this.isCard(message.content);
     }
 
     /** The main Webhook URL, with the chat thread of the user's viewed scene under Threaded Scenes. */
     _mainHook(user) {
-        if (getThisModuleSetting("threadedChatMap").hasOwnProperty(user.viewedScene)) {
+        if (!hasWebhook("webHookURL")) {
+            return "";
+        }
+        if (getThisModuleSetting("threadedChatMap").hasOwnProperty(user?.viewedScene)) {
             return getThisModuleSetting("webHookURL").split('?')[0] + "?thread_id=" + getThisModuleSetting('threadedChatMap')[user.viewedScene].chatThreadId;
         }
         return getThisModuleSetting("webHookURL");
     }
 
-    /** The Roll Webhook URL, with the roll thread of the user's viewed scene under Threaded Scenes. */
+    /**
+     * The Roll Webhook URL, with the roll thread of the user's viewed scene under Threaded Scenes. Without a Roll
+     * Webhook, rolls go where everything else does.
+     */
     _rollHook(user) {
-        if (getThisModuleSetting("threadedChatMap").hasOwnProperty(user.viewedScene)) {
+        if (!hasWebhook("rollWebHookURL")) {
+            return this._mainHook(user);
+        }
+        if (getThisModuleSetting("threadedChatMap").hasOwnProperty(user?.viewedScene)) {
             return getThisModuleSetting("rollWebHookURL").split('?')[0] + "?thread_id=" + getThisModuleSetting('threadedChatMap')[user.viewedScene].rollThreadId;
         }
         return getThisModuleSetting("rollWebHookURL");
     }
 
+    /** The picture Discord shows beside the message, or "" for the webhook's own. README: "Avatars". */
     async _generateDiscordAvatar(message) {
-        const defaultavatar = getDefaultAvatarLink();
-
-        const trySrc = async (src) => {
-            if (!src) return undefined;
-            const img = await generateimglink(src, true);
-            return img && img !== defaultavatar ? img : undefined;
-        };
-
-        const sources = [
-            message.flags["chat-portrait"]?.src, // Prioritize chat-portrait for parity
-            game.scenes?.get(message.speaker?.scene)?.tokens?.get(message.speaker?.token)?.texture?.src,
-            game.actors?.get(message.speaker?.actor)?.prototypeToken?.texture?.src,
-            game.actors?.get(message.speaker?.actor)?.img,
-            message.author?.avatar
-        ];
-
-        for (let i = 0; i < sources.length; i++) {
-            const imgUrl = await trySrc(sources[i]);
-            if (imgUrl) return imgUrl;
+        const source = getThisModuleSetting("avatarSource") ?? "portrait";
+        if (source === "none") {
+            return "";
         }
-        return defaultavatar;
+        const fallback = getDefaultAvatarLink();
+        const base = getPublicBase();
+        if (message.flags?.[NEON_CHAT]?.narration) {
+            return firstAvatar([getThisModuleSetting("narratorImage"), NARRATOR_IMAGE], base) || fallback;
+        }
+        const { token, actor } = speakerOf(message);
+        if (hiddenName(token, actor) !== null) {
+            return fallback; // their face would say who they are
+        }
+        const author = message.author;
+        const isCharacter = !!(token || actor);
+        // No character, but a name of its own: a module's notice, or somebody kept secret. Not the author's face.
+        if (!isCharacter && message.alias && message.alias !== author?.name) {
+            return firstAvatar([message.flags?.["chat-portrait"]?.src], base) || fallback;
+        }
+        return firstAvatar(avatarSources({
+            source, token, actor, author,
+            character: isCharacter ? undefined : author?.character,
+            chatPortrait: message.flags?.["chat-portrait"]?.src
+        }), base) || fallback;
     }
 
+    /**
+     * Neon Combat Manager cards of somebody aboard a vehicle go out under the vehicle and seat, with no actor: the
+     * author's name on the embed would say who it is.
+     */
+    _isMasked(message) {
+        const flags = message.flags?.[NEON_CHAT];
+        const { token, actor } = speakerOf(message);
+        return !!(flags?.maskedRoll || flags?.card) && !token && !actor;
+    }
 
     _generateDiscordUsername(message) {
-        let username = message.alias;
-        if (getThisModuleSetting("forceShowNames")) {
-            return username;
-        }
-        const speakerToken = (message.speaker?.token && message.speaker?.scene)
-            ? game.scenes.get(message.speaker.scene)?.tokens.get(message.speaker.token)
-            : undefined;
-        let speakerActor = message.speaker?.actor
-            ? game.actors.get(message.speaker.actor)
-            : speakerToken?.actor ? speakerToken.actor : undefined; // This is longer than it should be, but I still like this.
-
-        // POST-PARSE ALIAS VISIBILITY CHECK
-
-        // Get both speakerToken and speakerActor, since we want many fallbacks,
-        // in case a token is declared in the message but not its actor. Good for macros or other modules/systems that don't
-        // rely on a token being on the canvas to create a message.
-        if (anonEnabled() && (speakerToken?.actor || speakerActor)) {
-            const anon = game.modules.get('anonymous').api
-            // First: Check if token has an actor and use Anonymous if it does. 
-            // This uses a fallback for the message actor in case it is needed.
-            if (speakerToken?.actor && speakerActor !== speakerToken.actor) {
-                // Fallback possibly not needed? Will keep it in for redundancy.
-                speakerActor = speakerToken.actor;
-            }
-            if (!speakerActor) {
-                // More redundancy. I take metagame visibility seriously.
-                speakerActor = game.actors.find(actor => actor.name === message.alias);
-            }
-            if (speakerActor && !anon.playersSeeName(speakerActor)) {
-                username = `${anon.getName(speakerActor)} (${censorId(speakerToken ? speakerToken.id : speakerActor.id)})`;
-            }
-        }
-        else if (speakerToken) {
-            // If user doesn't have anonymous, this defaults to the visibility of the token name on the board.
-            // This is similar to the PF2e implementation of token name visibility.
-            switch (speakerToken.displayName) {
-                case CONST.TOKEN_DISPLAY_MODES.NONE:
-                case CONST.TOKEN_DISPLAY_MODES.OWNER:
-                case CONST.TOKEN_DISPLAY_MODES.OWNER_HOVER:
-                case CONST.TOKEN_DISPLAY_MODES.CONTROL:
-                    if (!speakerActor?.hasPlayerOwner || !speakerToken.hasPlayerOwner) {
-                        username = "Unknown" + " (" + censorId(speakerToken.id) + ")";
-                    }
-                    break;
-                default:
-                    break;
-            }
-        }
-        return username;
+        const { token, actor } = speakerOf(message);
+        const hidden = hiddenName(token, actor);
+        // The id keeps Discord from grouping different speakers with the same replacement name.
+        return hidden === null ? message.alias : `${hidden} (${censorId((token ?? actor).id)})`;
     }
 
     isCard(htmlString) {

@@ -15,7 +15,7 @@ export async function initSystemStatus() {
                 const formData = new FormData();
                 formData.append("payload_json", JSON.stringify({
                     username: game.world.title,
-                    avatar_url: getDefaultAvatarLink(),
+                    avatar_url: getDefaultAvatarLink() || undefined,
                     content: '',
                     embeds: [{
                         title: game.i18n.localize("foundrytodiscord.statusMonitor.setupTitle"),

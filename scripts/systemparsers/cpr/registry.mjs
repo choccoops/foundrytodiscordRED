@@ -88,7 +88,7 @@ function warn(key, data, error) {
  * @param {object} message - enriched ChatMessage clone
  * @param {HTMLElement} doc - detached div whose innerHTML is message.content
  * @param {object} parser - the MessageParserCPR instance
- * @returns {Promise<{handlerId: string|null, embeds: object[], suppressed: boolean, isRoll: boolean}>}
+ * @returns {Promise<{handlerId: string|null, source: string|undefined, embeds: object[], suppressed: boolean, isRoll: boolean}>}
  */
 export async function resolveCard(message, doc, parser) {
     for (const handler of handlers) {
@@ -112,7 +112,7 @@ export async function resolveCard(message, doc, parser) {
             if (Array.isArray(embeds) && embeds.length > 0) {
                 const cleaned = embeds.filter(embed => embed && typeof embed === "object").map(clampEmbed);
                 if (cleaned.length > 0) {
-                    return { handlerId: handler.id, embeds: cleaned.slice(0, 10), suppressed: false, isRoll: isRollCard(handler, message, doc) };
+                    return { handlerId: handler.id, source: handler.source, embeds: cleaned.slice(0, 10), suppressed: false, isRoll: isRollCard(handler, message, doc) };
                 }
             }
         }
@@ -124,7 +124,7 @@ export async function resolveCard(message, doc, parser) {
 }
 
 /** Evaluates a handler's optional `roll` declaration (boolean or predicate). Never throws. */
-function isRollCard(handler, message, doc) {
+export function isRollCard(handler, message, doc) {
     try {
         const roll = handler.roll;
         return typeof roll === "function" ? Boolean(roll(message, doc)) : roll === true;

@@ -26,7 +26,7 @@ export function generateSendFormData(content, embeds = [], username = game.user.
     const formData = new FormData();
     formData.append("payload_json", JSON.stringify({
         username: username,
-        avatar_url: avatar_url,
+        avatar_url: avatar_url || undefined,
         content: content,
         embeds: embeds
     }));
@@ -52,28 +52,25 @@ export async function sendMessageFromID(messageID, hookOverride = undefined){
 /**
  * Sends a message to Discord using a FormData object.
  * @param {FormData} formData - A Discord-compatible FormData object.
- * @param {Boolean} isRoll - Default: False. If this is true, your message will be sent to the Roll WebHook URL if hookOverride is not defined.
+ * @param {Boolean} isRoll - Default: False. If this is true, your message will be sent to the Roll WebHook URL (the main WebHook URL if that is blank) if hookOverride is not defined.
  * @param {string} sceneID - The ID of the scene, in the case of Threaded Scenes. Default: The currently viewed scene.
  * @param {string} hookOverride - Default: The WebHook URL or Roll WebHook URL you set in Foundry to Discord's settings.
  * @returns {Promise<Response>} - The API response. To get the message object, use response.json()
  */
 export async function sendMessage(formData, isRoll = false, sceneID = game.user.viewedScene, hookOverride = undefined) {
-    let hook = "";
-    if (hookOverride) {
-        hook = hookOverride;
-    } else if (isRoll) {
-        if (sceneID !== "" && getThisModuleSetting("threadedChatMap").hasOwnProperty(sceneID)) {
-            hook = getThisModuleSetting("rollWebHookURL").split('?')[0] + "?thread_id=" + getThisModuleSetting('threadedChatMap')[sceneID].rollThreadId;
+    let hook = hookOverride;
+    if (!hook) {
+        const isSet = setting => (getThisModuleSetting(setting) ?? "").trim() !== "";
+        // Without a Roll Webhook, rolls go to the main one.
+        const toRoll = isRoll && isSet("rollWebHookURL");
+        const setting = toRoll ? "rollWebHookURL" : "webHookURL";
+        if (!isSet(setting)) {
+            return undefined; // nowhere to send it
         }
-        else {
-            hook = getThisModuleSetting("rollWebHookURL");
-        }
-    } else {
-        if (sceneID !== "" && getThisModuleSetting("threadedChatMap").hasOwnProperty(sceneID)) {
-            hook = getThisModuleSetting("webHookURL").split('?')[0] + "?thread_id=" + getThisModuleSetting('threadedChatMap')[sceneID].chatThreadId;
-        }
-        else {
-            hook = getThisModuleSetting("webHookURL");
+        hook = getThisModuleSetting(setting);
+        const threads = getThisModuleSetting("threadedChatMap");
+        if (sceneID !== "" && threads.hasOwnProperty(sceneID)) {
+            hook = hook.split('?')[0] + "?thread_id=" + threads[sceneID][toRoll ? "rollThreadId" : "chatThreadId"];
         }
     }
 
