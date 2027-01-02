@@ -148,6 +148,10 @@
         "name": "ユーザーのログイン・ログアウトを監視",
         "hint": "Foundry to Discordはウェブフックにユーザーの接続・切断した時にメッセージを送信します。"
       },
+      "iconEmoji": {
+        "name": "Turn card icons into emoji",
+        "hint": "Discord can't show the icons in chat cards (weather, money, warnings...). When on, they are posted as the closest emoji. When off, they are left out."
+      },
       "prettierEmojis": {
         "name": "外部絵文字を使用",
         "hint": "このMODに他のDiscordサーバーからの外部絵文字の使用許可を与え、ユーザー体験を向上させましょう！@everyone権限でチャンネル/サーバーに外部絵文字が有効になっていることを確認してください。"

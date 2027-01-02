@@ -1,5 +1,5 @@
 /**
- * Picture addresses for Discord. Pure functions: no Foundry globals, see tests/avatar.test.mjs.
+ * Picture addresses for Discord. No Foundry globals, see tests/avatar.test.mjs.
  *
  * Discord fetches a webhook's avatar_url itself, so the address has to work from the internet, and the picture has to
  * be a raster image: it never draws SVG, and it can't use video. PNG, JPEG and GIF are safe. WebP is accepted here, as
@@ -116,4 +116,17 @@ export function avatarSources({ source, token, actor, character, author, chatPor
         return source === "token" ? [...art, ...portrait] : [...portrait, ...art];
     };
     return [chatPortrait, ...(token ? of(token.actor, token) : []), ...of(actor), ...of(character), user];
+}
+
+/**
+ * The pictures a card names for whoever posts it: data-discord-avatar on its outermost element, then an <img> that element
+ * starts with. Pictures further inside are of something else.
+ */
+export function cardPictures(html) {
+    const root = document.createElement("div");
+    root.innerHTML = html ?? "";
+    if (root.children.length !== 1) return [];
+    const card = root.children[0];
+    const first = card.firstElementChild;
+    return [card.getAttribute("data-discord-avatar"), first?.localName === "img" ? first.getAttribute("src") : null].filter(Boolean);
 }

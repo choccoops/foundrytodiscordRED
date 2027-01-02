@@ -1,3 +1,21 @@
+# 4.1.0-red.5 (Foundry to Discord RED)
+
+**Card icons**
+
+- **Icons in chat cards are posted as emoji**: weather, money, dice, warnings and so on, in every card's text and title. Discord can't show the icon font the cards use, so they were missing. Turn it off with the new setting **Turn card icons into emoji**. Icons without a fitting emoji are still left out.
+- Neon Hub's forecasts start each day with its weather, name the risks by their emoji, and include the strange weather of each day in the day-by-day card, which was missing.
+- API: `addIconEmojis` lets other modules add icons.
+
+**Pictures**
+
+- A module can give the messages it posts under a name of their own a picture, with `flags.foundrytodiscord.avatar` or `data-discord-avatar` on the card. A card that starts with an image uses that one. See *Avatars* in the README.
+
+**Long messages**
+
+- **Messages over 2,000 characters are posted whole**, in several Discord messages. Only the first part used to arrive. Edits and deletions follow every part.
+- Long cards are split over several embeds, and kept within Discord's size limits with their fields and footer counted. Discord could refuse them before.
+- Fixed: a very long line after a line break could freeze the browser that posts.
+
 # 4.1.0-red.4 (Foundry to Discord RED)
 
 **Avatars**

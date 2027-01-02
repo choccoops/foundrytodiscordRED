@@ -15,6 +15,7 @@
  */
 
 import { isGmOnly, SUPPRESS } from "./util.mjs";
+import { iconEmoji } from "../../helpers/emojis/icons.mjs";
 
 const HUB = "Neon Hub";
 
@@ -41,6 +42,9 @@ function has(doc, selector) {
         return false;
     }
 }
+
+/** An element's text, after the emoji of the icon it starts with. */
+const withIcon = (el) => [iconEmoji(el?.querySelector(":scope > i")), clean(el?.textContent)].filter(Boolean).join(" ");
 
 /** Blind, or whispered to GMs only (see util.mjs): such cards are not posted at all. */
 const gmOnly = isGmOnly;
@@ -237,19 +241,32 @@ async function buildCalCard(message, doc, parser) {
         dtRows.remove();
     }
 
-    // Weather: one line a day.
+    // Weather: one line a day, behind its emoji.
     const issued = root.querySelector(".nh-wx-card-issued");
     if (issued) {
         lines.push(`*${esc(clean(issued.textContent))}*`);
         issued.remove();
     }
+    const today = root.querySelector(".nh-wx-card-today");
+    if (today) {
+        const sky = clean(today.querySelector("b")?.textContent);
+        const temp = clean(today.querySelector("small")?.textContent);
+        lines.push([iconEmoji(today.querySelector(":scope > i")), [sky && `**${esc(sky)}**`, esc(temp)].filter(Boolean).join(" · ")].filter(Boolean).join(" "));
+        today.remove();
+        for (const hazard of root.querySelectorAll(":scope > .nh-wx-card-hazard")) {
+            lines.push(esc(withIcon(hazard)));
+            hazard.remove();
+        }
+    }
     const days = root.querySelector(".nh-wx-card-days");
     if (days) {
         for (const li of days.querySelectorAll(":scope > li")) {
             const part = (sel) => clean(li.querySelector(sel)?.textContent);
-            const risks = [...li.querySelectorAll(".nh-wx-card-risks > span")].map(s => clean(s.textContent)).filter(Boolean);
-            const bits = [part(".nh-wx-card-cond"), part(".nh-wx-card-temp"), part(".nh-wx-card-rain") ? `rain ${part(".nh-wx-card-rain")}` : "", risks.length ? `risk ${risks.join(", ")}` : ""].filter(Boolean);
-            lines.push(`**${esc(part(".nh-wx-card-date"))}** · ${esc(bits.join(" · "))}`);
+            const risks = [...li.querySelectorAll(".nh-wx-card-risks > span")].map(withIcon).filter(Boolean);
+            const hazards = [...li.querySelectorAll(":scope > .nh-wx-card-hazard")].map(withIcon).filter(Boolean);
+            const bits = [part(".nh-wx-card-cond"), part(".nh-wx-card-temp"), part(".nh-wx-card-rain") ? `rain ${part(".nh-wx-card-rain")}` : "", risks.length ? `risk ${risks.join(", ")}` : "", ...hazards].filter(Boolean);
+            const sky = iconEmoji(li.querySelector(":scope > i"));
+            lines.push(`${sky ? `${sky} ` : ""}**${esc(part(".nh-wx-card-date"))}** · ${esc(bits.join(" · "))}`);
         }
         days.remove();
     }

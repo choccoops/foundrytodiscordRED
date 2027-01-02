@@ -167,6 +167,14 @@ export function initModuleSettings() {
         default: false,
         type: Boolean
     });
+    game.settings.register('foundrytodiscord', 'iconEmoji', {
+        name: game.i18n.localize("foundrytodiscord.settings.iconEmoji.name"),
+        hint: game.i18n.localize("foundrytodiscord.settings.iconEmoji.hint"),
+        scope: "world",
+        config: true,
+        default: true,
+        type: Boolean
+    });
     game.settings.register('foundrytodiscord', 'ignoreWhispers', {
         name: game.i18n.localize("foundrytodiscord.settings.ignoreWhispers.name"),
         hint: game.i18n.localize("foundrytodiscord.settings.ignoreWhispers.hint"),

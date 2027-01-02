@@ -2,6 +2,7 @@ import { getThisModuleSetting } from "./scripts/helpers/modulesettings.mjs";
 import { getDefaultAvatarLink } from "./scripts/helpers/parser/images.mjs";
 import { tryPOST } from "./main.js";
 import { requestQueue } from "./main.js";
+import { addIconEmojis } from "./scripts/helpers/emojis/icons.mjs";
 import { canRead } from "./scripts/helpers/userfilter.mjs";
 
 Hooks.once("init", function () {
@@ -10,7 +11,8 @@ Hooks.once("init", function () {
         sendMessageFromID,
         editMessage,
         deleteMessage,
-        generateSendFormData
+        generateSendFormData,
+        addIconEmojis
     }
 });
 
