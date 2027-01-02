@@ -1,12 +1,14 @@
 import { htmlTo2DTable, parse2DTable } from '../helpers/parser/tables.mjs';
 import { anonEnabled, getThisModuleSetting } from '../helpers/modulesettings.mjs';
 import { hiddenName, hiddenNames, redact, redactEmbed, speakerOf } from '../helpers/anonymity.mjs';
-import { avatarSources, firstAvatar } from '../helpers/avatar.mjs';
+import { avatarSources, cardPictures, firstAvatar } from '../helpers/avatar.mjs';
 import { localizeWithPrefix } from '../helpers/localization.mjs';
-import { getPropertyByString, censorId, removeEmptyEmbeds, splitText, addEmbedsToRequests } from '../helpers/parser/messages.mjs';
+import { getPropertyByString, censorId, removeEmptyEmbeds, addEmbedsToRequests } from '../helpers/parser/messages.mjs';
+import { splitText } from '../helpers/parser/limits.mjs';
 import { generateimglink, getDefaultAvatarLink, getPublicBase } from '../helpers/parser/images.mjs';
 import { newEnrichedMessage, toHTML } from '../helpers/parser/enrich.mjs';
 import { getDieEmoji, getDocumentEmoji, swapOrNot, dieIcon, checkFails } from '../helpers/emojis/global.mjs';
+import { replaceIcons, withTitleIcon } from '../helpers/emojis/icons.mjs';
 import { SeededRandom } from '../helpers/rng.mjs';
 import { linksOf } from '../helpers/sentmessages.mjs';
 
@@ -108,6 +110,7 @@ export class MessageParser {
             }
             if (!this._willAutoUUIDEmbed(enrichedMsg.content)) {
                 constructedMessage = (/<[a-z][\s\S]*>/i.test(enrichedMsg.flavor) || enrichedMsg.flavor === embeds[0].title) ? "" : enrichedMsg.flavor;
+                embeds[0].title = withTitleIcon(embeds[0].title, enrichedMsg.content);
             }
         }
 
@@ -168,6 +171,7 @@ export class MessageParser {
             // Format tables using the table parser first
             const tables = htmldoc.querySelectorAll('table');
             tables.forEach((table) => {
+                replaceIcons(table); // cells are read as plain text
                 const newTable2D = htmlTo2DTable(table);
                 table.outerHTML = `\n${parse2DTable(newTable2D)}`;
             });
@@ -181,6 +185,7 @@ export class MessageParser {
             reformattedText = htmldoc.innerHTML;
             reformattedText = await this._systemHTMLParser(reformattedText);
             htmldoc.innerHTML = reformattedText;
+            replaceIcons(htmldoc); // after the system's own parser, which may look for icons
 
             const dataLinks = htmldoc.querySelectorAll('a[data-uuid]');
             if (dataLinks.length > 0) {
@@ -1075,9 +1080,14 @@ export class MessageParser {
         }
         const author = message.author;
         const isCharacter = !!(token || actor);
+        const poster = isCharacter ? "" : firstAvatar([message.flags?.foundrytodiscord?.avatar], base);
+        if (poster) {
+            return poster; // the module that posted it says so
+        }
         // No character, but a name of its own: a module's notice, or somebody kept secret. Not the author's face.
         if (!isCharacter && message.alias && message.alias !== author?.name) {
-            return firstAvatar([message.flags?.["chat-portrait"]?.src], base) || fallback;
+            const fromCard = this._isTyped(message) || this._isMasked(message) ? [] : cardPictures(message.content);
+            return firstAvatar([message.flags?.["chat-portrait"]?.src, ...fromCard], base) || fallback;
         }
         return firstAvatar(avatarSources({
             source, token, actor, author,

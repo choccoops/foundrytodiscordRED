@@ -29,6 +29,7 @@ import * as nightCityMessenger from "./night-city-messenger.mjs";
 import * as cyberpunkCalendar from "./cyberpunk-calendar.mjs";
 import * as systemCards from "./system-cards.mjs";
 import { localizeWithPrefix } from "../../helpers/localization.mjs";
+import { clampEmbed } from "../../helpers/parser/limits.mjs";
 import { SUPPRESS, debugSuppressed } from "./util.mjs";
 
 export const HANDLER_MODULES = [
@@ -110,7 +111,9 @@ export async function resolveCard(message, doc, parser) {
                 return { handlerId: handler.id, embeds: [], suppressed: true, isRoll: false };
             }
             if (Array.isArray(embeds) && embeds.length > 0) {
-                const cleaned = embeds.filter(embed => embed && typeof embed === "object").map(clampEmbed);
+                const cleaned = embeds.filter(embed => embed && typeof embed === "object")
+                    // A long description is still HTML here: it's split when the message is put together.
+                    .map(embed => ({ ...clampEmbed({ ...embed, description: undefined }), description: embed.description }));
                 if (cleaned.length > 0) {
                     return { handlerId: handler.id, source: handler.source, embeds: cleaned.slice(0, 10), suppressed: false, isRoll: isRollCard(handler, message, doc) };
                 }
@@ -147,76 +150,4 @@ export function runHtmlTransforms(root, parser) {
         }
     }
     return root;
-}
-
-// Discord embed limits
-const LIMITS = {
-    title: 256,
-    description: 4096,
-    fields: 25,
-    fieldName: 256,
-    fieldValue: 1024,
-    footer: 2048,
-    author: 256,
-    total: 6000
-};
-
-function truncate(text, max) {
-    const str = String(text);
-    if (str.length <= max) {
-        return str;
-    }
-    return `${str.slice(0, Math.max(0, max - 1))}…`;
-}
-
-/**
- * Applies Discord's embed size limits to an embed (returns a shallow copy).
- */
-export function clampEmbed(embed) {
-    const out = { ...embed };
-    if (out.title !== undefined && out.title !== null) {
-        out.title = truncate(out.title, LIMITS.title);
-    }
-    if (out.description !== undefined && out.description !== null) {
-        out.description = truncate(out.description, LIMITS.description);
-    }
-    if (Array.isArray(out.fields)) {
-        out.fields = out.fields
-            .filter(field => field && typeof field === "object")
-            .slice(0, LIMITS.fields)
-            .map(field => {
-                const name = String(field.name ?? "").trim();
-                const value = String(field.value ?? "").trim();
-                const clamped = {
-                    name: name === "" ? "​" : truncate(name, LIMITS.fieldName),
-                    value: value === "" ? "​" : truncate(value, LIMITS.fieldValue)
-                };
-                if (field.inline !== undefined) {
-                    clamped.inline = Boolean(field.inline);
-                }
-                return clamped;
-            });
-        if (out.fields.length === 0) {
-            delete out.fields;
-        }
-    }
-    else if (out.fields !== undefined) {
-        delete out.fields;
-    }
-    if (out.footer && typeof out.footer === "object" && out.footer.text !== undefined) {
-        out.footer = { ...out.footer, text: truncate(out.footer.text, LIMITS.footer) };
-    }
-    if (out.author && typeof out.author === "object" && out.author.name !== undefined) {
-        out.author = { ...out.author, name: truncate(out.author.name, LIMITS.author) };
-    }
-    // Total size: title + description + fields + footer + author must stay under 6000 characters.
-    const size = () => (out.title?.length ?? 0) + (out.description?.length ?? 0) + (out.footer?.text?.length ?? 0)
-        + (out.author?.name?.length ?? 0) + (out.fields ?? []).reduce((sum, f) => sum + f.name.length + f.value.length, 0);
-    while (out.fields?.length && size() > LIMITS.total) {
-        out.fields.pop();
-    }
-    if (size() > LIMITS.total && out.description) {
-        out.description = truncate(out.description, Math.max(1, out.description.length - (size() - LIMITS.total)));
-    }
-    return out;
 }

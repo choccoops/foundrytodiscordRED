@@ -27,7 +27,8 @@ Object.assign(globalThis, {
     fetch: async (url, init = {}) => {
         const body = init.body?.get?.("payload_json");
         sent.push({ by: game.user.id, url: String(url), method: init.method ?? "GET", body: body ? JSON.parse(body) : undefined });
-        return { ok: true, status: 200, headers: new Map(), url: String(url), json: async () => ({ id: `discord${sent.length}`, embeds: [{}] }) };
+        const id = `discord${sent.length}`;
+        return { ok: true, status: 200, headers: new Map(), url: String(url), json: async () => ({ id, embeds: [{}] }) };
     },
     foundry: {
         applications: { api: { ApplicationV2: class {}, HandlebarsApplicationMixin: Base => class extends Base {} }, ux: { TextEditor: { implementation: { enrichHTML: async (html, options) => { enrichOptions = options; return html; } } } } },
@@ -365,4 +366,158 @@ test("RED damage targets and Neon Arsenal hits go by token", async () => {
     doc.innerHTML = '<div class="rollcard"><div class="d6-rollcard-data"><div class="d6-number-div"><span>12</span></div><a data-action="applyDamage" data-scope="global"></a></div><div>1. Tyger Claw Tyger<a data-action="applyDamage" data-scope="local" data-actor-id="boss" data-token-id="HdDjBoss"></a></div></div>';
     const [embed] = await handlers.find(h => h.id.endsWith(".damage-roll")).build({ author: gm, speaker: { scene: "s1" }, rolls: [] }, doc);
     assert.equal(embed.fields.at(-1).value, "1. Unknown (HdDj)");
+});
+
+/* Card icons, a poster's own picture, and long messages. */
+
+const WEATHER = { alias: "Night City Weather Service", speaker: { alias: "Night City Weather Service" } };
+const wx = (name, body) => `<div class="nh-cal-card nh-wx-card" style="--cal: #05d9e8">
+  <div class="nh-cal-card-kicker">// Night City Weather Service</div>
+  <div class="nh-cal-card-name">${name} · The Crew</div>
+  ${body}
+</div>`;
+const icon = name => `<i class="fa-solid ${name}"></i>`;
+const DAILY = wx("Today's forecast", `<small class="nh-wx-card-issued">Monday, March 6, 2045 · until 06:00</small>
+  <div class="nh-wx-card-today" style="--wx: #2f7bff">
+    ${icon("fa-cloud-showers-heavy")}
+    <span>
+      <b>Heavy Rain</b>
+      <small>Mild, 60°F · 16°C</small>
+    </span>
+  </div>
+  <div class="nh-wx-card-hazard" style="--wx: #b6ff3c">${icon("fa-flask")} Acid Rain at 14:00, 3 hours</div>
+  <div class="nh-wx-card-hazard" style="--wx: #6e7290">${icon("fa-power-off")} Blackout, day 1 of 3</div>`);
+const SPAN = wx("Day by day", `<small class="nh-wx-card-issued">Mon 06.03 – Tue 07.03</small>
+  <p class="nh-wx-card-earlier">23 earlier days: mostly Overcast</p>
+  <ol class="nh-wx-card-days nh-wx-card-span">
+    <li style="--wx: #f3e600">
+      <span class="nh-wx-card-date">Mon 06.03</span>
+      ${icon("fa-sun")}
+      <span class="nh-wx-card-cond">Clear</span>
+      <span class="nh-wx-card-temp">60°F · 16°C</span>
+      <span class="nh-wx-card-hazard" style="--wx: #d8a35a">${icon("fa-wind")} Dust Storm at 09:00</span>
+    </li>
+    <li class="is-today" style="--wx: #8a8fae">
+      <span class="nh-wx-card-date">Tue 07.03</span>
+      ${icon("fa-cloud")}
+      <span class="nh-wx-card-cond">Overcast <em>Now</em></span>
+      <span class="nh-wx-card-temp">55°F · 13°C</span>
+    </li>
+  </ol>`);
+const WEEK = wx("The week ahead", `<small class="nh-wx-card-issued">Issued on Mon 6</small>
+  <ol class="nh-wx-card-days">
+    <li style="--wx: #05d9e8">
+      <span class="nh-wx-card-date">Mon 6</span>
+      ${icon("fa-cloud-rain")}
+      <span class="nh-wx-card-cond">Light Rain</span>
+      <span class="nh-wx-card-temp">50–60°F</span>
+      <span class="nh-wx-card-rain">${icon("fa-umbrella")} 80%</span>
+      <span class="nh-wx-card-risks"><span style="--wx: #9d4dff">${icon("fa-cloud-bolt")} 20%</span><span style="--wx: #39ff88">${icon("fa-radiation")} 5%</span></span>
+    </li>
+    <li style="--wx: #b5a36a">
+      <span class="nh-wx-card-date">Tue 7</span>
+      ${icon("fa-smog")}
+      <span class="nh-wx-card-cond">Inversion Smog</span>
+      <span class="nh-wx-card-temp">70°F</span>
+      <span class="nh-wx-card-rain">${icon("fa-umbrella")} 0%</span>
+    </li>
+  </ol>`);
+const lines = body => body.embeds[0].description.split("\n").filter(Boolean);
+
+test("forecast cards: the weather's emoji starts the line", async () => {
+    assert.deepEqual(lines(await send({ ...WEATHER, content: DAILY })), [
+        "*Monday, March 6, 2045 · until 06:00*",
+        "🌧️ **Heavy Rain** · Mild, 60°F · 16°C",
+        "🧪 Acid Rain at 14:00, 3 hours",
+        "🔌 Blackout, day 1 of 3"
+    ]);
+    assert.deepEqual(lines(await send({ ...WEATHER, content: SPAN })), [
+        "*Mon 06.03 – Tue 07.03*",
+        "☀️ **Mon 06.03** · Clear · 60°F · 16°C · 💨 Dust Storm at 09:00",
+        "☁️ **Tue 07.03** · Overcast Now · 55°F · 13°C",
+        "23 earlier days: mostly Overcast"
+    ]);
+    assert.deepEqual(lines(await send({ ...WEATHER, content: WEEK })), [
+        "*Issued on Mon 6*",
+        "🌧️ **Mon 6** · Light Rain · 50–60°F · rain 80% · risk ⛈️ 20%, ☢️ 5%",
+        "🌫️ **Tue 7** · Inversion Smog · 70°F · rain 0%"
+    ]);
+});
+
+test("forecast cards with the setting off: no emoji", async () => {
+    const text = JSON.stringify([await send({ ...WEATHER, content: DAILY }, { settings: { iconEmoji: false } }), await send({ ...WEATHER, content: WEEK }, { settings: { iconEmoji: false } })]);
+    assert.doesNotMatch(text, /\p{Extended_Pictographic}/u);
+    assert.match(text, /\*\*Heavy Rain\*\* · Mild/);
+});
+
+test("icons in any card become emoji", async () => {
+    const format = html => main.messageParser.formatText(html);
+    for (const name of ["sun", "cloud", "cloud-rain", "cloud-showers-heavy", "radiation", "fire", "house-flood-water", "droplet", "flask", "cloud-bolt", "smog", "temperature-low", "temperature-high", "wind", "power-off"]) {
+        assert.match(await format(`<p>${icon(`fa-${name}`)}x</p>`), /^\p{Extended_Pictographic}\uFE0F? x$/u, name);
+    }
+    assert.equal(await format(`<p>${icon("fa-wallet")}   <span> 500eb</span></p>`), "👛 500eb");
+    assert.equal(await format(`<p><b>${icon("fa-wallet")}</b> <b>500eb</b></p>`), "**👛** **500eb**");
+    assert.equal(await format(`<p><b>${icon("fa-wallet")} Paid</b></p>`), "**👛 Paid**");
+    assert.equal(await format(`<ul><li><span class="fas fa-skull fa-fw"></span>Dead</li></ul>`), "- 💀 Dead");
+    assert.equal(await format(`<p>${icon("fa-chevron-down")} More <i>text</i></p>`), "More *text*", "icons without an emoji are left out");
+    assert.equal(await format(`<button>${icon("fa-dice")} Roll</button><a class="inline-roll">${icon("fa-dice-d20")}12</a>`).then(t => t.includes("🎲")), false);
+    assert.match(await format(`<table><tr><th>A</th></tr><tr><td>${icon("fa-coins")} 5</td></tr></table>`), /🪙 5/);
+    const { addIconEmojis } = await import("../scripts/helpers/emojis/icons.mjs");
+    addIconEmojis({ "fa-dragon": "🐉", otter: "🦦", "not an icon!": "x" });
+    assert.equal(await format(`<p>${icon("fa-dragon")} ${icon("fa-otter")} hi</p>`), "🐉 🦦 hi");
+});
+
+test("a card's title keeps its icon", async () => {
+    const month = `<div class="neon-hub-chat nh-month"><header>${icon("fa-calendar-check")} <strong>The Den</strong> &middot; Month 3</header><p>Rent due</p></div>`;
+    assert.equal((await send({ content: month })).embeds[0].title, "📅 The Den · Month 3");
+    assert.equal((await send({ content: month }, { settings: { iconEmoji: false } })).embeds[0].title, "The Den · Month 3");
+    world.iconEmoji = true;
+});
+
+test("a poster without a character can bring a picture", async () => {
+    const avatar = async (data, options) => (await send({ ...WEATHER, content: DAILY, ...data }, options)).avatar_url;
+    const flag = src => ({ flags: { foundrytodiscord: { avatar: src } } });
+    assert.match(await avatar({}), /defaultavatar\.png$/);
+    assert.equal(await avatar(flag("modules/cpr-neon-hub/assets/weather.png")), `${SITE}modules/cpr-neon-hub/assets/weather.png`);
+    assert.equal(await avatar(flag("https://cdn.example.com/w.webp")), "https://cdn.example.com/w.webp");
+    for (const src of ["http://localhost:30000/w.png", "modules/x/w.svg", "modules/x/w.webm", 7, null]) assert.match(await avatar(flag(src)), /defaultavatar\.png$/, String(src));
+    assert.equal(await avatar({ content: '<div data-discord-avatar="w.png"><p>x</p></div>' }), `${SITE}w.png`);
+    assert.equal(await avatar({ content: '<div><img src="w.png"><p>x</p></div>' }), `${SITE}w.png`);
+    assert.match(await avatar({ content: '<div><img src="w.png"><p>x</p></div>', style: 1 }), /defaultavatar\.png$/, "typed");
+    assert.equal(await avatar({ ...asV, ...flag("w.png") }), `${SITE}v.png`, "a character keeps theirs");
+    assert.equal(await avatar(flag("w.png"), { settings: { avatarSource: "none" } }), undefined);
+    world.avatarSource = "portrait";
+    const masked = card("Evasion", "12", { maskedRoll: "alias" });
+    assert.match(await avatar({ ...masked, content: masked.content.replace("<header>", '<img src="v.png"><header>') }), /defaultavatar\.png$/, "never who is aboard");
+});
+
+test("a long message is posted whole, and each part is edited and deleted", async () => {
+    const text = (word) => `<p>${Array.from({ length: 700 }, (_, i) => `${word}${i}`).join(" ")}</p>`;
+    await send({ style: 1, content: text("a") });
+    const posts = sent.filter(s => s.method === "POST").map(s => s.body.content);
+    assert.ok(posts.length > 1 && posts.every(p => p.length <= 2000));
+    assert.equal(`<p>${posts.join(" ")}</p>`, text("a"));
+    assert.equal(Object.keys(world.messageList.m[0]).length, posts.length);
+    sent = [];
+    const msg = game.messages.get("m");
+    msg.content = text("b");
+    await everyone("updateChatMessage", msg, { content: msg.content });
+    const edits = sent.filter(s => s.method === "PATCH");
+    assert.equal(new Set(edits.map(e => e.url)).size, posts.length);
+    assert.equal(`<p>${edits.map(e => e.body.content).join(" ")}</p>`, text("b"));
+    sent = [];
+    await as(gm, () => msg.delete());
+    assert.equal(by("DELETE").length, posts.length);
+});
+
+test("a very long forecast fits Discord's limits, with every day in it", async () => {
+    const row = SPAN.match(/<li style[\s\S]*?<\/li>/)[0];
+    const content = SPAN.replace(row, Array.from({ length: 150 }, (_, i) => row.replace("Mon 06.03", `Day ${i}`)).join(""));
+    await send({ ...WEATHER, content });
+    assert.ok(sent.length > 1);
+    for (const { body } of sent) {
+        const size = body.embeds.reduce((sum, e) => sum + (e.title?.length ?? 0) + (e.description?.length ?? 0) + (e.footer?.text.length ?? 0) + (e.author?.name.length ?? 0), 0);
+        assert.ok(size <= 6000 && body.embeds.every(e => (e.description?.length ?? 0) <= 4096));
+    }
+    assert.equal(JSON.stringify(sent.map(s => s.body)).match(/☀️ \*\*Day \d+\*\*/g).length, 150);
 });

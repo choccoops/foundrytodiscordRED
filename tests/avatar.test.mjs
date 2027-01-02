@@ -1,7 +1,8 @@
 /** Picture addresses for Discord: pure functions. Plain Node: node tests/avatar.test.mjs */
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { avatarSources, avatarURL, firstAvatar, isAvatarImage, isPublicHost, publicBase } from "../scripts/helpers/avatar.mjs";
+import { document } from "./dom-shim.mjs";
+import { avatarSources, avatarURL, cardPictures, firstAvatar, isAvatarImage, isPublicHost, publicBase } from "../scripts/helpers/avatar.mjs";
 
 test("public and private hosts", () => {
     for (const host of ["foundry.example.com", "game.forge-vtt.com", "8.8.8.8", "172.32.0.1", "[2606:4700::1]"]) assert.equal(isPublicHost(host), true, host);
@@ -56,4 +57,10 @@ test("the order of pictures", () => {
     assert.equal(pick({ source: "token", actor }), "actor-token.png");
     assert.equal(pick({ source: "user", actor }), "user.png");
     assert.equal(pick({ author: { avatar: "icons/svg/mystery-man.svg" } }), "");
+});
+
+test("the pictures a card names for its poster", () => {
+    globalThis.document = document;
+    assert.deepEqual(cardPictures('<div data-discord-avatar="a.png"><img src="b.png"><p>x</p></div>'), ["a.png", "b.png"]);
+    for (const html of ['<div><p>x</p><img src="item.png"></div>', '<div><p><img src="item.png"></p></div>', '<img src="post.png">', "<p>a</p><p>b</p>", "text", "", undefined]) assert.deepEqual(cardPictures(html), [], html);
 });

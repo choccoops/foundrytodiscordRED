@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/harness.mjs && node tests/avatar.test.mjs && node tests/ui.test.mjs && node tests/player.test.mjs"
+    "test": "node tests/harness.mjs && node tests/avatar.test.mjs && node tests/limits.test.mjs && node tests/ui.test.mjs && node tests/player.test.mjs"
   }
 }

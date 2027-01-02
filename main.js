@@ -112,13 +112,14 @@ Hooks.on('updateChatMessage', async (msg, change) => {
         deleteAll(msg);
         return;
     }
-    for (const request of requestParams ?? []) {
-        for (const linkedMsgObjects of Object.values(msgObjects)) {
-            for (const { url, message } of Object.values(linkedMsgObjects)) {
-                const { formData } = await postParse(msg, request);
-                requestQueue.editMessage(linkedURL(url, message.id), formData);
+    const forms = await formsOf(msg, requestParams ?? []);
+    for (const linkedMsgObjects of Object.values(msgObjects)) {
+        // A long message is several on Discord: each gets its own part.
+        Object.values(linkedMsgObjects).forEach(({ url, message }, part) => {
+            if (forms[part]) {
+                requestQueue.editMessage(linkedURL(url, message.id), forms[part].formData);
             }
-        }
+        });
     }
 });
 
@@ -162,23 +163,32 @@ export async function tryPOST(msg, hookOverride = undefined) {
         else {
             linkedMsgNum = Object.keys(messageList[msg.id]).length;
         }
-        for (const request of requestParams) {
-            const { waitHook, formData } = await postParse(msg, request, hookOverride);
-            if (waitHook) {
-                const response = await requestQueue.sendMessage(waitHook, formData);
+        // All parts go in the queue together, so that no other message comes between them.
+        const forms = (await formsOf(msg, requestParams, hookOverride)).filter(({ waitHook }) => waitHook);
+        const results = await Promise.allSettled(forms.map(({ waitHook, formData }) => requestQueue.sendMessage(waitHook, formData)));
+        if (!hookOverride) {
+            for (const { value: response } of results) {
                 if (response) {
-                    if (!hookOverride) {
-                        const message = await response.json();
-                        addSentMessage(msg.id, { url: response.url, message: message }, linkedMsgNum);
-                    }
-                    return response;
-                }
-                else {
-                    return undefined;
+                    const message = await response.json();
+                    await addSentMessage(msg.id, { url: response.url, message: message }, linkedMsgNum);
                 }
             }
         }
+        const failed = results.find(({ status }) => status === "rejected");
+        if (failed) {
+            throw failed.reason;
+        }
+        return results[0]?.value;
     }
+}
+
+/** The form data and webhook address of every part of a message. */
+async function formsOf(msg, requests, hookOverride = undefined) {
+    const forms = [];
+    for (const [part, request] of requests.entries()) {
+        forms.push(await postParse(msg, request, hookOverride, part === 0));
+    }
+    return forms;
 }
 
 function deleteAll(msg) {

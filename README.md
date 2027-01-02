@@ -85,7 +85,7 @@ Discord shows a picture beside each message. The world setting **Avatar picture*
 4. the user's avatar;
 5. the module's default picture.
 
-*Token image* tries the token before the portrait. Neon Chat narration has the **Narrator picture**. Speakers whose name is hidden, and notices posted under a name of their own with no character behind it, have the default picture.
+*Token image* tries the token before the portrait. Neon Chat narration has the **Narrator picture**. Speakers whose name is hidden, and notices posted under a name of their own with no character behind it, have the default picture, unless the module that posts them [brings one](#a-picture-for-your-modules-messages).
 
 **Discord fetches the picture from the internet**, so it needs a public address:
 
@@ -94,6 +94,30 @@ Discord shows a picture beside each message. The world setting **Avatar picture*
 - Addresses on your own machine or home network (`localhost`, `192.168...`) are never sent. With nothing else, the message goes out without a picture, and Discord shows the webhook's own.
 
 PNG, JPG, GIF and WebP are used. SVG icons (Foundry's and Cyberpunk RED's defaults), AVIF and video tokens are passed over for the next picture on the list. Discord doesn't document which formats it takes here: if WebP portraits don't show up for you, use PNG or JPG. Editing a message doesn't change its picture on Discord.
+
+### A picture for your module's messages
+
+A message with only a `speaker.alias` (a weather service, a shop) can bring its own picture:
+
+```javascript
+ChatMessage.create({
+    content,
+    speaker: { alias: "Night City Weather Service" },
+    flags: { foundrytodiscord: { avatar: "modules/my-module/assets/weather.png" } }
+});
+```
+
+`flags.foundrytodiscord.avatar` is a full address or a path in Foundry's files (`modules/<id>/...`), under the rules above: a public address, and PNG, JPG, GIF or WebP. It's ignored when the message has an actor or token, or when **Avatar picture** is *None*. Foundry to Discord doesn't have to be installed for the flag to be set.
+
+Without the flag, `data-discord-avatar="..."` on the card's outermost element is used, then an `<img>` that element starts with.
+
+## Card icons
+
+Discord can't show the Font Awesome icons in chat cards, so `<i class="fa-solid fa-cloud-rain"></i>` is posted as 🌧️. Icons without a fitting emoji are left out, and so are those on buttons, links and inline rolls. Neon Combat Manager's cards are posted without icons. The world setting **Turn card icons into emoji** turns this off. The list is in `scripts/helpers/emojis/icons.mjs`; a module can add to it:
+
+```javascript
+Hooks.once("ready", () => game.modules.get("foundrytodiscord")?.api?.addIconEmojis?.({ "fa-dragon": "🐉" }));
+```
 
 ## Hidden names
 
@@ -131,7 +155,7 @@ The tests have no dependencies. In Node 22:
 npm test
 ```
 
-This runs the parser harness (`tests/harness.mjs`) on a small stand-in DOM, then picture addresses (`tests/avatar.test.mjs`), the buttons and forms (`tests/ui.test.mjs`) and what each browser at a table sends (`tests/player.test.mjs`). The harness also runs in a real browser, which is the reference if the two ever disagree:
+This runs the parser harness (`tests/harness.mjs`) on a small stand-in DOM, then picture addresses (`tests/avatar.test.mjs`), size limits (`tests/limits.test.mjs`), the buttons and forms (`tests/ui.test.mjs`) and what each browser at a table sends (`tests/player.test.mjs`). The harness also runs in a real browser, which is the reference if the two ever disagree:
 
 ```bash
 cd path/to/foundrytodiscordRED      # repository root

@@ -148,6 +148,10 @@
         "name": "Monitor user login/logout",
         "hint": "Foundry to Discord will send a message to your webhook if a user connects or disconnects."
       },
+      "iconEmoji": {
+        "name": "Turn card icons into emoji",
+        "hint": "Discord can't show the icons in chat cards (weather, money, warnings...). When on, they are posted as the closest emoji. When off, they are left out."
+      },
       "prettierEmojis": {
         "name": "Use External Emojis",
         "hint": "Enhance your experience by allowing the module to use external emojis from other discord servers! Make sure that @everyone permissions in your channel/server are set to enable external emojis."
